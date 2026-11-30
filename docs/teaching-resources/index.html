@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta content="SAJA Music creates freely accessible music education resources, interactive tools and learning materials for students, teachers and musicians." name="description"/>
+<meta content="SAJA Music" name="author"/>
+<title>SAJA Music </title>
+<link href="assets/favicon.ico" rel="icon" type="image/x-icon"/>
+<script crossorigin="anonymous" src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"></script>
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<style>
+
+/* =========================
+   BASE
+   ========================= */
+
+:root {
+    --accent: #8B2E3C;
+    --paper: #FAFAFA;
+    --panel: #F4F1EB;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: var(--paper);
+    color: #111;
+    line-height: 1.75;
+    font-size: 16.5px;
+    padding-top: 80px;
+}
+
+/* =========================
+   LINKS
+   ========================= */
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(139, 46, 60, 0.35);
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: #111;
+    border-bottom-color: rgba(139, 46, 60, 0.75);
+}
+
+/* =========================
+   NAV
+   ========================= */
+
+#mainNav,
+#mainNav.navbar-shrink {
+    background: var(--paper) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    min-height: 80px;
+}
+
+#mainNav a {
+    color: #111 !important;
+    text-decoration: none !important;
+    border: none !important;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    border-bottom: none;
+}
+
+/* =========================
+   ABOUT
+   ========================= */
+
+.about-section {
+    background: var(--paper);
+    padding: 40px 0 60px;
+}
+
+.about-grid {
+    max-width: 1310px;
+    margin: auto;
+    padding: 44px 48px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 56px;
+    align-items: center;
+
+    background: var(--panel);
+    border-radius: 8px;
+
+    box-sizing: border-box;
+}
+
+.about-image {
+    width: 100%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 385px;
+    object-fit: cover;
+    display: block;
+
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.92;
+}
+
+.about-text {
+    position: relative;
+}
+
+.about-text p {
+    max-width: 34rem;
+}
+
+.hero-eyebrow { font-size: 0.78rem; letter-spacing: 0.26em; margin-bottom: 18px; color: #555; }
+.about-text h1 { font-size: clamp(1.6rem, 2.5vw, 2.15rem) !important; }
+.about-text p { margin: 0 0 15px; max-width: none; line-height: 1.65; }
+/* =========================
+   LATEST
+   ========================= */
+
+.latest {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px 24px 120px;
+}
+
+.latest h2 {
+    margin: 0 0 36px;
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.latest-item {
+    max-width: 720px;
+    margin-bottom: 32px;
+}
+
+.latest-item:last-child {
+    margin-bottom: 0;
+}
+
+.latest-date {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.82rem;
+    color: rgba(0,0,0,0.5);
+    letter-spacing: 0.03em;
+}
+
+.latest-item a {
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.latest-item p {
+    margin: 5px 0 0;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+
+/* =========================
+   PROJECTS
+   ========================= */
+
+.projects {
+    max-width: 1000px;
+    margin: auto;
+    padding: 80px 24px 140px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+
+    opacity: 0.88;
+    filter: grayscale(100%) contrast(1.05);
+}
+
+.project:hover img {
+    filter: grayscale(100%);
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.project-text h3 {
+    margin: 0;
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.project:hover .project-text h3 {
+    color: var(--accent);
+}
+
+.project-text p {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+    background: var(--paper);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    padding: 80px 30px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px;
+    }
+
+    .about-image img {
+        height: auto;
+        max-width: 100%;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .project-image img {
+        height: 260px;
+    }
+
+    .nav-links {
+        gap: 1.5rem;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .about-section {
+        padding: 24px 0 40px;
+    }
+
+    .about-grid {
+        width: calc(100% - 32px);
+        padding: 28px;
+        gap: 30px;
+        border-radius: 6px;
+    }
+
+    .about-image img {
+        height: auto;
+        width: 100%;
+    }
+
+    .about-text {
+        font-size: 16px;
+    }
+
+    .latest {
+        padding: 20px 24px 80px;
+    }
+
+    .latest h2 {
+        margin-bottom: 30px;
+    }
+
+    .latest-item {
+        margin-bottom: 28px;
+    }
+
+    .nav-links {
+        gap: 1.1rem;
+    }
+
+    .footer {
+        padding: 60px 24px;
+    }
+
+}
+
+
+/* Shared SAJA Music navigation — matched to Resources page */
+#mainNav, #mainNav.navbar-shrink {position:fixed!important;top:0;left:0;right:0;width:100%;min-height:80px;padding:0!important;margin:0;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;z-index:1030;box-sizing:border-box}
+#mainNav .site-nav-inner {flex:1;width:100%;max-width:1320px;min-height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand {display:inline-block;margin:0!important;padding:0!important;font-family:'Nunito',sans-serif;font-size:1.18rem;letter-spacing:.19em;line-height:1.4;white-space:nowrap}
+#mainNav .nav-links {margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+#mainNav .nav-links a {font-family:'Nunito',sans-serif;font-size:inherit;line-height:1.4;white-space:nowrap}
+#mainNav a {color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .nav-links a:hover {color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){#mainNav,#mainNav.navbar-shrink{min-height:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px;font-size:.7rem}#mainNav .navbar-brand{font-size:.83rem}}
+
+
+/* Quiet beta notice beneath the homepage introduction */
+.beta-note {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,.10);
+    font-size: .85rem;
+    line-height: 1.6;
+    color: #6e6863;
+}
+.beta-note a { font-weight: 700; }
+
+</style>
+</head>
+<body id="page-top">
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
+<!-- =========================
+     ABOUT
+     ========================= -->
+<section class="about-section" id="about">
+<div class="about-grid">
+<div class="about-image">
+<img alt="Black and white photograph looking along a piano keyboard" src="assets/img/saja-piano-grayscale.png"/>
+</div>
+<div class="about-text"><div class="hero-eyebrow">SAJA MUSIC</div><h1 style="font-family:'Varela Round',sans-serif;font-size:1.75rem;font-weight:500;line-height:1.35;margin:0 0 22px">Music education, open to everyone.</h1>
+<p>We create high-quality, freely accessible music education resources that combine practical musicianship, creative exploration and interactive technology to make learning music engaging and enjoyable.</p>
+
+<p>Our growing collection of resources includes interactive learning tools, exercises and teaching materials for students of all ages and skill levels, covering music theory, aural skills, rhythm, composition, improvisation, counterpoint, orchestration, music history, performance, instrumental technique and sound synthesis.</p>
+
+<p>We believe that high quality educational resources should be accessible to everyone. All our resources are freely available, with no advertising, paywalls or subscriptions required.</p>
+
+<p>Just the freedom to learn and explore music.</p>
+<p><a href="./about.html">Our Mission →</a></p>
+<div class="beta-note" role="note">SAJA Music will be in beta from November 3, 2026. We welcome feedback as we continue to improve the site. <a href="./release-notes.html">Release notes &amp; known issues →</a></div></div>
+</div>
+</section>
+<!-- =========================
+     LATEST
+     ========================= -->
+
+
+
+<section class="latest" id="latest">
+<h2>LATEST</h2>
+
+
+<div class="latest-item">
+    <span class="latest-date">12 November 2026</span>
+    <a href="./pathways.html">New Learning Pathway: Music Theory Fundamentals!</a>
+    <p>
+        We've just released a complete Music Theory Fundamentals learning pathway
+        in the Harmony &amp; Counterpoint section of our Learning Pathways!
+        Designed to take students from the very beginning, the series starts
+        with reading notes on the staff and progresses through scales,
+        intervals, triads and seventh chords, with interactive exercises
+        and opportunities to test their understanding. We are working on the follow up to this now, where we'll explore
+        advanced harmony and voice leading, laying the groundwork for
+        the fascinating world of counterpoint.
+    </p>
+</div>
+
+
+<div class="latest-item">
+    <span class="latest-date">11 November 2026</span>
+    <a href="./beat-lab.html">Welcome to the Groove and Beat Lab!</a>
+    <p>
+        It's amazing what you can do with just 16 steps and a handful of
+        percussion instruments! Depending on where you place the kick,
+        snare and hi-hat, you can create wildly different musical feels,
+        from jazz and funk to hip-hop, rock and dance music.
+        Our new Groove and Beat Lab lets you explore some classic
+        rhythmic patterns, listen to how they work, change individual
+        beats and experiment with creating your own grooves.
+        There's even a printable beat grid so students can write down
+        their favourite patterns. Have a play, move a few notes around,
+        and discover how much difference a single beat can make!
+    </p>
+</div>
+
+
+<div class="latest-item">
+    <span class="latest-date">10 November 2026</span>
+    <a href="#">Our Piano Has Arrived!</a>
+    <p>
+        After trying what feels like thousands of pianos over the last six months,
+        we've finally settled on a beautiful Alex Steinbach, found through a lovely
+        family here in Newcastle who had been taking amazing care of it. I'm incredibly fussy about pianos — the resonance,
+        the action, the unique character of each instrument - it all has to be perfect. We've absolutely fallen
+        in love with this one, so far its perfect for everything from the delicacy of Mozart
+        through to angular jazz lines. Can't wait to teach on it, make music
+        with it, and host some  house recitals here in Fennell Bay!
+    </p>
+</div>
+
+
+
+<div class="latest-item">
+    <span class="latest-date">7 November 2026</span>
+    <a href="./listening-focus-november26.html">November Listening Focus: 1865–1870</a>
+    <p>
+        What was happening in music between 1865 and 1870? Our November Listening
+        Focus explores some extraordinary works from this period, from the
+        early symphonies of Dvořák and Bruckner to Brahms, Mussorgsky and
+        Tchaikovsky. Discover the historical context, the changing size of
+        orchestras, and the challenges composers faced in getting their
+        music written, rehearsed and performed. Lots of wonderful music
+        to discover and listen to!
+    </p>
+</div>
+
+
+
+
+<div class="latest-item">
+    <span class="latest-date">6 November 2026</span>
+    <a href="./sound-of-scales.html">Sound Of Scales Lab</a>
+    <p>
+        What does a scale feel like? Our new Sound Of Scales Lab is an ambient listening environment where melodies wander through different scales and modes above a continuous C drone. Explore pitch collections from different musical traditions, experiment with melodic movement, mute individual notes, and listen to how intervals create different colours and atmospheres. Just press Play and listen!
+    </p>
+</div>
+
+
+<div class="latest-item">
+    <span class="latest-date">1 November 2026</span>
+    <a href="./beatmatrix-app.html">BeatMatrix – Now Available on the Web!</a>
+    <p>
+        We've just released a new web-based version of BeatMatrix! Originally developed as an iOS app, BeatMatrix lets you create complex rhythmic patterns with custom accents, subdivisions, repeats and tempo changes. Perfect for practising Konnokol, odd time signatures, polyrhythms and all kinds of rhythmic adventures. It's free, runs directly in your browser, and there's nothing to install!
+    </p>
+</div>
+
+
+
+<div class="latest-item">
+<span class="latest-date">19 October 2026</span>
+<a href="melody-transcription.html">Interactive Melodic Dictation</a>
+<p>
+        How much fun does this sound! Melodic Dictation can get more difficult as the melody gets longer, or depending on the intervals in the melody. I created this resourse so students can carefully build these skills one step at a time.
+    </p>
+</div>
+<div class="latest-item">
+<span class="latest-date">15 October 2026</span>
+<a href="./composers.html">Interactive Composer Timeline!</a>
+<p>
+        I have been reworking some of my old code from my digital humanities music project (many years ago, before you could do fast things with web dev!). The aim is an aid to help explore historical context of classical composers. I know, how exciting! Will try and find time to refactor more of it and release it. 
+    </p>
+</div>
+<div class="latest-item">
+<span class="latest-date">25 September 2026</span>
+<a href="./konnakol-1.html">New Konnakol Lesson</a>
+<p>
+        Such a great way to approach rhythm.
+    </p>
+</div>
+<div class="latest-item">
+<span class="latest-date">23 September 2026</span>
+<a href="./listening-diary.html">Listening Diary</a>
+<p>
+        I have wanted to code this up for ages and finally got around to it. A way to track my listening and explore new music.
+    </p>
+</div>
+<div class="latest-item">
+<span class="latest-date">21 September 2026</span>
+<a href="./score-reading-1.html">New Orchestration Template</a>
+<p>
+        Exploring ways to simplify analysis of scores. There must be a simlper way! Here is my updated template for orchestration analysis. Will post a video on this.
+    </p>
+</div>
+
+<!-- 
+<div class="latest-item">
+<span class="latest-date">12 September 2026</span>
+<a href="https://sajaproject.com/sunday-girl.html">New Music</a>
+<p>
+        Our new single from SAJA Project out now. Check it out!
+    </p>
+</div> -->
+
+
+
+
+<div class="latest-item">
+<span class="latest-date">4 September 2026</span>
+<a href="./lessons-in-fennel.html">Fennell Bay Studio &amp; Lessons</a>
+<p>
+        After a crazy few months, we have finally finished moving. To Fennell Bay on Lake Macquarie. It is lovely here! A room filled with boxes is set to become the new studio! Excited to say it should be set up for teaching in Term 4.
+    </p>
+</div>
+
+
+
+
+
+<div class="latest-item">
+<span class="latest-date">July 2026</span>
+<a href="./assets/pdf-files/Ten_Keith_Jarrett_Solos.pdf">Keith Jarrett Transcriptions</a>
+<p>
+        My book of Keith Jarrett Transcriptions. Great for practice and music analysis!
+    </p>
+</div>
+<div class="latest-item">
+<span class="latest-date">April 2026</span>
+<a href="#">Finding Notes And Keys </a>
+<p>
+        Some new interactive resources for students starting out, to learn the <a href="find-piano-key.html">different keys</a> on the piano, and the <a href="./find-note.html">different notes</a> on the clefs.   
+    </p>
+</div>
+
+
+
+
+<div class="latest-item">
+    <span class="latest-date">5 April 2026</span>
+    <a href="./programming-audio-1.html">Programming Audio on Mobile</a>
+    <p>
+        For the coding musicians out there, it's probably inevitable that you'll
+        eventually want to port your audio applications to mobile devices.
+        It can get surprisingly tricky! If you're finding yourself getting
+        frustrated, check out our
+        <a href="./programming-audio-1.html">guide to programming audio for mobile browsers</a>.
+    </p>
+</div>
+
+
+
+<div class="latest-item">
+<span class="latest-date">March 2026</span>
+<a href="./open-source-beatmatrix.html">Why SAJA Music?</a>
+<p>
+        Open sourcing BeatMatrix and SAJA Music
+    </p>
+</div>
+
+<div class="latest-item">
+<span class="latest-date">March 2026</span>
+<a href="./follow-me-transcription.html">Pat Metheny's Follow Me</a>
+<p>
+        Transcription from Imaginary Day Album.  Full of energy and joy, and so much fun to play. 
+    </p>
+</div>
+
+
+<div class="latest-item">
+<span class="latest-date">January 2026</span>
+<a href="./waltz-for-agnes-transcription.html">Marek Dykta's Waltz for Agnes </a>
+<p>
+        Always thought this piece was written by John Abercrombie. So his vibe, but turns out he was only playing on it. But the harmony here. So beautiful.  
+    </p>
+</div>
+</section>
+<!-- =========================
+     FOOTER
+     ========================= -->
+<footer class="footer" id="contact"><div>Questions, suggestions or feedback? <a href="./about.html">About SAJA Music</a></div></footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>

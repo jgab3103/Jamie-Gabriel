@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+<meta name="description" content="Explore significant musical works in their historical and geographical context."/>
+<meta name="author" content="Jamie Gabriel"/>
+
+<title>Listening in Context | SAJA Music</title>
+
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico"/>
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,500,600,700,800,900" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+:root{
+    --accent:#8B2E3C;
+    --paper:#FAFAFA;
+    --panel:#F4F1EB;
+}
+
+html{
+    scroll-behavior:smooth;
+    background:var(--paper);
+}
+
+body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    background:var(--paper);
+    color:#111;
+    line-height:1.75;
+    font-size:16.5px;
+    padding-top:80px;
+}
+
+a{
+    color:var(--accent);
+    text-decoration:none;
+    border-bottom:1px solid rgba(139,46,60,.35);
+    transition:.2s;
+}
+
+a:hover{
+    color:#111;
+    border-bottom-color:rgba(139,46,60,.75);
+}
+
+#mainNav,
+#mainNav.navbar-shrink{
+    background:var(--paper)!important;
+    border-bottom:1px solid rgba(0,0,0,.05);
+    min-height:80px;
+}
+
+#mainNav a{
+    color:#111!important;
+    text-decoration:none!important;
+    border:none!important;
+}
+
+.nav-links{
+    display:flex;
+    gap:2.5rem;
+    align-items:center;
+}
+
+.diary{
+    max-width:1100px;
+    margin:0 auto;
+    padding:60px 24px 120px;
+}
+
+.diary h1{
+    font-family:'Varela Round',sans-serif;
+    font-size:1.7rem;
+    font-weight:500;
+    text-align:center;
+    margin:0 0 18px;
+}
+
+.intro{
+    max-width:700px;
+    margin:0 auto 42px;
+    text-align:left;
+    color:#444;
+}
+
+.panel{
+    background:var(--panel);
+    padding:30px;
+    border-radius:4px;
+}
+
+.controls{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+    margin-bottom:24px;
+}
+
+.control-block{
+    min-width:0;
+}
+
+.label{
+    font-size:.8rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-weight:700;
+    color:rgba(0,0,0,.55);
+    margin-bottom:8px;
+}
+
+.range-description{
+    margin-bottom:8px;
+}
+
+.range-slider{
+    position:relative;
+    height:24px;
+    margin-top:4px;
+}
+
+.range-slider::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:9px;
+    height:6px;
+    background:#D8D1CA;
+    border-radius:3px;
+}
+
+.range-slider input[type=range]{
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:24px;
+    margin:0;
+    padding:0;
+    background:transparent;
+    pointer-events:none;
+    appearance:none;
+    -webkit-appearance:none;
+}
+
+.range-slider input[type=range]::-webkit-slider-runnable-track{
+    height:6px;
+    background:transparent;
+    border:none;
+}
+
+.range-slider input[type=range]::-moz-range-track{
+    height:6px;
+    background:transparent;
+    border:none;
+}
+
+.range-slider input[type=range]::-webkit-slider-thumb{
+    appearance:none;
+    -webkit-appearance:none;
+    width:16px;
+    height:16px;
+    margin-top:-5px;
+    border-radius:50%;
+    border:2px solid #FAFAFA;
+    background:#8B2E3C;
+    box-shadow:0 1px 3px rgba(0,0,0,.25);
+    pointer-events:auto;
+    cursor:pointer;
+}
+
+.range-slider input[type=range]::-moz-range-thumb{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    border:2px solid #FAFAFA;
+    background:#8B2E3C;
+    box-shadow:0 1px 3px rgba(0,0,0,.25);
+    pointer-events:auto;
+    cursor:pointer;
+}
+
+#maxYearSlider,
+#maxListenSlider{
+    z-index:2;
+}
+
+#minYearSlider,
+#minListenSlider{
+    z-index:3;
+}
+
+#minYearValue,
+#maxYearValue,
+#minListenValue,
+#maxListenValue{
+    color:var(--accent);
+    font-weight:700;
+}
+
+select,
+#searchFilter{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid rgba(0,0,0,.15);
+    background:white;
+    font-family:inherit;
+    font-size:15px;
+}
+
+.listen-selects{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.listen-select-label{
+    font-size:.75rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    font-weight:700;
+    color:rgba(0,0,0,.55);
+    margin-bottom:5px;
+}
+
+.view-tabs{
+    display:flex;
+    gap:0;
+    margin-bottom:16px;
+    border-bottom:1px solid rgba(0,0,0,.12);
+}
+
+.view-tab{
+    border:none;
+    background:transparent;
+    padding:9px 18px;
+    font-family:'Nunito',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    color:rgba(0,0,0,.55);
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+}
+
+.view-tab.active{
+    color:var(--accent);
+    border-bottom-color:var(--accent);
+}
+
+.view-tab:hover{
+    color:#111;
+}
+
+#map{
+    height:560px;
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,.08);
+}
+
+.table-view{
+    display:none;
+    overflow-x:auto;
+}
+
+.works-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+    background:#fff;
+}
+
+.works-table th,
+.works-table td{
+    padding:10px 12px;
+    text-align:left;
+    border-bottom:1px solid rgba(0,0,0,.08);
+    vertical-align:top;
+}
+
+.works-table th{
+    background:#F4F1EB;
+    font-weight:700;
+    color:#333;
+    white-space:nowrap;
+    cursor:pointer;
+    user-select:none;
+}
+
+.works-table th:hover{
+    color:var(--accent);
+}
+
+.works-table th.sort-asc::after{
+    content:" ↑";
+    color:var(--accent);
+}
+
+.works-table th.sort-desc::after{
+    content:" ↓";
+    color:var(--accent);
+}
+
+.works-table td:first-child{
+    font-weight:700;
+}
+
+.works-table .period-cell{
+    white-space:nowrap;
+}
+
+.works-table small{
+    color:#666;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-top:16px;
+    color:#555;
+    font-size:.95rem;
+}
+
+.composer-label{
+    background:#FFFFFF;
+    border:none;
+    border-radius:3px;
+    box-shadow:0 1px 3px rgba(0,0,0,.18);
+    color:#6F202F;
+    font-family:'Nunito',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    white-space:nowrap;
+    padding:2px 5px;
+}
+
+.composer-label:before{
+    display:none;
+}
+
+.leaflet-popup-content{
+    font-family:'Nunito',sans-serif;
+    min-width:190px;
+}
+
+.leaflet-popup-content h3{
+    margin:0 0 6px;
+    font-size:1rem;
+    color:var(--accent);
+}
+
+.leaflet-popup-content p{
+    margin:5px 0;
+    line-height:1.45;
+}
+
+.footer{
+    background:var(--paper);
+    border-top:1px solid rgba(0,0,0,.06);
+    padding:80px 30px;
+    text-align:center;
+    font-size:.95rem;
+    color:rgba(0,0,0,.7);
+}
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:1.5rem;
+    }
+
+    .panel{
+        padding:24px;
+    }
+
+}
+
+@media(max-width:700px){
+
+    #map{
+        height:420px;
+    }
+
+    .nav-links{
+        gap:1rem;
+    }
+
+    .diary{
+        padding:45px 18px 90px;
+    }
+
+    .composer-label{
+        font-size:11px;
+        padding:2px 4px;
+    }
+
+    .view-tab{
+        padding:8px 14px;
+    }
+
+    .works-table{
+        font-size:13px;
+    }
+
+    .works-table th,
+    .works-table td{
+        padding:8px 10px;
+    }
+
+}
+
+
+.preset-years{display:flex;gap:8px;flex-wrap:wrap}
+.preset-years button{border:1px solid #d8d1ca;border-radius:4px;padding:8px 12px;background:white;color:#333;font:700 13px 'Nunito',sans-serif;cursor:pointer}
+.preset-years button:hover,.preset-years button.active{background:var(--accent);border-color:var(--accent);color:white}
+.range-description{font-size:1rem}
+.works-table td:last-child{min-width:190px}
+.empty-works{padding:30px;text-align:center;color:#666;background:white}
+/* Shared SAJA Music navigation */
+#mainNav,#mainNav.navbar-shrink{position:fixed!important;top:0;left:0;right:0;width:100%;min-height:80px;padding:0!important;margin:0;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;z-index:1030;box-sizing:border-box}
+#mainNav .site-nav-inner{flex:1;width:100%;max-width:1320px;min-height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand{display:inline-block;margin:0!important;padding:0!important;font-family:'Nunito',sans-serif;font-size:1.18rem;letter-spacing:.19em;line-height:1.4;white-space:nowrap}
+#mainNav .nav-links{margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+#mainNav .nav-links a{font-family:'Nunito',sans-serif;font-size:inherit;line-height:1.4;white-space:nowrap}
+#mainNav a{color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .nav-links a:hover{color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){#mainNav,#mainNav.navbar-shrink{min-height:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px;font-size:.7rem}#mainNav .navbar-brand{font-size:.83rem}}
+
+/* Mobile-only readable map detail dialog; desktop Leaflet popups unchanged. */
+.mobile-diary-dialog{border:0;border-radius:12px;padding:0;width:min(92vw,480px);max-height:min(82dvh,740px);background:var(--paper);color:#111;box-shadow:0 16px 65px rgba(0,0,0,.25)}
+.mobile-diary-dialog::backdrop{background:rgba(20,17,16,.48)}
+.mobile-diary-dialog-inner{padding:22px 23px 26px;max-height:min(82dvh,740px);overflow-y:auto;overscroll-behavior:contain;font-family:'Nunito',sans-serif;line-height:1.55}
+.mobile-diary-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mobile-diary-dialog-top span{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.mobile-diary-close{border:1px solid #ded8d4;border-radius:6px;background:#fff;color:#222;font:700 1.35rem/1 'Nunito',sans-serif;cursor:pointer;width:40px;height:40px;flex:none}
+.mobile-diary-dialog-content h3{font-family:'Varela Round',sans-serif;color:var(--accent);font-size:1.15rem;margin:12px 0 8px}
+.mobile-diary-dialog-content p{margin:10px 0;line-height:1.55;overflow-wrap:anywhere}
+@media(min-width:701px){.mobile-diary-dialog{display:none}}
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+  <div class="site-nav-inner">
+    <a class="navbar-brand" href="./index.html">SAJA MUSIC</a>
+    <div class="nav-links">
+      <a href="./teaching.html">Discover</a>
+      <a href="./pathways.html">Learn</a>
+      <a href="./about.html">About</a>
+    </div>
+  </div>
+</nav>
+
+<section class="diary">
+
+    <h1>Listening in Context</h1>
+
+<p class="intro">
+    Explore music through time and place. Choose a period — perhaps 1860 to 1870 —
+    to discover significant works composed around the world, where they were written,
+    and when and where they were first performed. Switch between the map and the
+    chronological list to find connections across composers, places and traditions.
+    Use the works as a starting point for listening and further exploration.
+    <br><br>
+ 
+</p>
+
+    <div class="panel">
+
+        <div class="controls">
+
+            <div class="control-block">
+
+                <div class="label">Composition</div>
+
+                <div class="range-description">
+                    Show works dated from
+                    <span id="minYearValue">1600</span>
+                    to
+                    <span id="maxYearValue">2026</span>
+                </div>
+
+                <div class="range-slider">
+
+                    <input
+                        id="minYearSlider"
+                        type="range"
+                        min="1600"
+                        max="2026"
+                        value="1600"
+                    >
+
+                    <input
+                        id="maxYearSlider"
+                        type="range"
+                        min="1600"
+                        max="2026"
+                        value="2026"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="control-block">
+                <div class="label">Explore a period</div>
+                <div class="preset-years" aria-label="Suggested date ranges">
+                    <button type="button" data-start="1600" data-end="1750">1600–1750</button>
+                    <button type="button" data-start="1750" data-end="1820">1750–1820</button>
+                    <button type="button" data-start="1820" data-end="1900">1820–1900</button>
+                    <button type="button" data-start="1860" data-end="1870">1860–1870</button>
+                    <button type="button" data-start="1900" data-end="1950">1900–1950</button>
+                    <button type="button" data-start="1950" data-end="2026">1950–2026</button>
+                    <button type="button" id="allYears">All years</button>
+                </div>
+            </div>
+
+            <div class="control-block">
+
+                <div class="label">Search anything</div>
+
+                <input
+                    id="searchFilter"
+                    type="search"
+                    placeholder="Composer, work, period, city, notes..."
+                    aria-label="Search works by composer, title, period or place"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="view-tabs">
+
+            <button
+                class="view-tab active"
+                data-view="map-view"
+                type="button"
+            >
+                Map
+            </button>
+
+            <button
+                class="view-tab"
+                data-view="table-view"
+                type="button"
+            >
+                Table
+            </button>
+
+        </div>
+
+        <div id="map" class="map-view"></div>
+
+        <div id="table-view" class="table-view">
+
+            <table class="works-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th data-sort="composer">
+                            Composer
+                        </th>
+
+                        <th data-sort="title">
+                            Work
+                        </th>
+
+                        <th data-sort="year">
+                            Year
+                        </th>
+
+                        <th data-sort="composedPlace">
+                            Place composed
+                        </th>
+
+                        <th data-sort="firstPerformancePlace">
+                            First performed
+                        </th>
+
+                        <th data-sort="period">
+                            Period
+                        </th>
+
+                        <th data-sort="notes">
+                            About the work
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="worksTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="stats">
+
+            <div>
+                <span id="count">0</span> works visible
+            </div>
+
+            <div>
+                1600–2026
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="diary" id="about-this-explorer">
+    <h2>Explore, compare, listen</h2>
+    <p>
+        Music history is not a single sequence of styles. Works written in the same
+        decade can reveal very different musical worlds, shaped by local traditions,
+        cultural exchange, travel, technology and performance. Narrow the dates,
+        move around the map, and listen to contrasting works from the same period.
+    </p>
+    <p>
+        The map uses the place of composition recorded for each work; a first
+        performance may have taken place somewhere else, and many works were
+        composed over several years or in more than one location. Dates and places
+        are a guide to exploration rather than a complete historical account.
+        This is a growing, selective collection, not an exhaustive catalogue.
+    </p>
+</section>
+
+<footer class="footer">
+
+    <div>
+       SAJA MUSIC
+    </div>
+
+</footer>
+
+
+<!-- Only used for map-marker details on mobile screens. -->
+<dialog id="mobileDiaryDialog" class="mobile-diary-dialog" aria-label="Music work details">
+  <div class="mobile-diary-dialog-inner">
+    <div class="mobile-diary-dialog-top"><span>Listening in context</span><button type="button" class="mobile-diary-close" id="mobileDiaryClose" aria-label="Close details">×</button></div>
+    <div class="mobile-diary-dialog-content" id="mobileDiaryContent"></div>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="works.js"></script>
+
+<script>
+/* This page continues to read the original works.js records and their existing fields.
+   Historical year, not listening date, determines which works appear. */
+const WORKS = typeof works !== 'undefined' && Array.isArray(works) ? works : [];
+const yearMin = document.getElementById('minYearSlider');
+const yearMax = document.getElementById('maxYearSlider');
+const yearMinLabel = document.getElementById('minYearValue');
+const yearMaxLabel = document.getElementById('maxYearValue');
+const search = document.getElementById('searchFilter');
+const count = document.getElementById('count');
+const tableBody = document.getElementById('worksTableBody');
+const mapEl = document.getElementById('map');
+const tableEl = document.getElementById('table-view');
+const dialog = document.getElementById('mobileDiaryDialog');
+const dialogContent = document.getElementById('mobileDiaryContent');
+document.getElementById('mobileDiaryClose').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{ if(e.target===dialog)dialog.close(); });
+
+const map = L.map('map',{worldCopyJump:true}).setView([25,10],2);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+const markers = L.layerGroup().addTo(map);
+let sortField='year', sortDirection='asc';
+const colors={Baroque:'#8B2E3C',Classical:'#3B5B92',Romantic:'#5F7A39',Modern:'#B36B2C',Jazz:'#222222'};
+const text = value => value == null || value === '' ? '—' : String(value);
+const safe = value => text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const validYear = work => Number.isFinite(Number(work.year));
+
+function matchingWorks(){
+  const lo=Number(yearMin.value),hi=Number(yearMax.value);
+  const terms=search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  return WORKS.filter(w=>{
+    if(!validYear(w)||Number(w.year)<lo||Number(w.year)>hi)return false;
+    const haystack=[w.composer,w.title,w.year,w.composedPlace,w.birthplace,
+      w.firstPerformancePlace,w.firstPerformanceDate,w.period,w.notes]
+      .filter(v=>v!=null).join(' ').toLocaleLowerCase();
+    return terms.every(t=>haystack.includes(t));
+  });
+}
+function setRange(start,end){
+  yearMin.value=start;yearMax.value=end;update();
+}
+function update(changed){
+  if(Number(yearMin.value)>Number(yearMax.value)){
+    if(changed===yearMin) yearMax.value=yearMin.value;
+    else yearMin.value=yearMax.value;
+  }
+  yearMinLabel.textContent=yearMin.value;
+  yearMaxLabel.textContent=yearMax.value;
+  document.querySelectorAll('.preset-years [data-start]').forEach(b=>{
+    const selected=Number(b.dataset.start)===Number(yearMin.value)&&Number(b.dataset.end)===Number(yearMax.value);
+    b.classList.toggle('active',selected);
+    b.setAttribute('aria-pressed',String(selected));
+  });
+  const visible=matchingWorks();
+  count.textContent=visible.length;
+  markers.clearLayers();
+  const bounds=[];
+  visible.forEach(w=>{
+    const lat=Number(w.lat),lng=Number(w.lng);
+    if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+    const marker=L.circleMarker([lat,lng],{radius:7,fillColor:colors[w.period]||'#8B2E3C',color:'#fff',weight:2,fillOpacity:1});
+    const surname=String(w.composer||'Composer').split(',')[0].trim();
+    marker.bindTooltip(surname,{permanent:true,direction:'right',offset:[10,0],className:'composer-label'});
+    const biography=(w.born||w.died||w.birthplace)
+      ? `<p>${safe(w.born||'?')}–${safe(w.died||'present')} · Born: ${safe(w.birthplace)}</p>` : '';
+    const html=`<p><strong>${safe(w.composer)}</strong></p>${biography}
+      <h3>${safe(w.title)}</h3>
+      <p><em>Composed:</em> ${safe(w.year)} · ${safe(w.composedPlace)}</p>
+      <p><em>First performed:</em> ${safe(w.firstPerformancePlace)}<br>
+      <em>First performance date:</em> ${safe(w.firstPerformanceDate)}</p>
+      <p><em>Period:</em> ${safe(w.period)}</p>
+      ${w.notes?`<p><em>About the work:</em> ${safe(w.notes)}</p>`:''}`;
+    marker.bindPopup(html);
+    marker.on('click',()=>{
+      if(window.matchMedia('(max-width:700px)').matches){
+        marker.closePopup();dialogContent.innerHTML=html;
+        if(!dialog.open)dialog.showModal();
+      }
+    });
+    marker.addTo(markers);bounds.push([lat,lng]);
+  });
+  if(bounds.length)map.fitBounds(bounds,{padding:[40,40],maxZoom:5});
+  else map.setView([25,10],2);
+  renderTable(visible);
+}
+function renderTable(data=matchingWorks()){
+  const sorted=[...data].sort((a,b)=>{
+    const av=a[sortField]??'',bv=b[sortField]??'';
+    const comparison=(sortField==='year')?Number(av)-Number(bv):String(av).localeCompare(String(bv));
+    return sortDirection==='asc'?comparison:-comparison;
+  });
+  tableBody.innerHTML=sorted.length?sorted.map(w=>`<tr>
+    <td>${safe(w.composer)}</td><td>${safe(w.title)}</td><td>${safe(w.year)}</td>
+    <td>${safe(w.composedPlace)}</td>
+    <td>${safe(w.firstPerformancePlace)}${w.firstPerformanceDate?`<br><small>${safe(w.firstPerformanceDate)}</small>`:''}</td>
+    <td class="period-cell">${safe(w.period)}</td><td>${safe(w.notes)}</td>
+  </tr>`).join(''):'<tr><td colspan="7" class="empty-works">No works match these dates and search terms. Try widening the range.</td></tr>';
+  document.querySelectorAll('.works-table th').forEach(th=>{
+    th.classList.toggle('sort-asc',th.dataset.sort===sortField&&sortDirection==='asc');
+    th.classList.toggle('sort-desc',th.dataset.sort===sortField&&sortDirection==='desc');
+  });
+}
+yearMin.addEventListener('input',()=>update(yearMin));
+yearMax.addEventListener('input',()=>update(yearMax));
+search.addEventListener('input',()=>update());
+document.querySelectorAll('.preset-years [data-start]').forEach(b=>b.addEventListener('click',()=>setRange(Number(b.dataset.start),Number(b.dataset.end))));
+document.getElementById('allYears').addEventListener('click',()=>setRange(1600,2026));
+document.querySelectorAll('.works-table th').forEach(th=>th.addEventListener('click',()=>{
+  if(sortField===th.dataset.sort)sortDirection=sortDirection==='asc'?'desc':'asc';
+  else{sortField=th.dataset.sort;sortDirection='asc';}
+  renderTable();
+}));
+document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t===tab));
+  const showMap=tab.dataset.view==='map-view';
+  mapEl.style.display=showMap?'block':'none';tableEl.style.display=showMap?'none':'block';
+  if(showMap)setTimeout(()=>map.invalidateSize(),50);
+  else renderTable();
+}));
+update();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

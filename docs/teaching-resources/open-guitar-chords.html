@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Beginner open guitar chords and simple song progressions – SAJA Music">
+<meta name="author" content="SAJA Music">
+<title>Open Guitar Chords | SAJA Music</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,500,600,700,800,900" rel="stylesheet">
+<link href="css/styles.css" rel="stylesheet">
+<style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;font-family:'Nunito',sans-serif;background:var(--paper);color:#111;line-height:1.75;font-size:16.5px;padding-top:80px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(139,46,60,.35)}
+a:hover{color:#111}
+#mainNav,#mainNav.navbar-shrink{background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.05);min-height:80px}
+#mainNav a{color:#111!important;text-decoration:none!important;border:none!important}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.article{max-width:1100px;margin:0 auto;padding:60px 24px 100px}
+.back-link{display:inline-block;margin-bottom:24px;font-size:.95rem}
+h1,h2,h3{font-family:'Varela Round',sans-serif;font-weight:500}
+h1{font-size:1.9rem;margin:0 0 10px}h2{font-size:1.4rem;margin-top:50px;border-bottom:1px solid #ddd;padding-bottom:12px}
+.meta{color:#777;font-size:.9rem;margin-bottom:28px}
+p{max-width:75ch}
+.controls{background:var(--panel);padding:22px 24px;border-radius:4px;margin:25px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+.controls label{display:block;font-size:.9rem;font-weight:700;margin-bottom:5px}
+.controls select{background:#fff;border:1px solid #bbb;border-radius:4px;padding:11px 13px;font:inherit;min-width:220px;max-width:100%;width:100%}
+.control-item{flex:1 1 230px}
+button{font:inherit;padding:10px 16px;border:1px solid #b9b1ac;background:white;border-radius:4px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+.diagram-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:24px 0}
+.chord-card{background:white;border:1px solid #e0dedb;border-radius:5px;padding:15px;min-width:0;text-align:center}
+.chord-card h3{font-size:1.12rem;margin:0 0 4px}
+.chord-card svg{display:block;width:100%;max-width:210px;margin:auto}
+.chord-card small{color:#666;display:block}
+.chord-card button{margin-top:8px;font-size:.8rem;padding:5px 11px}
+.chord-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.info{background:var(--panel);padding:17px 20px;border-radius:4px;margin:18px 0}
+ .progression{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0 26px}
+.progression button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:72px;padding:8px 4px;background:#fff;border:1px solid #cfc8c1;border-radius:3px;color:var(--accent)}
+.progression button:hover{background:var(--panel)}
+.bar-chord{font-family:'Varela Round',sans-serif;font-size:1rem;font-weight:600;line-height:1.2}
+.bar-slashes{font-family:'Nunito',sans-serif;font-size:1.05rem;letter-spacing:.13em;color:#555;line-height:1.2}
+.song-chord-heading{font-size:1rem;margin:24px 0 8px}
+#songChords{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+#songChords .chord-card{padding:8px}
+#songChords .chord-card h3{font-size:.95rem}
+#songChords .chord-card svg{max-width:135px}
+#songChords .chord-card small{font-size:.72rem}
+#songChords .chord-card button{font-size:.7rem;padding:4px 7px}
+@media(max-width:600px){#songChords{grid-template-columns:repeat(2,minmax(0,1fr))}.progression{gap:5px}.progression button{min-height:61px;padding:6px 2px}.bar-chord{font-size:.86rem}.bar-slashes{font-size:.8rem;letter-spacing:0}}
+.song-details{margin:12px 0;color:#555}
+.footer{background:var(--paper);border-top:1px solid rgba(0,0,0,.06);padding:60px 30px;text-align:center;color:#666}
+[hidden]{display:none!important}
+@media(max-width:900px){.diagram-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.nav-links{gap:1.2rem;font-size:.9rem}.article{padding:35px 16px 75px}.diagram-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.nav-links{gap:.6rem;font-size:.78rem}.diagram-grid{gap:8px}.chord-card{padding:8px}}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+ body{padding-top:0!important;background:white!important;font-size:11pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #mainNav,.back-link,.controls,.footer,.chord-card button,.print-button{display:none!important}
+ .article{padding:0!important;max-width:none!important}
+ h1{font-size:19pt;margin:0 0 5mm}h2{font-size:14pt;margin:6mm 0 3mm}h3{break-after:avoid}
+ p,.info{margin:3mm 0;font-size:10pt}.info{padding:3mm}
+ .diagram-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3mm}
+ .chord-card{break-inside:avoid;page-break-inside:avoid;padding:2mm}
+ .chord-card svg{max-width:38mm}
+ .progression{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2mm}
+ .progression button{min-height:16mm;padding:2mm;border:1px solid #888;break-inside:avoid}
+ .bar-chord{font-size:11pt}.bar-slashes{font-size:11pt}
+ #songChords{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #songChords .chord-card svg{max-width:30mm}
+ body.print-chords #songSection,body.print-song #librarySection{display:none!important}
+ body.print-song #songSection>p:first-of-type{display:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="container px-4 px-lg-5"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./resources.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
+<main class="article">
+<a class="back-link" href="./resources.html">← Back to Discovery</a>
+<h1>Open Guitar Chords</h1>
+<div class="meta">Guitar Foundations · Standard tuning (E–A–D–G–B–E) · Beginner</div>
+<p>Learn the most useful open-position guitar chords. Choose a chord to see where your fingers go, then practise changing between chords using the progressions below.</p>
+<div class="info"><strong>Reading the diagrams:</strong> The six vertical lines are the guitar strings, with the thickest (low E) on the left. <strong>●</strong> shows a finger position; <strong>○</strong> means play the open string; <strong>×</strong> means don't play that string. Finger numbers are 1 = index, 2 = middle, 3 = ring, 4 = little finger. F uses a small barre across the first two strings.</div>
+<section id="librarySection"><h2>1. Chord Library</h2>
+<div class="controls"><div class="control-item"><label for="chordSelect">Choose a chord</label><select id="chordSelect"><option value="all">All open chords</option></select></div><button class="print-button" type="button" onclick="printSection('chords')">Print / Save to PDF</button></div>
+<div class="diagram-grid" id="chordLibrary"></div></section>
+<section id="songSection"><h2>2. Songs &amp; Chord Progressions</h2>
+<p>Choose a progression to see the chords in order. Each chord is shown for one bar unless otherwise indicated. The original practice exercises are deliberately simple; familiar-song examples are simplified practice versions and may differ from recordings.</p>
+<div class="controls"><div class="control-item"><label for="songSelect">Choose a song or exercise</label><select id="songSelect"></select></div><button class="print-button" type="button" onclick="printSection('song')">Print / Save to PDF</button></div>
+<h3 id="songTitle"></h3><p id="songDescription" class="song-details"></p>
+<div class="progression" id="progression"></div>
+<h4 class="song-chord-heading">Chords used in this progression</h4><div class="diagram-grid" id="songChords"></div>
+<div class="info"><strong>Practice tip:</strong> Start with four slow down-strums per chord. When you can change chords comfortably, try <strong>down, down–up, up–down–up</strong> across each bar. Keep a steady pulse, even if you need to slow down.</div></section>
+</main>
+<footer class="footer">SAJA MUSIC<a href="https://saja-music.com/">saja-music.com</a></footer>
+<script>
+// Frets and fingers run from the lowest E string to the highest E string.
+// -1 = muted; 0 = open. Finger 0 indicates no finger.
+const chords={
+"A": {frets:[-1,0,2,2,2,0],fingers:[0,0,1,2,3,0]},
+"Am":{frets:[-1,0,2,2,1,0],fingers:[0,0,2,3,1,0]},
+"A7":{frets:[-1,0,2,0,2,0],fingers:[0,0,2,0,3,0]},
+"B7":{frets:[-1,2,1,2,0,2],fingers:[0,2,1,3,0,4]},
+"C": {frets:[-1,3,2,0,1,0],fingers:[0,3,2,0,1,0]},
+"C7":{frets:[-1,3,2,3,1,0],fingers:[0,3,2,4,1,0]},
+"D": {frets:[-1,-1,0,2,3,2],fingers:[0,0,0,1,3,2]},
+"Dm":{frets:[-1,-1,0,2,3,1],fingers:[0,0,0,2,3,1]},
+"D7":{frets:[-1,-1,0,2,1,2],fingers:[0,0,0,2,1,3]},
+"E": {frets:[0,2,2,1,0,0],fingers:[0,2,3,1,0,0]},
+"Em":{frets:[0,2,2,0,0,0],fingers:[0,2,3,0,0,0]},
+"E7":{frets:[0,2,0,1,0,0],fingers:[0,2,0,1,0,0]},
+"F": {frets:[-1,-1,3,2,1,1],fingers:[0,0,3,2,1,1],note:"Small barre: index finger covers the B and high E strings."},
+"G": {frets:[3,2,0,0,0,3],fingers:[2,1,0,0,0,3]},
+"G7":{frets:[3,2,0,0,0,1],fingers:[3,2,0,0,0,1]}
+};
+const songs=[
+{title:"First chord changes: Em and G",chords:["Em","G","Em","G"],description:"Original two-chord exercise · Four steady beats on each chord."},
+{title:"A little folk tune",chords:["G","C","G","D","G","C","D","G"],description:"Original exercise · G major · Try four down-strums per bar."},
+{title:"Four-chord pop progression",chords:["G","D","Em","C","G","D","Em","C"],description:"Original exercise · A common I–V–vi–IV progression."},
+{title:"Another pop progression",chords:["C","G","Am","F","C","G","Am","F"],description:"Original exercise · Practise moving into the small F chord."},
+{title:"Minor-key mood",chords:["Am","G","F","E","Am","G","F","E"],description:"Original exercise · Listen to how E leads back to Am."},
+{title:"Twelve-bar blues in A",chords:["A7","A7","A7","A7","D7","D7","A7","A7","E7","D7","A7","E7"],description:"Traditional 12-bar blues form · One chord per bar."},
+{title:"Twelve-bar blues in E",chords:["E7","E7","E7","E7","A7","A7","E7","E7","B7","A7","E7","B7"],description:"Traditional 12-bar blues form · One chord per bar."},
+{title:"Knockin' on Heaven's Door — simplified",chords:["G","D","Am","Am","G","D","C","C"],description:"Bob Dylan · Simplified repeating progression; chord timing and arrangement vary by version."},
+{title:"Three Little Birds — simplified",chords:["A","D","E","A"],description:"Bob Marley & The Wailers · Simplified three-chord practice pattern, not a complete transcription."},
+{title:"Leaving on a Jet Plane — simplified",chords:["G","C","G","C","G","C","D","D"],description:"John Denver · Simplified practice pattern; not a complete transcription."}
+];
+// Print only the selected resource, using the browser's native print / PDF dialog.
+// The print state is cleared after printing (and also on return from the dialog).
+function printSection(section){
+ document.body.classList.remove("print-chords","print-song");
+ document.body.classList.add(section==="song"?"print-song":"print-chords");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()));
+}
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-chords","print-song"));
+const ns="http://www.w3.org/2000/svg";
+function svgEl(tag,attrs={},text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;return e}
+function diagram(name){
+ const {frets,fingers}=chords[name],svg=svgEl("svg",{viewBox:"0 0 210 220",role:"img","aria-label":name+" guitar chord diagram"});
+ const xs=[30,60,90,120,150,180],top=40,step=32;
+ xs.forEach((x,i)=>{svg.append(svgEl("line",{x1:x,y1:top,x2:x,y2:top+5*step,stroke:"#777","stroke-width":i<3?1.8:1.2}));
+ svg.append(svgEl("text",{x,"y":25,"text-anchor":"middle","font-size":17,fill:"#333"},frets[i]===-1?"×":frets[i]===0?"○":""));
+ });
+ for(let f=0;f<=5;f++)svg.append(svgEl("line",{x1:30,y1:top+f*step,x2:180,y2:top+f*step,stroke:"#777","stroke-width":f===0?5:1.2}));
+ frets.forEach((f,i)=>{if(f<=0)return;const y=top+(f-.5)*step;
+ svg.append(svgEl("circle",{cx:xs[i],cy:y,r:13,fill:"#963849"}));
+ svg.append(svgEl("text",{x:xs[i],y:y+4.5,"text-anchor":"middle","font-size":13,"font-weight":"bold",fill:"white"},fingers[i]||""));
+ });
+ return svg;
+}
+function card(name,interactive=false){
+ const d=document.createElement("div");d.className="chord-card";
+ const h=document.createElement("h3");h.textContent=name;d.append(h,diagram(name));
+ const small=document.createElement("small");small.textContent=chords[name].frets.map(v=>v<0?"x":v).join(" – ");d.append(small);
+ if(chords[name].note){const n=document.createElement("small");n.textContent=chords[name].note;d.append(n)}
+ if(interactive){const b=document.createElement("button");b.type="button";b.textContent="Show in library";b.addEventListener("click",()=>{document.getElementById("chordSelect").value=name;renderLibrary();document.getElementById("chordLibrary").scrollIntoView({behavior:"smooth",block:"center"})});d.append(b)}
+ return d;
+}
+const chordSelect=document.getElementById("chordSelect"),songSelect=document.getElementById("songSelect");
+Object.keys(chords).forEach(name=>chordSelect.add(new Option(name,name)));
+songs.forEach((s,i)=>songSelect.add(new Option(s.title,i)));
+function renderLibrary(){const names=chordSelect.value==="all"?Object.keys(chords):[chordSelect.value];document.getElementById("chordLibrary").replaceChildren(...names.map(n=>card(n)))}
+function renderSong(){const s=songs[Number(songSelect.value)],prog=document.getElementById("progression");
+ document.getElementById("songTitle").textContent=s.title;document.getElementById("songDescription").textContent=s.description;
+ prog.replaceChildren();s.chords.forEach((name,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML="";const symbol=document.createElement("span");symbol.className="bar-chord";symbol.textContent=name;const slashes=document.createElement("span");slashes.className="bar-slashes";slashes.textContent="/ / / /";b.append(symbol,slashes);b.title="Show "+name+" in chord library";b.setAttribute("aria-label","Bar "+(i+1)+": "+name);b.onclick=()=>{chordSelect.value=name;renderLibrary();document.getElementById("chordLibrary").scrollIntoView({behavior:"smooth",block:"center"})};prog.append(b)});
+ document.getElementById("songChords").replaceChildren(...[...new Set(s.chords)].map(n=>card(n,true)));
+}
+chordSelect.addEventListener("change",renderLibrary);songSelect.addEventListener("change",renderSong);renderLibrary();renderSong();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

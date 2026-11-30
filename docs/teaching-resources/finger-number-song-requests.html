@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Beginner piano songs using finger numbers instead of sheet music | SAJA Music"><title>Finger Number Songs | SAJA Music</title>
+<link rel="icon" href="assets/favicon.ico"><link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"><link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet"><link href="css/styles.css" rel="stylesheet">
+<style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB;--ink:#29252a;--muted:#675e62}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#111;font:16.5px/1.75 Nunito,Arial,sans-serif;padding-top:80px}a{color:var(--accent)}
+#mainNav,#mainNav.navbar-shrink{background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);min-height:80px}#mainNav{display:flex;align-items:center;width:100%;left:0;right:0;top:0;z-index:1030;position:fixed;padding:0}#mainNav a{color:#111!important;text-decoration:none!important;border:0!important}#mainNav .site-nav-inner{flex:1;width:100%;max-width:1320px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;min-height:80px}#mainNav .navbar-brand{display:inline-block;margin:0;padding:0;white-space:nowrap;letter-spacing:.19em;font-size:1.18rem;font-family:'Varela Round',sans-serif}#mainNav .nav-links{margin-left:auto;display:flex;gap:2.5rem;align-items:center}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}@media(max-width:600px){body{padding-top:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+main.article{max-width:960px;margin:auto;padding:55px 24px 100px}.back-link{font-size:.92rem}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:900}h1,h2,h3{font-family:'Varela Round',sans-serif;font-weight:400;line-height:1.35}h1{font-size:2rem;margin:8px 0 10px}h2{font-size:1.35rem}.lead{color:var(--muted);max-width:72ch}.intro{background:var(--panel);padding:20px 25px;border-radius:6px;margin:25px 0}.intro p{margin:0 0 8px}.intro p:last-child{margin:0}
+.song-picker{display:block;width:100%;max-width:420px;margin:16px 0 24px;padding:12px 14px;border:1px solid #d7c9c4;border-radius:5px;background:#fff;color:#29252a;font:700 15px Nunito,sans-serif}.song-choice{font:800 14px Nunito,sans-serif;border:1px solid #d7c9c4;background:white;border-radius:5px;padding:12px 17px;cursor:pointer}.song-choice[aria-pressed="true"]{background:var(--accent);color:white;border-color:var(--accent)}.song-choice:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #bd8b93;outline-offset:3px}
+.song-header{margin:30px 0 16px}.song-header h2{font-size:1.65rem;margin:0 0 3px}.song-header p{margin:3px 0;color:var(--muted)}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:var(--panel);padding:18px;border-radius:5px;margin:18px 0 22px}.btn{background:var(--accent);color:white;border:0;border-radius:4px;padding:11px 17px;font:800 14px Nunito,sans-serif;cursor:pointer}.btn.secondary{background:white;color:var(--accent);border:1px solid #c8a7ad}.tempo{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}.tempo input{width:115px;accent-color:var(--accent)}.status{font-size:13px;color:var(--muted)}audio{display:block;width:100%;margin:14px 0 6px}
+.part{background:white;border:1px solid #e6ddda;border-radius:5px;padding:23px;margin-bottom:22px}.part-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.part-number{color:var(--accent);font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:12px}.part h3{font-size:1.2rem;margin:2px 0}.instruction{margin:12px 0 16px}.hand-position{display:inline-block;background:var(--panel);padding:7px 12px;border-radius:4px;font-weight:800;font-size:14px;margin-bottom:14px}.notes{display:flex;flex-direction:column;gap:14px;padding:3px 2px 14px}.note-row{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));column-gap:0;width:100%;position:relative}.note-row .note{grid-column:span var(--units);min-width:0;margin-right:3px}.note-row.row-pair-end{margin-bottom:22px}.note-row::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent calc(50% - 1px),#e7dfdc calc(50% - 1px),#e7dfdc calc(50% + 1px),transparent calc(50% + 1px));opacity:.65}.thumb-shift-row{margin:5px 0 0}.note{min-height:92px;border:2px solid #ded5d2;border-radius:5px;text-align:center;padding:12px 5px 8px}.note.active{border-color:var(--accent);background:#f8edef}.thumb-shift{flex:0 0 175px;align-self:stretch;background:var(--panel);border-left:3px solid var(--accent);border-radius:4px;padding:9px 12px;font-size:12px;line-height:1.4}.thumb-shift strong,.thumb-shift span{display:block}.thumb-shift strong{color:var(--accent);margin-bottom:5px}.finger{font:400 38px/1.25 'Varela Round',sans-serif;color:var(--accent)}.note small{display:block;color:var(--muted);font-size:11px;margin-top:7px;overflow-wrap:anywhere}.legend{font-size:13px;color:var(--muted)}.footnote{font-size:13px;color:var(--muted);margin-top:20px}.footer{background:var(--paper);border-top:1px solid rgba(0,0,0,.06);padding:65px 24px;text-align:center;color:#666;font-size:.95rem}
+@media(max-width:600px){main.article{padding:34px 17px 70px}.part{padding:17px 13px}.note-row .note{min-height:76px;padding:9px 1px;margin-right:2px}.note small{font-size:10px;line-height:1.2}.finger{font-size:30px}}
+@media print{#mainNav,.back-link,.song-picker,.toolbar,audio,.part-head .btn{display:none!important}body{padding-top:0}main.article{max-width:none;padding:0}.notes{overflow:visible}.note-row{break-inside:avoid}.note{break-inside:avoid}.part{break-inside:avoid}}
+
+/* Native WAV player, matching the Melody Dictation exercise */
+.audio-card{max-width:420px;margin:16px 0 22px;padding:17px 18px 14px;background:linear-gradient(145deg,#faf7f4,#f3eeea);border:1px solid #e6dad7;border-radius:12px;box-shadow:0 5px 18px rgba(42,25,25,.045);text-align:left}
+.audio-card-top{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.audio-card-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;font-size:18px;flex:none}
+.audio-card-title{font:700 .9rem 'Nunito',sans-serif;color:#292126;line-height:1.35}
+.audio-card-subtitle{font:400 .75rem 'Nunito',sans-serif;color:#756b6d;line-height:1.5}
+.audio-card audio{display:block;width:100%;height:45px;margin:0;accent-color:var(--accent)}
+@media(max-width:420px){.audio-card{padding:13px 12px}}
+
+/* Visual starting position: an octave-and-a-half keyboard with a thumb marker. */
+.keyboard-position{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--panel);padding:15px 18px;border-radius:8px;margin:0 0 20px}
+.keyboard-caption{font-weight:800;font-size:14px;color:var(--ink)}
+.keyboard-caption span{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.mini-keyboard{width:min(100%,390px);height:auto;display:block}
+.thumb-shift-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.thumb-shift-row .mini-keyboard{width:min(100%,300px)}
+@media(max-width:600px){.keyboard-position{gap:8px;padding:12px}.mini-keyboard{width:100%}}
+.mini-keyboard{display:block;width:min(100%,378px);height:auto;margin:10px 0}.keyboard-position{background:var(--panel);padding:14px 18px;border-radius:7px;margin-bottom:20px}.keyboard-caption{font-weight:800}.keyboard-caption span{display:block;font-weight:400;font-size:13px}.thumb-shift-row .mini-keyboard{margin-top:8px}
+
+/* Clean single-song A4 handout */
+@page{size:A4 landscape;margin:13mm}
+@media print{
+  body{padding:0!important;background:white!important;color:#111!important}
+  #mainNav,.back-link,.eyebrow,.lead,.intro,.song-picker,.toolbar,.audio-card,.footnote,.footer{display:none!important}
+  main.article{padding:0!important;max-width:none!important;margin:0!important}
+  #songHeader{display:block!important;margin:0 0 13px!important}
+  #songHeader h2{font-size:21pt!important;color:#111!important;margin:0 0 3px!important}
+  #songHeader p{font-size:10pt!important;margin:0 0 3px!important}
+  .part{border:0!important;padding:0!important;margin:0!important;break-inside:auto!important}
+  .keyboard-position{display:flex!important;background:#f5f5f5!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:8px 12px!important;margin:0 0 12px!important;break-inside:avoid}
+  .mini-keyboard{max-width:260px!important;margin:0!important}
+  .notes{gap:8px!important;padding:0!important}
+  .note-row{break-inside:avoid!important;page-break-inside:avoid!important}
+  .note-row .note{min-height:63px!important;padding:7px 2px!important;border-color:#aaa!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .note-row.row-pair-end{margin-bottom:12px!important}
+  .finger{font-size:25px!important;color:#111!important}
+  .note small{font-size:9px!important;margin-top:3px!important}
+  .thumb-shift-row{padding:7px 10px!important;break-inside:avoid!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .thumb-shift-row .mini-keyboard{max-width:220px!important}
+  .legend{font-size:9pt!important;margin-top:8px!important}
+}
+
+/* Ink-saving, high-contrast black-and-white print stylesheet. */
+@media print{
+  html,body,main.article,#sections,.part,.notes,.note-row,.note,
+  .keyboard-position,.thumb-shift-row,.keyboard-caption,.legend{
+    background:#fff!important;color:#000!important;
+    box-shadow:none!important;text-shadow:none!important;
+  }
+  .keyboard-position,.thumb-shift-row{border:1px solid #555!important;border-radius:0!important}
+  .keyboard-caption,.keyboard-caption span,.thumb-shift strong,.thumb-shift span{color:#000!important}
+  .note-row .note{
+    background:#fff!important;border:2.2px solid #111!important;
+    border-radius:3px!important;color:#000!important;
+    print-color-adjust:economy!important;-webkit-print-color-adjust:economy!important;
+  }
+  .note-row .note.active{background:#fff!important;border-color:#111!important}
+  .finger{color:#000!important;font-weight:700!important}
+  .note small,.legend{color:#111!important}
+  .note-row::after{background:none!important}
+  .mini-keyboard rect[fill="#eed6db"]{fill:#fff!important;stroke:#000!important;stroke-width:3!important}
+  .mini-keyboard rect[fill="#8B2E3C"]{fill:#000!important}
+  .mini-keyboard path{stroke:#000!important;stroke-width:4!important}
+  .mini-keyboard text{fill:#000!important}
+}
+</style></head><body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
+<main class="article"><a class="back-link" href="./teaching.html">← Teaching resources</a><div class="eyebrow">Piano learning · Pre-reading</div><h1>Finger Number Songs</h1>
+<p class="lead">Songs requested by our beginner piano students, arranged so you can learn them before reading music notation.</p>
+<div class="intro"><p><strong>How it works:</strong> Choose a song, put your thumb on the starting key shown, and press the fingers in the order of the big numbers. Finger 1 is your thumb and finger 5 is your little finger.</p><p>Listen first, then try it yourself. Longer notes are marked with a hold symbol; quick beats are shorter than regular beats. You can slow the music down while you practise.</p></div>
+<div class="eyebrow">Choose a song</div><select class="song-picker" id="songPicker" aria-label="Choose a song"></select>
+<div id="songHeader" class="song-header"></div>
+<div class="toolbar"><button type="button" class="btn" id="printSong">Print / Save PDF</button><label class="tempo" for="tempo">Speed <input id="tempo" type="range" min="50" max="150" step="5" value="90"><output id="bpm">90 BPM</output></label><span class="status" id="status" aria-live="polite">Choose a song to begin.</span></div>
+<div class="audio-card"><div class="audio-card-top"><div class="audio-card-icon" aria-hidden="true">♫</div><div><div class="audio-card-title">Listen to the song</div><div class="audio-card-subtitle">Press play to hear the melody</div></div></div><audio id="player" controls preload="auto" playsinline aria-label="Play the current song"></audio></div><div id="sections"></div>
+<p class="footnote">Finger numbers are a stepping stone to reading music. The sound is generated as a WAV file in your browser, then played through the native audio player.</p>
+</main><footer class="footer">SAJA MUSIC</footer>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),picker=$('songPicker'),sections=$('sections'),player=$('player'),status=$('status'),tempo=$('tempo');
+let songs=[],song=null,objectURL=null,playSections=null,timers=[],playToken=0;
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function stop(){playToken++;timers.forEach(clearTimeout);timers=[];player.pause();try{player.currentTime=0}catch(e){}document.querySelectorAll('.note.active').forEach(n=>n.classList.remove('active'));status.textContent='Ready to practise.'}
+function setSong(id){stop();song=songs.find(s=>s.id===id)||songs[0];if(!song)return;tempo.value=song.tempo||90;$('bpm').textContent=tempo.value+' BPM';picker.value=song.id;$('songHeader').innerHTML=`<h2>${escapeHTML(song.title)}</h2><p>${escapeHTML(song.composer||'')} · ${escapeHTML(song.level||'Beginner')}</p><p>${escapeHTML(song.description||'')}</p>`;renderSections();generate(song.sections.map((_,i)=>i));}
+function keyboardSVG(thumb){
+  const white=['C','D','E','F','G','A','B'];
+  const keyWidth=27, height=96, top=30;
+  const keys=[];const black=[];
+  let targetX=null;
+  for(let octave=4;octave<=5;octave++){
+    white.forEach((letter,i)=>{
+      const x=((octave-4)*7+i)*keyWidth;
+      const pitch=letter+octave;
+      const selected=pitch===thumb;
+      if(selected)targetX=x+keyWidth/2;
+      keys.push(`<rect x="${x}" y="${top}" width="${keyWidth}" height="${height}" fill="${selected?'#eed6db':'white'}" stroke="#4c4545" stroke-width="1.2"/>`);
+      if(letter==='C')keys.push(`<text x="${x+keyWidth/2}" y="${top+height-9}" font-size="11" text-anchor="middle" fill="#6b6262">${pitch}</text>`);
+      if(['C','D','F','G','A'].includes(letter)){
+        const blackPitch=letter+'#'+octave;
+        const bx=x+keyWidth-8;
+        if(blackPitch===thumb)targetX=x+keyWidth;
+        black.push(`<rect x="${bx}" y="${top}" width="16" height="60" rx="2" fill="${blackPitch===thumb?'#8B2E3C':'#29252a'}"/>`);
+      }
+    });
+  }
+  const arrow=targetX===null?'':`<path d="M ${targetX} 3 V 21 M ${targetX-6} 15 L ${targetX} 23 L ${targetX+6} 15" fill="none" stroke="#8B2E3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg class="mini-keyboard" viewBox="0 0 378 130" role="img" aria-label="Piano keyboard with arrow pointing to ${escapeHTML(thumb)}" xmlns="http://www.w3.org/2000/svg">${keys.join('')}${black.join('')}${arrow}</svg>`;
+}
+function renderSections(){
+  sections.innerHTML='';
+  const el=document.createElement('section');el.className='part';
+  const first=song.sections[0];
+  const rows=[];let row=[],beats=0;
+  function flush(){if(row.length){rows.push({kind:'notes',items:row});row=[];beats=0}}
+  song.sections.forEach((part,si)=>part.notes.forEach((n,ni)=>{
+    const duration=Number(n[1]);
+    if(si>0&&ni===0){flush();rows.push({kind:'shift',part})}
+    if(beats+duration>8+1e-9)flush();
+    row.push({n,si,ni,duration});beats+=duration;
+    if(beats>=8-1e-9)flush();
+  }));flush();
+  let visualRow=0;const notes=rows.map(r=>r.kind==='shift'
+    ? `<div class="thumb-shift thumb-shift-row" role="note"><div><strong>Move your thumb to ${escapeHTML(r.part.thumb)}</strong><span>Follow the arrow on the keyboard.</span></div>${keyboardSVG(r.part.thumb)}</div>`
+    : `<div class="note-row ${++visualRow%2===0?'row-pair-end':''}">${r.items.map(({n,si,ni,duration})=>`<div class="note" style="--units:${Math.round(duration*2)}" data-section="${si}" data-note="${ni}" aria-label="Finger ${n[2]}, pitch ${escapeHTML(n[0])}, ${duration} beats"><div class="finger">${n[2]}</div><small>${duration>1?'Hold '+duration+' beats':duration<1?'Quick beat':'1 beat'}</small></div>`).join('')}</div>`).join('');
+  el.innerHTML=`<div class="keyboard-position"><div class="keyboard-caption">${escapeHTML(first.hand||'Right hand')} · Thumb on ${escapeHTML(first.thumb)}<span>Find the key marked by the arrow.</span></div>${keyboardSVG(first.thumb)}</div><div class="notes">${notes}</div><div class="legend">Big number = finger to press · Each row contains at most 8 beats · Quick beat = a shorter note</div>`;
+  sections.appendChild(el);
+}
+function clearAudio(){player.pause();player.removeAttribute('src');player.load();if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}}
+function freq(p){const m=/^([A-G])([#b]?)(-?\d+)$/.exec(p);if(!m)return 0;const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,((Number(m[3])+1)*12+pc-69)/12)}
+function wav(events,total){const rate=22050,length=Math.ceil((total+.3)*rate),pcm=new Int16Array(length);const audio=new Float32Array(length);for(const ev of events){if(!ev.pitch)continue;const hz=freq(ev.pitch);if(!hz)continue;const start=Math.floor(ev.start*rate),duration=ev.duration;const end=Math.min(length,start+Math.ceil((duration+.16)*rate));for(let i=start;i<end;i++){const t=(i-start)/rate;const attack=Math.min(1,t/.012);const release=Math.min(1,Math.max(0,(duration+.12-t)/.15));const env=attack*Math.pow(.83,t)*release;audio[i]+=env*(.20*Math.sin(2*Math.PI*hz*t)+.065*Math.sin(2*Math.PI*hz*2.002*t)*Math.exp(-t*5)+.025*Math.sin(2*Math.PI*hz*3*t)*Math.exp(-t*8));}}let peak=0;for(const x of audio)peak=Math.max(peak,Math.abs(x));const gain=peak>.92?.92/peak:1;for(let i=0;i<length;i++)pcm[i]=Math.round(Math.max(-1,Math.min(1,audio[i]*gain))*32767);const buffer=new ArrayBuffer(44+length*2),view=new DataView(buffer);function str(at,s){for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i))}str(0,'RIFF');view.setUint32(4,36+length*2,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,length*2,true);for(let i=0;i<length;i++)view.setInt16(44+i*2,pcm[i],true);return new Blob([buffer],{type:'audio/wav'})}
+function generate(indices){if(!song)return;stop();clearAudio();playSections=indices;const beat=60/Number(tempo.value),events=[],highlights=[];let time=0;indices.forEach(si=>{song.sections[si].notes.forEach((n,ni)=>{const duration=Number(n[1])*beat;events.push({pitch:n[0],start:time,duration:Math.max(.07,duration*.9)});highlights.push({si,ni,start:time});time+=duration})});status.textContent='Generating audio…';try{objectURL=URL.createObjectURL(wav(events,time));player.src=objectURL;player.load();status.textContent='Song ready — press play in the audio player.';player.onplay=()=>{const token=++playToken;timers.forEach(clearTimeout);timers=[];highlights.forEach(h=>{const delay=(h.start-player.currentTime)*1000;if(delay<0)return;timers.push(setTimeout(()=>{if(token!==playToken)return;document.querySelectorAll('.note.active').forEach(n=>n.classList.remove('active'));const el=document.querySelector(`.note[data-section="${h.si}"][data-note="${h.ni}"]`);if(el){el.classList.add('active');el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}},delay))});status.textContent='Playing…'};player.onpause=()=>{playToken++;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.note.active').forEach(n=>n.classList.remove('active'))};player.onended=()=>{status.textContent='Well done! Try playing it yourself.';document.querySelectorAll('.note.active').forEach(n=>n.classList.remove('active'))};}catch(e){status.textContent='Could not generate audio: '+e.message}}
+$('printSong').addEventListener('click',()=>window.print());
+tempo.addEventListener('input',()=>{$('bpm').textContent=tempo.value+' BPM'});tempo.addEventListener('change',()=>{if(song)generate(song.sections.map((_,i)=>i))});window.addEventListener('pagehide',()=>{stop();clearAudio()});
+fetch('./music-data/finger-number-songs.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{songs=data.songs;if(!Array.isArray(songs)||!songs.length)throw Error('No songs found');songs.forEach(s=>{const option=document.createElement('option');option.value=s.id;option.textContent=s.title;picker.appendChild(option)});picker.addEventListener('change',()=>setSong(picker.value));setSong(new URLSearchParams(location.search).get('song')||songs[0].id)}).catch(e=>{status.textContent='Could not load finger-number-songs.json. Upload both files together to your website. ('+e.message+')'});
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

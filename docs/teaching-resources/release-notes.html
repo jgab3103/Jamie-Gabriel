@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="SAJA Music beta release notes, known issues and community feedback." />
+<meta name="author" content="SAJA Music" />
+<title>Release Notes &amp; Known Issues | SAJA Music</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,500,600,700,800,900" rel="stylesheet" />
+<link href="css/styles.css" rel="stylesheet" />
+<style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;font-family:'Nunito',sans-serif;background:var(--paper);color:#111;line-height:1.75;font-size:16.5px;padding-top:80px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(139,46,60,.35);transition:.2s}
+a:hover{color:#111;border-bottom-color:rgba(139,46,60,.75)}
+#mainNav,#mainNav.navbar-shrink{position:fixed;top:0;left:0;right:0;z-index:1030;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.05);min-height:80px;display:flex;align-items:center}
+#mainNav .container{width:100%;max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+#mainNav a{color:#111!important;text-decoration:none!important;border:none!important}
+.nav-links{display:flex;gap:2.5rem;align-items:center}.nav-links a{border-bottom:none}
+.article{max-width:720px;margin:0 auto;padding:60px 24px 120px}
+.back-link{display:inline-block;margin-bottom:24px;font-size:.95rem}
+h1,h2,h3{font-family:'Varela Round',sans-serif;font-weight:500;line-height:1.35}
+h1{font-size:1.9rem;margin:0 0 10px}h2{font-size:1.33rem;margin:48px 0 16px}h3{font-size:1.03rem;margin:0 0 10px}
+.meta{color:rgba(0,0,0,.55);font-size:.9rem;margin-bottom:40px}
+p{max-width:65ch;margin:0 0 22px}.muted{color:#655f5b;font-size:.92rem}
+.panel{background:var(--panel);padding:22px 24px;border-radius:4px;margin:25px 0 32px}
+.panel p:last-child{margin-bottom:0}
+.release{padding:0 0 18px;margin:0 0 28px;border-bottom:1px solid #e6ded9}.release:last-child{border:0}
+.release-date{color:#6e635e;font-size:.9rem;margin:-4px 0 12px}
+.issue{border-bottom:1px solid #e7e0db;padding:15px 0}.issue:last-child{border-bottom:0}
+.issue strong{display:block}.issue p{margin:4px 0 0}
+.small-label{font-size:.77rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+button.copy{font:700 .88rem 'Nunito',sans-serif;padding:8px 12px;border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.footer{background:var(--paper);border-top:1px solid rgba(0,0,0,.06);padding:80px 30px;text-align:center;font-size:.95rem;color:rgba(0,0,0,.7)}
+@media(max-width:700px){.nav-links{gap:1.1rem;font-size:.8rem}.article{padding:40px 18px 85px}h1{font-size:1.55rem}#mainNav .container{padding:0 15px}.navbar-brand{font-size:.9rem}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+  <div class="container px-4 px-lg-5">
+    <a class="navbar-brand" href="./index.html">SAJA MUSIC</a>
+    <div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div>
+  </div>
+</nav>
+<main class="article">
+  <a class="back-link" href="./index.html">← SAJA Music</a>
+  <h1>Release Notes &amp; Known Issues</h1>
+  <div class="meta">SAJA Music · Public beta · Last updated 4 November 2026</div>
+  <p>SAJA Music is in beta. Our learning resources are free to explore, but some parts of the site are still being refined. This page is where we'll share important changes, track issues we're investigating and explain what we're working on.</p>
+  <div class="panel">
+    <h3>Help us make SAJA Music better</h3>
+    <p>Found something that doesn't work? Have an idea for an exercise, or just want to talk about music learning and technology? Join the conversation on our Discord server.</p>
+    <!-- Placeholder invite URL: replace with your actual Discord server invite before publishing. -->
+    <p><strong>Discord:</strong> <a href="https://discord.gg/F3e3VrbVr" target="_blank" rel="noopener noreferrer">Join the SAJA Music Discord</a></p>
+    <p class="muted">When reporting an issue, it helps to include the page, device, browser and what you expected to happen. </p>
+  </div>
+  <h2>Release notes</h2>
+  <article class="release">
+    <h3>Public beta launch</h3>
+    <div class="release-date">3 November 2026</div>
+    <p>SAJA Music entered public beta! We're building an open collection of interactive music education resources for learners and teachers, including activities in rhythm, aural skills, piano, music theory and sound synthesis.</p>
+    <p>Beta means we're actively testing the experience across different devices and listening to feedback. We'll post notable additions and fixes here as they are released.</p>
+  </article>
+  <h2>Known issues</h2>
+  <p class="muted">These are areas we're investigating, not a complete list of problems. Behaviour may vary by device and browser.</p>
+  <div class="issue"><span class="small-label">Under investigation</span>
+
+  	<strong>Older iPads: visual layout and controls</strong><p>We are still investigating how best to manage backwards compatibility to older broswers and mobile devices. Note that it is likely this will be somewhere iOS 15 for Apple, but stay tuned for more something more definitive.</p>
+
+  </div>
+  <div class="issue"><span class="small-label">Under investigation</span><strong>Audio differences across devices</strong><p>Audio playback and sound quality may have minor variation between browsers and devices. We are still finalising a standardised approach to manage mobile Audio. In the interim, audio playback should always work if your phone is not set to silent. <a href="./audio-discussion-paper.html">More</a></p></div>
+
+  <h2>Feedback and discussion</h2>
+  <p>We want SAJA Music to grow through conversations with the people who use it. Bug reports, teaching suggestions, requests for new exercises and thoughtful criticism are all welcome.</p>
+  <p>Join our <a href="https://discord.gg/F3e3VrbVr" target="_blank" rel="noopener noreferrer">Discord community</a> to share feedback, suggest improvements and discuss music learning.<!-- Replace the placeholder Discord URL before publishing. --></p>
+  <p><a href="./pathways.html">Explore Learning Pathways →</a></p>
+</main>
+<footer class="footer"><div>SAJA MUSIC</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

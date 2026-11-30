@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Baroque Melodic Dictation Lab | SAJA Music</title><link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"/><link href="https://fonts.googleapis.com/css?family=Nunito:300,400,500,600,700,800" rel="stylesheet"/><link href="css/styles.css" rel="stylesheet"/><style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB;--ink:#211C15;--line:#ded8d0}*{box-sizing:border-box}body{margin:0;padding-top:80px;background:var(--paper);color:var(--ink);font:16px/1.7 Nunito,sans-serif}h1,h2,h3{font-family:'Varela Round',sans-serif;font-weight:400}h1{font-size:clamp(30px,4vw,48px);line-height:1.2;margin:12px 0 20px}h2{font-size:23px;margin:0 0 13px}h3{font-size:17px}main{max-width:1120px;margin:0 auto;padding:45px 24px 80px}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:12px}.intro{max-width:850px;color:#55504a;font-size:17px}.panel{background:white;border:1px solid #e7e2da;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 3px 15px #211c1508}.panel.soft{background:var(--panel)}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#554d47}.field select,.field input{font:inherit;background:white;border:1px solid #cfc6bc;border-radius:7px;padding:10px 12px;min-height:43px;min-width:92px}.field input[type=number]{width:92px}.btn{border:1px solid var(--accent);background:var(--accent);color:white;border-radius:7px;padding:10px 16px;font:700 14px Nunito;cursor:pointer}.btn.secondary{background:white;color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}.hint{color:#6b625c;font-size:14px;margin:8px 0 16px}.voicecheck{display:flex;flex-wrap:wrap;gap:14px}.voicecheck label{font-size:14px;display:flex;align-items:center;gap:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.small{font-size:13px;color:#6b625c}.scorebox{overflow:auto;border:1px solid #e4ddd4;border-radius:9px;background:#fff;max-height:600px;touch-action:pan-x pan-y}#roll{display:block;max-width:none;cursor:crosshair}.key{display:inline-block;background:#f4f1eb;border:1px solid #ded8d0;border-radius:5px;padding:2px 7px;font-size:12px}.status{padding:13px 16px;background:var(--panel);border-radius:8px;margin-top:14px;font-size:14px}.result{white-space:pre-line}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:12px 0}.dot{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}.ref{background:#8B2E3C}.attempt{background:#307b80}.missing{background:#d7a75b}audio{width:100%;margin-top:10px}.pill{background:#f2e8e8;color:var(--accent);padding:4px 9px;border-radius:20px;font-size:12px}.guide{background:#9d7480}.guide-control{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#554d47}.guide-control input{width:17px;height:17px;accent-color:var(--accent)}.warn{background:#fff6e6;padding:12px;border-radius:7px;color:#665333;font-size:13px}.navlink{color:var(--accent)}@media(max-width:760px){.two{grid-template-columns:1fr}.panel{padding:17px}main{padding:30px 15px 60px}}
+/* Navigation matched to supplied SAJA About page */
+/* Isolate navigation from inherited theme / Bootstrap dark navbar rules. */
+html body nav#mainNav.navbar,html body nav#mainNav.navbar.navbar-shrink{background-color:#FAFAFA!important;background-image:none!important;color:#111!important;box-shadow:none!important;}
+html body nav#mainNav .site-nav-inner,html body nav#mainNav .nav-links{background:transparent!important;background-image:none!important;}
+html body nav#mainNav a,html body nav#mainNav a:link,html body nav#mainNav a:visited{color:#111!important;opacity:1!important;text-shadow:none!important;}
+
+#mainNav,#mainNav.navbar-shrink{background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);min-height:80px}
+#mainNav{display:flex;align-items:center;width:100%;left:0;right:0;top:0;z-index:1030;position:fixed;padding:0}
+#mainNav a{color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .site-nav-inner{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;min-height:80px}
+#mainNav .navbar-brand{display:inline-block;margin:0;padding:0;white-space:nowrap;letter-spacing:.19em;font-size:1.18rem}
+#mainNav .nav-links{margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){body{padding-top:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+
+
+
+.listenbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.listenbar .btn{padding:13px 23px;font-size:16px}.btn.armed{background:#f2e8e8;color:var(--accent)}.tempo-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tempo-line input[type=range]{min-width:190px;accent-color:var(--accent)}.scoreline{margin:18px 0 24px}.scorelabel{font-weight:800;color:#5e5249;font-size:13px;margin-bottom:7px}.score-row{display:flex;align-items:stretch;overflow-x:auto;gap:0;max-width:100%;border:1px solid #e8e1d7;background:#fff;border-radius:9px;padding:12px 8px}.score-segment{position:relative;flex:0 0 auto;min-width:90px}.score-segment > div{display:block}.score-segment.concealed .notation{filter:blur(11px);opacity:.55;user-select:none;pointer-events:none}.score-segment.concealed:after{content:'';position:absolute;inset:8px 0 10px;background:linear-gradient(90deg,rgba(250,250,250,.15),rgba(244,241,235,.54) 50%,rgba(250,250,250,.18));pointer-events:none}.score-segment.concealed .notation{overflow:hidden}.score-segment svg{display:block}.score-row{align-items:flex-start}.grand-segment{min-width:0}.grand-segment .notation{height:278px}.grand-segment .score-tip{height:23px}.grand-segment.concealed:after{inset:15px 0 30px}.score-tip{font-size:12px;color:#796c61}.answer-controls{display:flex;gap:10px;flex-wrap:wrap}.playback-status{min-height:24px}.loading{color:#75685c}.duration-choice{min-width:115px}#nativePlayer{display:none}.form-muted{color:#6b625c}.control-pack{display:flex;gap:15px;flex-wrap:wrap;align-items:end;margin-top:16px}.answer-hint{margin:5px 0 0}.score-segment .notation{transition:filter .25s ease,opacity .25s ease}@media(max-width:600px){.listenbar .btn{flex:1}.tempo-line input[type=range]{min-width:150px}}
+
+.divider-lite{height:1px;background:#ece6de;margin:22px 0 13px}.voice-legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 14px}.legend-voice{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#554b43}.legend-swatch{width:13px;height:13px;border-radius:3px;display:inline-block}.guide-toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px}.grand-measure{flex:0 0 auto;position:relative}.grand-measure .notation{height:auto}.grand-measure .notation svg{display:block}.score-row{overflow-x:auto;gap:0;align-items:flex-start}.grand-measure .measure-label{font-size:12px;color:#7e7269;padding:0 0 8px 8px}.score-cover{position:absolute;top:13px;bottom:28px;right:0;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(249,247,245,.34));pointer-events:none}.score-cover::after{content:' ';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09))}.voicecheck label{border:1px solid #e8e1d9;border-radius:7px;padding:7px 12px;background:#fff}.voicecheck input{accent-color:#8B2E3C}.panel h3{margin:4px 0 10px}
+/* V5: layout-only changes; audio, selection and engraving logic unchanged. */
+.dictation-layout{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);align-items:start;gap:20px;margin-top:24px}
+.dictation-layout>.panel{margin:0;min-width:0}
+.setup-panel .controls,.setup-panel .control-pack{align-items:stretch}
+.setup-panel .controls{gap:12px}
+.setup-panel .control-pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.setup-panel .field{min-width:0}
+.setup-panel .field input[type=number]{width:100%;min-width:0}
+.setup-panel #workSelect{width:100%;min-width:0;max-width:100%}
+.setup-panel .voicecheck{gap:8px}
+.setup-panel .voicecheck label{padding:5px 9px}
+.setup-panel .tempo-line input[type=range]{width:100%;min-width:0}
+.score-panel .score-playback{margin:4px 0 14px;padding:12px 14px;background:var(--panel);border:1px solid #e7e0d8;border-radius:9px}
+.score-panel .score-playback .listenbar{margin:0 0 5px;gap:10px}
+.score-panel .score-playback .playback-status{margin:5px 0 0}
+.score-panel #score{min-width:0}
+@media(max-width:850px){.dictation-layout{grid-template-columns:1fr}.setup-panel .control-pack{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.setup-panel .control-pack{grid-template-columns:repeat(2,minmax(0,1fr))}.score-panel .score-playback .listenbar .btn{flex:1;padding:11px 12px}}
+/* Compact transport and answer buttons; preserve existing responsive layout. */
+.score-panel .score-playback .listenbar{gap:7px}
+.score-panel .score-playback .listenbar .btn{padding:7px 11px;font-size:12px;line-height:1.35;min-height:32px}
+.score-panel .score-playback .listenbar .answer-action{font-size:12px}
+@media(max-width:560px){.score-panel .score-playback .listenbar .btn{flex:0 1 auto;padding:7px 10px}}
+
+/* Enharmonic spelling affects notation only, not playback or excerpt selection. */
+.notation-options{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-bottom:12px}
+.notation-options .guide-toggle{margin-bottom:0}
+.enharmonic-control{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#554d47}
+.enharmonic-control select{font:inherit;color:var(--ink);background:#fff;border:1px solid #cfc6bc;border-radius:6px;padding:5px 8px;min-height:32px}
+</style></head><body><nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a aria-current="page" href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
+<main><div class="eyebrow">SAJA Music · Aural skills</div><h1>Baroque Melodic Dictation Lab</h1><p class="intro">Choose a passage, listen to individual contrapuntal parts or the complete texture, and write your transcription on manuscript paper. The opening beat is provided; reveal the score when you are ready to check.</p>
+<div class="dictation-layout"><section class="panel setup-panel"><h2>1. Choose and listen</h2>
+<div class="controls"><label class="field">Work<select id="workSelect"><option>Loading repertoire…</option></select></label><span class="small" id="workInfo"></span></div>
+<div class="control-pack"><label class="field">Start measure<input id="from" min="1" type="number" value="1"/></label><label class="field">Start beat<input id="startBeat" min="1" step="0.25" type="number" value="1"/></label><label class="field">End measure<input id="to" min="1" type="number" value="2"/></label><label class="field">End beat<input id="endBeat" min="1" step="0.25" type="number" value="1"/></label></div>
+<p class="small" id="summary">Loading music…</p><div class="divider-lite"></div>
+<h3>Listen</h3><p class="hint">Tick the voices you want to hear. Untick a voice to mute it; leave only one ticked to listen to that part in isolation. The complete score remains visible independently of playback.</p><div class="voicecheck" id="voices"></div>
+<div class="controls" style="margin-top:18px"><label class="field">Tempo <span id="bpmValue">76 BPM</span><div class="tempo-line"><input id="tempo" max="160" min="35" step="1" type="range" value="76"/></div></label></div>
+</section><section class="panel score-panel"><h2>2. Transcribe and check</h2>
+
+
+
+<div class="voice-legend" id="voiceLegend"></div><div class="notation-options"><label class="guide-toggle"><input checked="" id="showGuide" type="checkbox"/> Show the opening beat</label><label class="enharmonic-control" for="enharmonic">Enharmonic spelling <select id="enharmonic" aria-label="Enharmonic spelling"><option value="flats" selected>Flats (♭)</option><option value="sharps">Sharps (♯)</option></select></label></div><div class="score-playback"><div class="listenbar"><button class="btn" disabled="" id="play">▶ Play</button><button aria-pressed="true" class="btn secondary armed" id="loop">↻ Loop on</button><button class="btn secondary answer-action" id="nextBeat">Reveal next beat</button><button class="btn secondary answer-action" id="reveal">Reveal full score</button><button class="btn secondary answer-action" id="hide">Hide answer</button></div><audio id="nativePlayer" preload="auto"></audio><p aria-live="polite" class="small playback-status" id="audioStatus">Preparing audio automatically…</p></div><div aria-label="VexFlow notation with a separate clef and staff for every voice" id="score"></div><p class="status" id="feedback">Listen, transcribe onto paper, then reveal the score to check your work.</p></section></div>
+
+<p class="small">Notation is engraved with VexFlow from the MusicXML-derived repertoire data. Audio is prepared automatically in your browser. No account or upload required.</p></main><script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const BUILTIN_REPERTOIRE=[{"id":"BWV_0868","title":"Prelude in B major, BWV 868","composer":"J. S. Bach","collection":"The Well-Tempered Clavier, Book I","file":"./music-data/bwv-0868.json","measures":53,"voices":4},{"id":"BWV_0869_PRELUDE","title":"Prelude in B minor, BWV 869","composer":"J. S. Bach","collection":"The Well-Tempered Clavier, Book I","file":"./music-data/bwv-0869-prelude.json","measures":47,"voices":4},{"id":"BWV_0869_FUGUE","title":"Fugue in B minor, BWV 869","composer":"J. S. Bach","collection":"The Well-Tempered Clavier, Book I","file":"./music-data/bwv-0869-fugue.json","measures":76,"voices":4}];
+let work=null,targets=[],windowStart=0,windowEnd=4,showAnswer=false,revealedBeats=1,blobURL=null,renderToken=0,loadToken=0,voiceNames={};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function noteName(m){return ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'][m%12]+(Math.floor(m/12)-1)}
+const VOICE_COLORS=['#8B2E3C','#287F8A','#5B58A6','#BA8128','#32714A','#B04D83','#5B6B79','#AB573F'];
+function setupVoices(){
+ voiceNames=Object.fromEntries(work.voices.map((v,i)=>[v,'V'+(i+1)]));targets=[...work.voices];
+ $('voices').innerHTML=work.voices.map((v,i)=>`<label><input type="checkbox" value="${esc(v)}" checked><span style="color:${VOICE_COLORS[i%VOICE_COLORS.length]};font-weight:800">●</span> ${esc(voiceNames[v])}</label>`).join('');
+ $('voiceLegend').innerHTML=work.voices.map((v,i)=>`<span class="legend-voice"><span class="legend-swatch" style="background:${VOICE_COLORS[i%VOICE_COLORS.length]}"></span>${esc(voiceNames[v])}</span>`).join('');
+ $('voices').querySelectorAll('input').forEach(el=>el.onchange=()=>{targets=[...$('voices').querySelectorAll('input:checked')].map(e=>e.value);updateSummary();scheduleAudio();});
+}
+function updateSummary(){$('summary').textContent=`${(+windowEnd.toFixed(2))} quarter-note beats · ${events().length} notes · ${targets.length} audible voice${targets.length===1?'':'s'}`;}
+function events(){if(!work)return[];let end=windowStart+windowEnd;return work.measures.flatMap(measure=>measure.events.map(n=>{if(n.m===null||!(n.d>0))return null;const start=measure.start+n.t,stop=start+n.d;if(start>=end-1e-7||stop<=windowStart+1e-7)return null;let t=Math.max(start,windowStart),to=Math.min(stop,end);return {...n,t:Math.round((t-windowStart)*10000)/10000,d:Math.round((to-t)*10000)/10000};})).filter(Boolean)}
+function applySelection(changed){
+ if(!work)return;
+ const total=work.measures.length;
+ let first=clamp(Math.floor(+$('from').value||1),1,total),last=clamp(Math.floor(+$('to').value||first),1,total);
+ if(last<first){if(changed==='from')last=first;else first=last;}
+ $('from').value=first;$('to').value=last;
+ const a=work.measures[first-1],b=work.measures[last-1];
+ const st=clamp(+$('startBeat').value||1,1,Math.max(1,a.length));
+ const en=clamp(+$('endBeat').value||1,1,Math.max(1,b.length+1));
+ $('startBeat').max=a.length;$('endBeat').max=b.length+1;
+ $('startBeat').value=st;$('endBeat').value=en;
+ const start=a.start+st-1,finish=b.start+en-1;
+ if(finish<=start+0.0001){$('summary').textContent='The end position must follow the start position. (End beat is exclusive.)';setReady(false);return;}
+ windowStart=start;windowEnd=finish-start;showAnswer=false;revealedBeats=$('showGuide').checked?1:0;updateSummary();drawScore();scheduleAudio();
+}
+function musicalKey(p){const names=$('enharmonic').value==='sharps'?['c','c#','d','d#','e','f','f#','g','g#','a','a#','b']:['c','db','d','eb','e','f','gb','g','ab','a','bb','b'];return names[p%12]+'/'+(Math.floor(p/12)-1)}
+function notationTimeSignature(){
+ const m=work.measures[0]||{};let raw=m.timeSignature||m.time_signature||work.timeSignature||work.time_signature||work.meter||'';
+ if(typeof raw==='object'){raw=`${raw.beats||raw.numerator||raw.num||4}/${raw.beatType||raw.denominator||raw.den||4}`;}
+ if(typeof raw==='string'&&/^\d+\/\d+$/.test(raw))return raw;
+ const beats=+m.length||4;return Number.isInteger(beats)?`${beats}/4`:'4/4';
+}
+function staffFor(n){if(n.staff!=null){if(String(n.staff)==='2')return'bass';if(String(n.staff)==='1')return'treble'}return n.m<60?'bass':'treble';}
+const RHYTHMS=[[4,'w'],[3,'hd'],[2,'h'],[1.5,'qd'],[1,'q'],[.75,'8d'],[.5,'8'],[.25,'16']];
+function splitDur(d){d=Math.round(d*4)/4;const out=[];while(d>.00001){const hit=RHYTHMS.find(([n])=>n<=d+.00001);if(!hit)break;out.push([hit[0],hit[1]]);d-=hit[0];}return out;}
+function createVexNotes(v,notes,staff,length,color){
+ const VF=window.Vex?.Flow||window.VexFlow;
+ // Voices remain independent rhythmic streams. Simultaneous matching durations become chords.
+ const onset=new Map();
+ for(const n of notes){const t=Math.round(n.t*4)/4,d=Math.round(n.d*4)/4;if(d<=0)continue;let k=t.toFixed(3);if(!onset.has(k))onset.set(k,[]);onset.get(k).push({...n,d});}
+ const groups=[...onset].map(([k,a])=>({t:+k,a})).sort((a,b)=>a.t-b.t);const tickables=[],beams=[];let cursor=0;
+ function push(rest,keys,beats){for(const [span,dur] of splitDur(beats)){
+  const dotted=dur.endsWith('d'),base=dotted?dur.slice(0,-1):dur;
+  const sn=new VF.StaveNote({clef:staff,keys:rest?[staff==='bass'?'d/3':'b/4']:keys,duration:base+(rest?'r':'')});
+  if(dotted)sn.addDotToAll();
+  if(!rest){sn.setStyle({fillStyle:color,strokeStyle:color});keys.forEach((key,i)=>{const m=key.match(/^[a-g](#|b)/);if(m)sn.addModifier(new VF.Accidental(m[1]),i);});}
+  tickables.push(sn);
+ }}
+ for(let i=0;i<groups.length;i++){
+  const g=groups[i];if(g.t>cursor+.0001)push(true,[],g.t-cursor);
+  if(g.t<cursor-.0001)continue;
+  const next=i+1<groups.length?groups[i+1].t:length;
+  const dur=Math.min(length-g.t,...g.a.map(n=>n.d),next-g.t);
+  if(dur<.249)continue;
+  const keys=[...new Set(g.a.map(n=>musicalKey(n.m)))].sort((a,b)=>g.a.find(n=>musicalKey(n.m)===a).m-g.a.find(n=>musicalKey(n.m)===b).m);
+  push(false,keys,dur);cursor=g.t+dur;
+ }
+ if(cursor<length-.0001)push(true,[],length-cursor);
+ if(!tickables.length)push(true,[],length);
+ const voice=new VF.Voice({num_beats:Math.round(length*4),beat_value:16});voice.setMode(VF.Voice.Mode.SOFT);voice.addTickables(tickables);
+ // Beaming is performed by VexFlow, not manually drawn. Quarter-beat groups
+ // keep pairs of eighths and fours of sixteenths together.
+ try{beams.push(...VF.Beam.generateBeams(tickables,{groups:[new VF.Fraction(1,4)],beam_rests:false}));}catch(e){console.warn('Beam grouping:',e)}
+ return {voice,beams};
+}
+function measureParts(){
+ const end=windowStart+windowEnd,result=[];
+ for(const m of work.measures){const a=Math.max(windowStart,m.start),b=Math.min(end,m.start+m.length);if(b>a+.001)result.push({measure:m,a,b,start:a-windowStart,length:b-a,endsMeasure:Math.abs(b-(m.start+m.length))<.001});}
+ return result;
+}
+function clefForVoice(v,sourceEvents){
+ // Keep a consistent clef throughout an excerpt, respecting MusicXML staff
+ // assignments where unambiguous; otherwise choose a readable register.
+ const ns=sourceEvents.filter(n=>n.v===v);
+ if(!ns.length)return 'treble';
+ const numbered=ns.filter(n=>n.staff!=null);
+ if(numbered.length){
+  const bass=numbered.filter(n=>String(n.staff)==='2').length;
+  const treble=numbered.filter(n=>String(n.staff)==='1').length;
+  if(bass>treble)return 'bass';
+  if(treble>bass)return 'treble';
+ }
+ const sorted=ns.map(n=>n.m).sort((a,b)=>a-b);
+ return sorted[Math.floor(sorted.length/2)]<60?'bass':'treble';
+}
+function drawScore(){
+ const host=$('score');host.replaceChildren();if(!work)return;
+ const VF=window.Vex?.Flow||window.VexFlow;
+ if(!VF){host.textContent='VexFlow has not loaded. Check the notation library connection.';return;}
+ const wrap=document.createElement('div');wrap.className='scoreline';
+ const row=document.createElement('div');row.className='score-row';wrap.append(row);host.append(wrap);
+ const ev=events(),segments=measureParts(),timeSignature=notationTimeSignature();
+ const all=[...work.voices],clefs=Object.fromEntries(all.map(v=>[v,clefForVoice(v,ev)]));
+ // A fixed vertical position for each voice across every measure ensures
+ // the independent lines remain readable even when others are muted.
+ const staffGap=112,top=36,height=top+staffGap*all.length+22;
+ for(let j=0;j<segments.length;j++){
+  const seg=segments[j],first=j===0;
+  const div=document.createElement('div');div.className='grand-measure';
+  const art=document.createElement('div');art.className='notation';div.append(art);row.append(div);
+  const width=Math.max(195,Math.ceil(seg.length*120)+(first?135:24));
+  art.style.width=width+'px';art.style.height=height+'px';
+  try{
+   const r=new VF.Renderer(art,VF.Renderer.Backends.SVG);r.resize(width,height);
+   const ctx=r.getContext(),staves=[];
+   for(let i=0;i<all.length;i++){
+    const v=all[i],clef=clefs[v];
+    const stave=new VF.Stave(first?35:0,top+i*staffGap,width-(first?35:0));
+    if(first)stave.addClef(clef).addTimeSignature(timeSignature);
+    else stave.setBegBarType(VF.Barline.type.NONE);
+    if(!seg.endsMeasure)stave.setEndBarType(VF.Barline.type.NONE);
+    stave.setContext(ctx).draw();staves.push(stave);
+    if(first){
+     // Voice labels stay separate from the clef and share the note colour.
+     ctx.save();ctx.setFont('Nunito',12,'bold');
+     ctx.setFillStyle(VOICE_COLORS[i%VOICE_COLORS.length]);
+     ctx.fillText('V'+(i+1),3,top+i*staffGap+43);ctx.restore();
+    }
+    const notes=ev.filter(n=>n.v===v&&n.t<seg.start+seg.length-.001&&n.t+n.d>seg.start+.001)
+     .map(n=>({...n,t:Math.max(0,n.t-seg.start),d:Math.min(n.t+n.d,seg.start+seg.length)-Math.max(n.t,seg.start)}));
+    if(!notes.length)continue;
+    const entry=createVexNotes(v,notes,clef,seg.length,VOICE_COLORS[i%VOICE_COLORS.length]);
+    new VF.Formatter().formatToStave([entry.voice],stave,{align_rests:true});
+    entry.voice.draw(ctx,stave);
+    for(const beam of entry.beams)beam.setContext(ctx).draw();
+   }
+   // Measure separators align vertically across all staves. VexFlow is
+   // responsible for the actual barlines, clefs and automatic beams.
+   if(!showAnswer){
+    const visibleEnd=windowStart+Math.min(windowEnd,revealedBeats);
+    if(seg.b>visibleEnd+.001){
+     let coverLeft=0;
+     if(seg.a<visibleEnd-.001){
+      const ratio=(visibleEnd-seg.a)/seg.length;
+      const staveStart=staves[0].getNoteStartX();
+      coverLeft=Math.min(width,staveStart+(width-staveStart-18)*ratio+5);
+     }
+     const cover=document.createElement('div');cover.className='score-cover';
+     cover.style.left=coverLeft+'px';cover.style.bottom='28px';div.append(cover);
+    }
+   }
+  }catch(e){console.error('VexFlow engraving error',e);art.textContent='Notation rendering error: '+e.message;}
+  const label=document.createElement('div');label.className='measure-label';label.textContent=`m. ${seg.measure.number}`;div.append(label);
+ }
+ $('nextBeat').disabled=showAnswer||revealedBeats>=windowEnd-0.001;
+  $('feedback').textContent=showAnswer?'Full score revealed. Compare the rhythms, pitches and voices with your transcription.':revealedBeats>=windowEnd-0.001?'All beats revealed. Compare with your manuscript transcription.':`${Math.min(revealedBeats,windowEnd)} beat(s) revealed. Listen, transcribe, then reveal the next beat when ready.`;
+}
+function pcmWav(events,bpm){const sr=22050,beatSec=60/bpm,total=Math.ceil((windowEnd*beatSec)*sr),pcm=new Float32Array(total);const byVoice={};for(const n of events){(byVoice[n.v]??=[]).push({...n})}let merged=[];for(const [v,ns] of Object.entries(byVoice)){ns.sort((a,b)=>a.t-b.t||a.m-b.m);const active=new Map();for(const n of ns){const key=n.m;const prev=active.get(key);if(n.tieStop&&prev&&Math.abs(prev.t+prev.d-n.t)<.01){prev.d+=n.d;if(!n.tieStart)active.delete(key);continue;}const x={...n};merged.push(x);if(n.tieStart)active.set(key,x);else active.delete(key);}}
+const gain=.30/Math.sqrt(Math.max(1,Object.keys(byVoice).length));for(const n of merged){const hz=n.hz||440*Math.pow(2,(n.m-69)/12),start=Math.round(n.t*beatSec*sr),count=Math.min(total-start,Math.round(n.d*beatSec*sr));if(start<0||count<=0)continue;for(let i=0;i<count;i++){const t=i/sr,attack=Math.min(1,i/(sr*.014)),release=Math.min(1,(count-i)/(sr*.055)),env=attack*release*Math.exp(-t*.35);const val=(Math.sin(2*Math.PI*hz*t)+.26*Math.sin(2*Math.PI*hz*2*t)+.12*Math.sin(2*Math.PI*hz*3*t))*env*gain;pcm[start+i]+=val;}}
+const out=new ArrayBuffer(44+total*2),dv=new DataView(out);function str(pos,s){for(let i=0;i<s.length;i++)dv.setUint8(pos+i,s.charCodeAt(i))}str(0,'RIFF');dv.setUint32(4,36+total*2,true);str(8,'WAVE');str(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);str(36,'data');dv.setUint32(40,total*2,true);for(let i=0;i<total;i++)dv.setInt16(44+i*2,Math.round(clamp(pcm[i],-1,1)*32767),true);return new Blob([out],{type:'audio/wav'});}
+
+const player=$('nativePlayer');let preparing=false;
+function setReady(yes){$('play').disabled=!yes}
+function scheduleAudio(){const token=++renderToken;setReady(false);player.pause();player.removeAttribute('src');player.load();$('play').textContent='▶ Play';$('audioStatus').textContent='Preparing audio…';if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null}if(!work)return;
+ // Yield to the browser so updated controls and notation paint before WAV generation.
+ setTimeout(()=>{if(token!==renderToken)return;let ns=events().filter(n=>targets.includes(n.v));if(!ns.length){$('audioStatus').textContent='No notes for this listening mode; choose another voice setting.';return}const bpm=clamp(+$('tempo').value||76,35,160),duration=windowEnd*60/bpm;if(duration>210){$('audioStatus').textContent='Passage is too long for browser WAV preparation. Choose a shorter excerpt.';return}try{const wav=pcmWav(ns,bpm);if(token!==renderToken)return;blobURL=URL.createObjectURL(wav);player.src=blobURL;player.loop=$('loop').getAttribute('aria-pressed')==='true';player.load();setReady(true);$('audioStatus').textContent=`Ready · ${duration.toFixed(1)} seconds · ${bpm} BPM${player.loop?' · looping':''}`;}catch(e){$('audioStatus').textContent='Audio error: '+e.message}},25)
+}
+$('play').onclick=async()=>{if(!player.src)return;if(!player.paused){player.pause();player.currentTime=0;$('play').textContent='▶ Play';return}player.currentTime=0;try{await player.play();if(!player.paused)$('play').textContent='■ Stop'}catch(e){$('audioStatus').textContent='Playback error: '+e.message}};
+$('loop').onclick=()=>{const on=$('loop').getAttribute('aria-pressed')!=='true';$('loop').setAttribute('aria-pressed',String(on));$('loop').textContent=on?'↻ Loop on':'↻ Loop off';$('loop').classList.toggle('armed',on);player.loop=on};
+player.onended=()=>{$('play').textContent='▶ Play'};
+$('reveal').onclick=()=>{showAnswer=true;drawScore()};$('hide').onclick=()=>{showAnswer=false;revealedBeats=$('showGuide').checked?1:0;drawScore()};$('nextBeat').onclick=()=>{if(!work)return;showAnswer=false;revealedBeats=Math.min(windowEnd,revealedBeats+1);drawScore()};$('showGuide').onchange=()=>{if(!showAnswer){revealedBeats=$('showGuide').checked?Math.max(1,revealedBeats):0;}drawScore()};$('enharmonic').onchange=drawScore;
+for(const id of ['from','to','startBeat','endBeat'])$(id).onchange=()=>applySelection(id);
+$('tempo').oninput=()=>{$('bpmValue').textContent=$('tempo').value+' BPM'};$('tempo').onchange=scheduleAudio;
+function installData(d){if(!d||!Array.isArray(d.measures)||!Array.isArray(d.voices)||!d.measures.length)throw Error('Unexpected repertoire JSON structure');work=d;for(const id of ['from','to'])$(id).max=work.measures.length;$('from').value=1;$('to').value=Math.min(2,work.measures.length);$('startBeat').value=1;$('endBeat').value=1;$('tempo').value=clamp(d.tempoDefault||76,35,160);$('bpmValue').textContent=$('tempo').value+' BPM';setupVoices();applySelection();}
+async function loadWork(item){let token=++loadToken;setReady(false);$('summary').textContent='Loading '+item.title+'…';$('workInfo').textContent=item.collection||'';try{const result=await fetch(new URL(item.file,document.baseURI),{cache:'no-store'});if(!result.ok)throw Error('HTTP '+result.status);const json=await result.json();if(token!==loadToken)return;installData(json)}catch(e){if(token!==loadToken)return;$('summary').textContent='Unable to load repertoire: '+e.message;$('audioStatus').textContent='Check that the music-data JSON files are available next to this page.';console.error(e)}}
+$('workSelect').innerHTML=BUILTIN_REPERTOIRE.map(w=>`<option value="${esc(w.id)}">${esc(w.composer)} — ${esc(w.title)}</option>`).join('');$('workSelect').onchange=()=>{let w=BUILTIN_REPERTOIRE.find(w=>w.id===$('workSelect').value);if(w)loadWork(w)};loadWork(BUILTIN_REPERTOIRE[0]);
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="Theory Fundamentals Part 1: the twelve notes, semitones, tones and the major scale. Free interactive music theory lessons from SAJA Music." />
+<meta name="author" content="SAJA Music" />
+<title>Theory Fundamentals 1: The Twelve Notes &amp; Major Scale | SAJA Music</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,500,600,700,800,900" rel="stylesheet" />
+<link href="css/styles.css" rel="stylesheet" />
+<style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB;--ink:#111;--muted:#666;--line:rgba(0,0,0,.1)}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;font-family:'Nunito',sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16.5px;padding-top:80px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(139,46,60,.35);transition:.2s}a:hover{color:#111;border-bottom-color:rgba(139,46,60,.75)}
+#mainNav,#mainNav.navbar-shrink{background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.05);min-height:80px}
+#mainNav a{color:#111!important;text-decoration:none!important;border:none!important}
+.nav-links{display:flex;gap:2.5rem;align-items:center}.nav-links a{border-bottom:none}
+.article{max-width:760px;margin:0 auto;padding:60px 24px 110px}
+.back-link{display:inline-block;margin-bottom:24px;font-size:.95rem}
+h1,h2,h3{font-family:'Varela Round',sans-serif;font-weight:500;line-height:1.4}
+h1{font-size:1.9rem;margin:0 0 10px}h2{font-size:1.32rem;margin:54px 0 16px}h3{font-size:1.05rem;margin:0 0 12px}
+.meta{color:rgba(0,0,0,.55);font-size:.9rem;margin-bottom:35px}p{max-width:66ch;margin:0 0 22px}
+.lead{font-size:1.09rem}.learning-note,.exercise,.interactive{background:var(--panel);border-radius:4px;padding:24px;margin:28px 0}
+.learning-note{border-left:3px solid var(--accent)}.learning-note p:last-child,.exercise p:last-child{margin-bottom:0}
+.rule{height:1px;background:var(--line);margin:40px 0}.eyebrow{font-size:.79rem;letter-spacing:.075em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}.formula span{display:inline-flex;justify-content:center;align-items:center;min-width:40px;height:42px;padding:0 10px;background:white;border:1px solid #ddd;border-radius:3px;font-weight:800}.formula .short{background:#f0e2e5;border-color:#d7b5bc;color:var(--accent)}
+.small{font-size:.9rem;color:var(--muted)}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 20px}
+label{font-weight:800;font-size:.93rem}select{font:inherit;font-size:.96rem;padding:8px 34px 8px 12px;border:1px solid #bbb;border-radius:3px;background:white;color:var(--ink)}
+.key-scroll{overflow-x:auto;padding:5px 0 16px}.piano{display:flex;position:relative;width:100%;min-width:550px;height:172px;isolation:isolate;user-select:none}
+.key{position:relative;flex:1;min-width:0;height:168px;background:#fff;border:1px solid #999;border-right:0;border-radius:0 0 4px 4px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 10px;font-family:inherit;font-size:.77rem;color:#444;cursor:pointer;transition:background .12s}
+.key:last-of-type{border-right:1px solid #999}.key:focus-visible,.black-key:focus-visible{outline:3px solid #4e86cd;outline-offset:2px;z-index:10}
+.key.active{background:#eedbde;color:#661e2c}.key.tonic{background:#d4a1aa;color:#4e1320}
+.black-key{position:absolute;top:0;height:103px;width:calc(100% / 14 * .61);background:#222;border:1px solid #111;border-radius:0 0 3px 3px;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;font-size:.69rem;font-family:inherit;z-index:2;cursor:pointer;transform:translateX(-50%)}
+.black-key.active{background:#98515c}.black-key.tonic{background:var(--accent)}
+/* Display both enharmonic names on every black key, across all keyboards. */
+.black-key .enharmonic-label{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;line-height:1.05;white-space:nowrap;font-size:.64rem;font-weight:700}
+.black-key .enharmonic-label span{display:block}
+.two-octave .black-key .enharmonic-label{font-size:.61rem}
+.note-collection{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.note-chip{font-size:.97rem;background:white;border:1px solid #ddd;padding:7px 11px;min-width:39px;text-align:center;border-radius:3px}.note-chip.tonic{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step-collection{display:flex;gap:5px;flex-wrap:wrap;margin:16px 0 7px}.step{background:white;border:1px solid #ddd;padding:8px 10px;font-size:.88rem;border-radius:3px;min-width:56px;text-align:center}.step small{display:block;color:#666;font-size:.75rem}.step.half{background:#f0e2e5;border-color:#d7b5bc;color:var(--accent)}
+.exercise{background:#fff;border:1px solid var(--line)}button.action{font-family:inherit;font-size:.94rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:9px 16px;cursor:pointer}button.action:hover{background:#702431}button.secondary{background:white;color:var(--accent)}button.secondary:hover{background:#f7ebee}
+.feedback{min-height:30px;margin:15px 0 0;font-size:.94rem;font-weight:700}.feedback.ok{color:#28673f}.feedback.no{color:#8B2E3C}.choice-row{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.choice{font:inherit;background:white;border:1px solid #aaa;padding:6px 13px;border-radius:3px;cursor:pointer}.choice.selected{background:#f0e2e5;border-color:var(--accent);color:var(--accent)}
+.next{border-top:1px solid var(--line);padding-top:28px;margin-top:55px}.footer{background:var(--paper);border-top:1px solid rgba(0,0,0,.06);padding:80px 30px;text-align:center;font-size:.95rem;color:rgba(0,0,0,.7)}
+@media(max-width:700px){.nav-links{gap:1.1rem;font-size:.85rem}.article{padding:36px 20px 80px}h1{font-size:1.55rem}h2{font-size:1.2rem}.learning-note,.exercise,.interactive{padding:19px}.formula{gap:5px}.formula span{min-width:33px;height:36px;padding:0 7px}}
+@media(max-width:380px){.nav-links{gap:.7rem;font-size:.78rem}#mainNav .container{padding-left:14px!important;padding-right:14px!important}.navbar-brand{font-size:.91rem}}
+
+/* Course diagrams and notation */
+.diagram{background:white;border:1px solid var(--line);border-radius:4px;padding:20px;margin:22px 0}
+.diagram-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.diagram-title{font-weight:800;font-size:.95rem;margin-bottom:10px}
+.interval-track{display:flex;align-items:center;gap:7px;margin:10px 0}.interval-node{border:1px solid #c7b4b8;background:#f5ecee;color:var(--accent);font-weight:800;border-radius:3px;padding:8px 12px;min-width:34px;text-align:center}.interval-arrow{flex:1;min-width:22px;border-top:2px solid var(--accent);height:0;position:relative}.interval-arrow:after{content:"";position:absolute;right:-1px;top:-5px;width:7px;height:7px;border-right:2px solid var(--accent);border-top:2px solid var(--accent);transform:rotate(45deg)}
+.interval-arrow label{position:absolute;font-size:.74rem;font-weight:700;left:50%;transform:translate(-50%,-115%);white-space:nowrap;color:#555}
+.notation{overflow-x:auto;min-height:160px;background:white;border-radius:3px}.notation svg{max-width:none;display:block}.notation-status{font-size:.85rem;color:var(--muted);min-height:1.4em}
+.key-scroll .piano.two-octave{min-width:690px;height:183px}.two-octave .key{height:172px;font-size:.75rem}.two-octave .black-key{height:105px;font-size:.65rem}
+.key .octave-label{font-size:.73rem}.legend{display:flex;gap:17px;align-items:center;flex-wrap:wrap;font-size:.84rem;color:#555;margin:10px 0}.swatch{display:inline-block;width:13px;height:13px;border:1px solid #b2a3a6;vertical-align:-2px;margin-right:5px}.swatch.root{background:#d4a1aa}.swatch.member{background:#eedbde}
+.quiz-number{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.quiz-prompt{font-weight:800}.feedback{min-height:25px}.small-caption{font-size:.9rem;color:var(--muted)}
+@media(max-width:600px){.diagram-grid{grid-template-columns:1fr}.diagram{padding:16px}.notation{min-height:140px}}
+
+/* Final hands-on scale construction challenge */
+.scale-challenge{border:1px solid rgba(139,46,60,.2);background:var(--panel);border-radius:4px;padding:24px;margin:32px 0}
+.scale-challenge .challenge-target{font-family:'Varela Round',sans-serif;font-size:1.12rem;margin:9px 0 6px}
+.challenge-step{font-weight:800;color:var(--accent);margin:14px 0 6px}
+.challenge-progress{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.challenge-progress .note-chip{min-width:46px}
+.challenge-progress .note-chip.pending{background:transparent;color:#777;border-style:dashed}
+.challenge-progress .note-chip.tonic{background:var(--accent);color:white}
+.challenge-progress .note-chip.filled{background:#fff;border-color:#bd858e}
+.challenge-success{color:#28673f;font-weight:800}
+@media(max-width:700px){.scale-challenge{padding:19px}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+ <div class="container px-4 px-lg-5">
+  <a class="navbar-brand" href="./index.html">SAJA MUSIC</a>
+  <div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div>
+ </div>
+</nav>
+<main class="article">
+
+<div class="eyebrow">Theory Fundamentals · Part 1</div>
+<h1>The Twelve Notes &amp; the Major Scale</h1>
+<div class="meta">Music theory · Beginner · Interactive lesson</div>
+<p class="lead">There are twelve notes in an octave. By organising those notes into patterns of tones and semitones, we can construct scales. Our first example is the major scale.</p>
+
+<div class="learning-note">
+<h3>Before you begin: learn the piano keys and the treble clef</h3>
+<p><strong>Learning where notes are on the piano keyboard is essential.</strong> It gives you a simple, visible map of the relationships between notes. Even if you play another instrument, this will make music theory much easier.</p>
+<p><strong>Start learning to read notes in the treble clef too.</strong> You do not need to know them all yet. We will introduce staff notation gradually in a later lesson; for now, we will use the piano keyboard to see and hear everything.</p>
+<p><a href="./find-piano-key.html">Find That Piano Key! — practise the keyboard</a></p>
+<p><a href="./find-note.html">Find That Note! — practise reading the treble clef</a></p>
+<p class="small">Try both for a few minutes each day. You can begin this course before you have mastered either exercise.</p>
+</div>
+<h2>1. There are twelve notes in an octave</h2>
+<p>There are <strong>twelve different notes in an octave</strong> in the equal-tempered system used by modern pianos. Start at C and move upwards, playing every key, black and white. After twelve steps you arrive at the next C. The note name repeats, but the pitch is higher.</p>
+<p>The distance from one C to the next C is called an <strong>octave</strong>. Each step to the very next piano key is a <strong>semitone</strong>.</p>
+<div class="interactive">
+<h3>Explore the twelve notes</h3>
+<p><strong>Play every key from the first C to the next C, including all the black keys.</strong> Count twelve steps. Then keep playing to the next C. Notice that exactly the same pattern of twelve notes repeats in the next octave.</p><p class="small">Click or tap a key to hear it. Try playing C4, C5 and C6: they have the same note name, but each sounds an octave higher.</p>
+<div class="key-scroll"><div class="piano two-octave" id="chromaticPiano" aria-label="Playable piano keyboard from C4 to C6, covering two octaves"></div></div>
+<p id="chromaticStatus" class="small" aria-live="polite">Choose a key to hear its sound and see its name.</p>
+</div>
+<p>Moving through all twelve notes in order creates the <strong>chromatic scale</strong>:</p>
+<div class="note-collection"><span class="note-chip">C</span><span class="note-chip">C♯ / D♭</span><span class="note-chip">D</span><span class="note-chip">D♯ / E♭</span><span class="note-chip">E</span><span class="note-chip">F</span><span class="note-chip">F♯ / G♭</span><span class="note-chip">G</span><span class="note-chip">G♯ / A♭</span><span class="note-chip">A</span><span class="note-chip">A♯ / B♭</span><span class="note-chip">B</span><span class="note-chip">C</span></div>
+<p>C♯ and D♭ are different names for the same piano key. These are <strong>enharmonic equivalents</strong>. We will learn why we choose one spelling over another when we construct scales.</p>
+<div class="exercise" id="quiz1"><div class="quiz-number">Quick check 1</div><p class="quiz-prompt">How many different notes are there before the octave repeats?</p><div class="choice-row"><button class="choice" data-quiz="q1" data-value="7">7</button><button class="choice" data-quiz="q1" data-value="12">12</button><button class="choice" data-quiz="q1" data-value="13">13</button></div><p class="feedback" id="q1-feedback" aria-live="polite"></p></div>
+
+<h2>2. We use words to describe the distance between notes</h2>
+<p>Notes can be close together or far apart. We use special terms to describe the <strong>distance between two notes</strong>. This distance is called an <strong>interval</strong>.</p>
+<p><strong>Two keys directly beside each other are one semitone apart.</strong> Look at the keyboard: moving from one key to the very next key, whether white or black, is a semitone. C to C♯ is a semitone. E to F is also a semitone because those white keys are immediately next to one another.</p>
+<p><strong>Two keys with exactly one key between them are one tone apart.</strong> Move two steps along the keyboard. C to D is one tone because C♯ is between them. E to F♯ is also one tone because F is between them.</p>
+<p>So a tone is made of <strong>two semitones</strong>. We will use these two distances to build scales.</p>
+<div class="diagram"><div class="diagram-grid">
+<div><div class="diagram-title">A semitone: C to C♯</div><div class="interval-track"><span class="interval-node">C</span><span class="interval-arrow"><label>1 step</label></span><span class="interval-node">C♯</span></div><p class="small-caption">Neighbouring keys: one semitone.</p></div>
+<div><div class="diagram-title">A tone: C to D</div><div class="interval-track"><span class="interval-node">C</span><span class="interval-arrow"><label>1</label></span><span class="interval-node">C♯</span><span class="interval-arrow"><label>2</label></span><span class="interval-node">D</span></div><p class="small-caption">Two steps: one tone.</p></div>
+</div><p class="small" style="margin-bottom:0">Remember: E–F and B–C are semitones too, despite being white keys next to each other.</p></div>
+<div class="interactive"><h3>Try it on the piano</h3><p class="small">Choose a starting key, then choose a second key. The page will tell you how far apart they are.</p>
+<div class="key-scroll"><div class="piano" id="intervalPiano" aria-label="Interactive piano for measuring intervals"></div></div>
+<p id="intervalFeedback" class="small" aria-live="polite">Choose two keys to measure the distance between them.</p>
+<button class="action secondary" id="intervalReset" type="button">Start again</button></div>
+<div class="exercise"><div class="quiz-number">Quick check 2</div><p class="quiz-prompt">E and F are both white keys. How far apart are they?</p><div class="choice-row"><button class="choice" data-quiz="q2" data-value="S">A semitone</button><button class="choice" data-quiz="q2" data-value="T">A tone</button></div><p class="feedback" id="q2-feedback" aria-live="polite"></p></div>
+<div class="exercise"><div class="quiz-number">Quick check 3</div><p class="quiz-prompt">From D, move up one tone. Which note do you reach?</p><div class="choice-row"><button class="choice" data-quiz="q3" data-value="Eb">E♭</button><button class="choice" data-quiz="q3" data-value="E">E</button><button class="choice" data-quiz="q3" data-value="F">F</button></div><p class="feedback" id="q3-feedback" aria-live="polite"></p></div>
+
+<h2>3. A pattern of tones and semitones creates a scale</h2>
+<p>A <strong>scale</strong> is a group of notes organised in a particular order. To build one, we choose a starting note and follow a pattern of distances. Some steps are tones (two keys); others are semitones (one key). <strong>Change the pattern, and you change the kind of scale.</strong></p>
+<p>For example, start on C. Move up a tone (two keys) to D, another tone to E, then just one semitone to F. Keep following the remaining steps until you reach C again. The notes you have found make the <strong>C major scale</strong>.</p>
+<p>Every major scale uses exactly the same sequence of steps:</p>
+<div class="formula" aria-label="Major scale pattern: tone tone semitone tone tone tone semitone"><span>T</span><span>T</span><span class="short">S</span><span>T</span><span>T</span><span>T</span><span class="short">S</span></div>
+<p class="small">T = tone (2 semitones). S = semitone (1 semitone). The seven steps add up to 12 semitones: one octave.</p>
+<div class="diagram"><div class="diagram-title">C major, one step at a time</div><div class="note-collection"><span class="note-chip tonic">C</span><span class="note-chip">D</span><span class="note-chip">E</span><span class="note-chip">F</span><span class="note-chip">G</span><span class="note-chip">A</span><span class="note-chip">B</span><span class="note-chip tonic">C</span></div><div class="step-collection" id="introSteps"></div><p class="small-caption" style="margin:12px 0 0">The two semitones are between E–F (notes 3–4) and B–C (notes 7–8).</p></div>
+<p><strong>The pattern determines the kind of scale; the starting note determines its name.</strong> Start on G and use the same pattern, and you get G major. Start on B♭, and you get B♭ major. The note names change, but the sequence of intervals does not.</p>
+<div class="exercise"><div class="quiz-number">Quick check 4</div><p class="quiz-prompt">Where do the semitones occur in every major scale?</p><div class="choice-row"><button class="choice" data-quiz="q4" data-value="34-78">Between notes 3–4 and 7–8</button><button class="choice" data-quiz="q4" data-value="12-56">Between notes 1–2 and 5–6</button><button class="choice" data-quiz="q4" data-value="every">Between every note</button></div><p class="feedback" id="q4-feedback" aria-live="polite"></p></div>
+
+<aside class="learning-note" aria-labelledby="solfege-title">
+<h3 id="solfege-title">A historical note: Solfège</h3>
+<p>You may have encountered the syllables <strong>do, re, mi, fa, sol, la, ti, do</strong> when learning to sing. This approach, known as solfège, has its roots in the work of the eleventh-century Italian monk and music theorist Guido of Arezzo. He used a Latin hymn, <em>Ut queant laxis</em>, to help singers learn unfamiliar melodies. Its successive phrases began on progressively higher notes, giving rise to six syllables: ut, re, mi, fa, sol and la. The syllable ut was later commonly replaced by do, and si (or ti) was added.</p>
+<p>The underlying idea is to associate a syllable with a sound. In <strong>movable-do solfège</strong>, each syllable represents a scale degree in relation to the tonic. In C major, do is C and mi is E; in G major, do is G and mi is B. The relationship between do and mi remains the same. In <strong>fixed-do solfège</strong>, by contrast, the syllables correspond to note names rather than scale degrees.</p>
+<p>The familiar major-scale version is useful for developing relative pitch and learning to hear melodic relationships. However, its simplicity becomes less apparent when we move beyond the major scale. In C minor, for example, the third note is E♭ rather than E, and one common adaptation uses <em>me</em> instead of <em>mi</em>. Other approaches use la as the tonic of a minor scale. When music changes key, movable-do may also require us to reinterpret the same pitch as a different scale degree. In music without a clear tonal centre, the idea of assigning every note a relationship to do becomes less straightforward.</p>
+<p><strong>In this course, our emphasis is on hearing and understanding the intervals themselves.</strong> Solfège can be a useful tool for ear training, but it is not a substitute for understanding the distances between notes, the construction of different scales and the changing relationships between pitches. These concepts will become particularly important as we explore minor scales, modes, chromatic harmony and improvisation.</p>
+<p class="small">Further reading: <a href="https://www.vermontpublic.org/vpr-classical/2015-05-18/timeline-004-guido-of-arezzo-and-the-solfege-system" target="_blank" rel="noopener">Guido of Arezzo and the Solfège System</a>.</p>
+</aside>
+
+<h2>4. Build any major scale</h2>
+<p>Choose a starting note from the menu. The keyboard shows <strong>two complete octaves, C4 to C6</strong>, so you can see the starting note and its upper octave without wrapping around. Listen to the scale and follow the highlighted notes.</p>
+<div class="interactive">
+<h3>Major scale builder</h3>
+<div class="controls"><label for="tonic">Starting note (tonic)</label><select id="tonic"><option value="C">C</option><option value="Db">D♭</option><option value="D">D</option><option value="Eb">E♭</option><option value="E">E</option><option value="F">F</option><option value="Gb">G♭</option><option value="G">G</option><option value="Ab">A♭</option><option value="A">A</option><option value="Bb">B♭</option><option value="B">B</option></select></div>
+<div class="legend"><span><span class="swatch root"></span>Tonic (start and end)</span><span><span class="swatch member"></span>Other scale notes</span></div>
+<div class="key-scroll"><div class="piano two-octave" id="scalePiano" aria-label="Two-octave piano with the major scale highlighted"></div></div>
+<p class="small" style="margin:0 0 8px">The first highlighted tonic is the starting point; the next highlighted tonic is the end of the scale.</p>
+<div class="note-collection" id="scaleNotes" aria-live="polite"></div>
+<div class="step-collection" id="scaleSteps"></div>
+<div class="controls" style="margin-top:22px"><button type="button" class="action" id="playScale">▶ Play the scale</button><button type="button" class="action secondary" id="stopAudio">■ Stop</button></div><p class="small" id="audioFeedback" aria-live="polite">Listen as the notes are played from the tonic up to the next tonic.</p>
+<p class="small" id="scaleExplanation" aria-live="polite"></p>
+</div>
+<p>Notice the spelling of scales such as G major, which uses F♯, and G♭ major, which uses C♭. A major scale uses every letter name once before returning to its starting note. This is why correct note spelling matters, even when two names share a piano key.</p>
+
+<h2>5. Make a melody from the major scale</h2>
+<p>A scale gives us a collection of notes. We do not have to play them in order. We can choose notes from that scale to create a <strong>melody</strong>.</p>
+<p>This generator plays a <strong>nine-note melody</strong> using your selected major scale: the first note is the tonic, the next seven notes are random, and the ninth note returns to the tonic an octave higher. Listen for the feeling of arriving home.</p>
+<div class="interactive"><h3>Random major-scale melody</h3>
+<p class="small">Use the starting-note menu in the scale builder above to choose the key for your melody.</p>
+<div class="controls"><button type="button" class="action secondary" id="generateMelody">↻ Generate new melody</button><button type="button" class="action" id="playMelody">▶ Play melody</button></div>
+<div id="melodyNotes" class="note-collection" aria-live="polite"></div>
+<p id="melodyFeedback" class="small" aria-live="polite">Generate a melody, then press Play to hear it.</p>
+</div>
+
+<div class="exercise"><div class="quiz-number">Quick check 5</div><p class="quiz-prompt">Build G major using T–T–S–T–T–T–S. Which note must be sharpened?</p><div class="choice-row"><button class="choice" data-quiz="q5" data-value="C">C</button><button class="choice" data-quiz="q5" data-value="F">F</button><button class="choice" data-quiz="q5" data-value="B">B</button></div><p class="feedback" id="q5-feedback" aria-live="polite"></p></div>
+<div class="exercise"><div class="quiz-number">Quick check 6</div><p class="quiz-prompt">A scale starts on F and follows the major-scale pattern. What is its fourth note?</p><div class="choice-row"><button class="choice" data-quiz="q6" data-value="A">A</button><button class="choice" data-quiz="q6" data-value="Bb">B♭</button><button class="choice" data-quiz="q6" data-value="B">B</button></div><p class="feedback" id="q6-feedback" aria-live="polite"></p></div>
+<p>Keep practising <a href="./find-note.html">reading treble-clef notes</a> and <a href="./find-piano-key.html">locating piano keys</a> alongside this lesson. Both skills will become increasingly useful when we start building chords.</p>
+
+<section class="scale-challenge" id="majorScaleChallenge" aria-labelledby="challengeTitle">
+<div class="eyebrow">Final challenge · Put it all together</div>
+<h2 id="challengeTitle" style="margin:0 0 14px">Build a major scale yourself</h2>
+<p>Now try building a scale without the highlighted answers. We will give you a starting note. <strong>Click the correct piano keys in order</strong>, following the major-scale pattern:</p>
+<div class="formula" aria-label="Tone, tone, semitone, tone, tone, tone, semitone"><span>T</span><span>T</span><span class="short">S</span><span>T</span><span>T</span><span>T</span><span class="short">S</span></div>
+<p class="small">Remember: a tone moves two keys to the right, and a semitone moves one key to the right. Include the black keys when counting.</p>
+<div class="controls"><button class="action secondary" type="button" id="newScaleChallenge">↻ Generate another starting note</button><button class="action secondary" type="button" id="resetScaleChallenge">Start this scale again</button></div>
+<p class="challenge-target" id="challengeTarget">Your scale</p>
+<p class="small" id="challengeInstruction">Start by selecting the tonic on the keyboard.</p>
+<div class="key-scroll"><div class="piano two-octave" id="challengePiano" aria-label="Piano keyboard for constructing a major scale, from C4 to C6"></div></div>
+<div class="challenge-step" id="challengeStep" aria-live="polite">Choose the starting note.</div>
+<div class="challenge-progress" id="challengeProgress" aria-label="Notes found so far"></div>
+<p class="feedback" id="challengeFeedback" aria-live="polite">The eight notes will appear here as you find them.</p>
+</section>
+<div class="next"><div class="eyebrow">Coming next</div><h3>Minor scales</h3><p>We will change the pattern of tones and semitones to create minor scales. After working with major and minor scales on the piano, we will begin reading them on the treble staff. Later lessons will use the notes to build triads, inversions, seventh chords and eventually jazz harmony.</p></div>
+</main>
+<footer class="footer"><div>SAJA MUSIC</div></footer>
+<script>
+(function(){
+'use strict';
+const CHROMATIC=['C','C♯ / D♭','D','D♯ / E♭','E','F','F♯ / G♭','G','G♯ / A♭','A','A♯ / B♭','B'];
+const WHITE_PCS=[0,2,4,5,7,9,11], BLACK_PCS=[1,3,6,8,10], WHITE_LABELS=['C','D','E','F','G','A','B'];
+const MAJOR={
+ C:['C','D','E','F','G','A','B','C'],Db:['D♭','E♭','F','G♭','A♭','B♭','C','D♭'],D:['D','E','F♯','G','A','B','C♯','D'],Eb:['E♭','F','G','A♭','B♭','C','D','E♭'],E:['E','F♯','G♯','A','B','C♯','D♯','E'],F:['F','G','A','B♭','C','D','E','F'],Gb:['G♭','A♭','B♭','C♭','D♭','E♭','F','G♭'],G:['G','A','B','C','D','E','F♯','G'],Ab:['A♭','B♭','C','D♭','E♭','F','G','A♭'],A:['A','B','C♯','D','E','F♯','G♯','A'],Bb:['B♭','C','D','E♭','F','G','A','B♭'],B:['B','C♯','D♯','E','F♯','G♯','A♯','B']
+};
+const ROOT={C:0,Db:1,D:2,Eb:3,E:4,F:5,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
+const OFFSETS=[0,2,4,5,7,9,11,12],STEPS=[2,2,1,2,2,2,1];
+function keyboard(el,octaves,callback){
+ const whiteCount=octaves*7+1,total=octaves*12;el.replaceChildren();const buttons=[];
+ for(let i=0;i<whiteCount;i++){
+  const pc=WHITE_PCS[i%7],oct=Math.floor(i/7)+4,midi=(oct-4)*12+pc;
+  const b=document.createElement('button');b.type='button';b.className='key';b.dataset.midi=midi;
+  b.textContent=WHITE_LABELS[i%7]+oct;b.setAttribute('aria-label',b.textContent);
+  b.addEventListener('click',()=>callback(midi));el.appendChild(b);buttons.push(b);
+ }
+ for(let octave=0;octave<octaves;octave++){
+  for(const [j,pc] of BLACK_PCS.entries()){
+   const after=[0,1,3,4,5][j];const b=document.createElement('button');b.type='button';b.className='black-key';
+   const midi=octave*12+pc;b.dataset.midi=midi;
+   const sharp=['C♯','D♯','F♯','G♯','A♯'][j],flat=['D♭','E♭','G♭','A♭','B♭'][j];
+   const name=document.createElement('span');name.className='enharmonic-label';
+   const upper=document.createElement('span'),lower=document.createElement('span');
+   upper.textContent=sharp+'/';lower.textContent=flat;
+   name.append(upper,lower);b.appendChild(name);
+   b.style.left=(((octave*7+after+1)/whiteCount)*100)+'%';b.style.width=(61/whiteCount)+'%';
+   b.setAttribute('aria-label',sharp+' or '+flat+', octave '+(octave+4));b.addEventListener('click',()=>callback(midi));el.appendChild(b);buttons.push(b);
+  }
+ }
+ return (selected=[],roots=[])=>{for(const b of buttons){const n=+b.dataset.midi;b.classList.toggle('tonic',roots.includes(n));b.classList.toggle('active',selected.includes(n)&&!roots.includes(n));b.setAttribute('aria-pressed',String(selected.includes(n)));}};
+}
+const setChrom=keyboard(document.getElementById('chromaticPiano'),2,n=>{
+ setChrom([n],[n]);
+ const octave=4+Math.floor(n/12), note=CHROMATIC[n%12];
+ document.getElementById('chromaticStatus').textContent=(n===24?'C6 — two octaves above C4.':note+' (octave '+octave+')')+' The twelve-note pattern repeats every twelve keys.';
+ playSingleKey(n);
+});
+function fillSteps(target,names){const el=document.getElementById(target);el.replaceChildren();STEPS.forEach((n,i)=>{const s=document.createElement('span');s.className='step'+(n===1?' half':'');const sub=document.createElement('small');sub.textContent=names?names[i]+' → '+names[i+1]:(i+1)+' → '+(i+2);s.textContent=n===1?'Semitone':'Tone';s.appendChild(sub);el.appendChild(s);});}
+fillSteps('introSteps',['C','D','E','F','G','A','B','C']);
+const setScale=keyboard(document.getElementById('scalePiano'),2,()=>{});
+function updateScale(){
+ const name=document.getElementById('tonic').value,root=ROOT[name],pitches=OFFSETS.map(v=>root+v),names=MAJOR[name];
+ setScale(pitches,[root,root+12]);
+ const chips=document.getElementById('scaleNotes');chips.replaceChildren();names.forEach((n,i)=>{const c=document.createElement('span');c.className='note-chip'+((i===0||i===7)?' tonic':'');c.textContent=n;chips.appendChild(c)});
+ fillSteps('scaleSteps',names);
+ document.getElementById('scaleExplanation').textContent=names[0]+' major starts at '+names[0]+'4 (or its enharmonic piano key), follows the same seven interval steps, and ends at the next '+names[0]+'. The highlighted range does not wrap around.';
+
+}
+document.getElementById('tonic').addEventListener('change',()=>{stopPlayback();updateScale();generateMelody();});
+updateScale();
+// Piano interval explorer: two clicks show the distance in semitones and tones.
+let intervalFirst=null;
+const setInterval=keyboard(document.getElementById('intervalPiano'),1,n=>{
+ if(intervalFirst===null){intervalFirst=n;setInterval([n],[n]);document.getElementById('intervalFeedback').textContent='First key selected. Choose a second key.';return;}
+ const distance=Math.abs(n-intervalFirst);setInterval([intervalFirst,n],[intervalFirst]);
+ const description=distance===0?'The same note: no distance.':distance===1?'One semitone: these keys are directly beside each other.':distance===2?'One tone: exactly one piano key lies between them.':distance%2===0?distance+' semitones ('+(distance/2)+' tones).':distance+' semitones ('+Math.floor(distance/2)+' tones and one semitone).';
+ document.getElementById('intervalFeedback').textContent=description+' Choose another key to start again.';
+ intervalFirst=null;
+});
+document.getElementById('intervalReset').addEventListener('click',()=>{intervalFirst=null;setInterval();document.getElementById('intervalFeedback').textContent='Choose two keys to measure the distance between them.';});
+
+// Web Audio piano-like tones. The audio context is created on a user gesture.
+let audioContext=null,activeVoices=[],playbackTimers=[],playbackToken=0;
+async function playSingleKey(n){
+ try{
+  audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+  await audioContext.resume();
+  playTone(n,.5);
+ }catch(e){document.getElementById('chromaticStatus').textContent+=' Audio is unavailable in this browser.';}
+}
+function stopPlayback(){playbackToken++;playbackTimers.forEach(clearTimeout);playbackTimers=[];activeVoices.forEach(({osc,gain})=>{try{gain.gain.cancelScheduledValues(audioContext.currentTime);gain.gain.setTargetAtTime(0,audioContext.currentTime,.015);osc.stop(audioContext.currentTime+.10);}catch(e){}});activeVoices=[];setScale(OFFSETS.map(v=>ROOT[document.getElementById('tonic').value]+v),[ROOT[document.getElementById('tonic').value],ROOT[document.getElementById('tonic').value]+12]);}
+function playTone(index,duration=.37){if(!audioContext)return;const t=audioContext.currentTime,f=261.625565*Math.pow(2,index/12);for(const [harmonic,amp] of [[1,.19],[2,.055],[3,.018]]){const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=f*harmonic;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(amp,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+duration+.10);osc.connect(gain).connect(audioContext.destination);osc.start(t);osc.stop(t+duration+.12);activeVoices.push({osc,gain});}}
+async function playSequence(pitches,feedbackId){stopPlayback();try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();}catch(e){document.getElementById(feedbackId).textContent='Audio is unavailable in this browser.';return;}
+ const token=playbackToken,root=ROOT[document.getElementById('tonic').value],delay=440;
+ pitches.forEach((pitch,i)=>{playbackTimers.push(setTimeout(()=>{if(token!==playbackToken)return;playTone(pitch);setScale([pitch],[pitch]);document.getElementById(feedbackId).textContent='Playing note '+(i+1)+' of '+pitches.length+'.';},i*delay));});
+ playbackTimers.push(setTimeout(()=>{if(token!==playbackToken)return;setScale(OFFSETS.map(v=>root+v),[root,root+12]);document.getElementById(feedbackId).textContent='Finished — listen for the final tonic, the note that feels like home.';},pitches.length*delay+100));}
+document.getElementById('playScale').addEventListener('click',()=>playSequence(OFFSETS.map(v=>ROOT[document.getElementById('tonic').value]+v),'audioFeedback'));
+document.getElementById('stopAudio').addEventListener('click',()=>{stopPlayback();document.getElementById('audioFeedback').textContent='Stopped.';document.getElementById('melodyFeedback').textContent='Stopped.';});
+let melody=[];
+function generateMelody(){stopPlayback();const tonic=ROOT[document.getElementById('tonic').value],names=MAJOR[document.getElementById('tonic').value];
+ melody=[0];for(let i=0;i<7;i++)melody.push(Math.floor(Math.random()*8));melody.push(7);
+ const el=document.getElementById('melodyNotes');el.replaceChildren();melody.forEach((degree,i)=>{const chip=document.createElement('span');chip.className='note-chip'+((i===0||i===melody.length-1)?' tonic':'');chip.textContent=names[degree];el.appendChild(chip);});
+ document.getElementById('melodyFeedback').textContent='A new nine-note melody in '+names[0]+' major. Notes 1 and 9 are the tonic.';
+}
+document.getElementById('generateMelody').addEventListener('click',generateMelody);
+document.getElementById('playMelody').addEventListener('click',()=>playSequence(melody.map(i=>ROOT[document.getElementById('tonic').value]+OFFSETS[i]),'melodyFeedback'));
+generateMelody();
+const ANSWERS={
+ q1:['12','Correct. The thirteenth key is the same note name, one octave higher.','Count the steps from one C to the next: there are twelve.'],
+ q2:['S','Correct. E and F are directly adjacent piano keys.','There is no black key between E and F, so they are one semitone apart.'],
+ q3:['E','Correct. D to D♯ is one step, and D♯ to E is a second step.','A tone is two neighbouring-key steps: D → D♯ → E.'],
+ q4:['34-78','Exactly. Major scales place semitones between degrees 3–4 and 7–8.','Recall T–T–S–T–T–T–S; the S steps are 3–4 and 7–8.'],
+ q5:['F','Yes. G major includes F♯, making its final step F♯ → G a semitone.','Use the scale builder to trace G–A–B–C–D–E–F♯–G.'],
+ q6:['Bb','Correct. F–G (tone), G–A (tone), A–B♭ (semitone).','The third step is a semitone: A rises to B♭, not B.']
+};
+document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
+ const q=b.dataset.quiz,choices=document.querySelectorAll('[data-quiz="'+q+'"]');choices.forEach(c=>c.classList.toggle('selected',c===b));
+ const correct=b.dataset.value===ANSWERS[q][0],f=document.getElementById(q+'-feedback');f.className='feedback '+(correct?'ok':'no');f.textContent=ANSWERS[q][correct?1:2];
+}));
+
+// Hands-on scale quiz: select all eight scale notes in order on the two-octave keyboard.
+const challengeNames=Object.keys(ROOT);
+let challengeKey=null,challengePosition=0;
+const setChallenge=keyboard(document.getElementById('challengePiano'),2,n=>{
+ const root=ROOT[challengeKey];
+ const expected=root+OFFSETS[challengePosition];
+ const feedback=document.getElementById('challengeFeedback');
+ playSingleKey(n);
+ if(n!==expected){
+  feedback.className='feedback no';
+  feedback.textContent=challengePosition===0
+   ?'Not quite. Find '+MAJOR[challengeKey][0]+' on the keyboard and try again.'
+   :'Not quite. Count '+(STEPS[challengePosition-1]===1?'one key (a semitone)':'two keys (a tone)')+' to the right from your previous note, then try again.';
+  return;
+ }
+ challengePosition++;
+ setChallenge(OFFSETS.slice(0,challengePosition).map(v=>root+v),[root]);
+ renderChallengeProgress();
+ if(challengePosition===8){
+  document.getElementById('challengeStep').textContent='Scale completed!';
+  document.getElementById('challengeInstruction').textContent='You found all eight notes, from tonic to tonic.';
+  feedback.className='feedback challenge-success';
+  feedback.textContent='Well done! '+MAJOR[challengeKey][0]+' major: '+MAJOR[challengeKey].join(' – ')+'. Generate another starting note to practise again.';
+ }else{
+  const step=STEPS[challengePosition-1],current=MAJOR[challengeKey][challengePosition-1];
+  document.getElementById('challengeStep').textContent='Next: move up '+(step===1?'a semitone (S)':'a tone (T)')+' from '+current+'.';
+  document.getElementById('challengeInstruction').textContent='Note '+(challengePosition+1)+' of 8. Follow the next step in T–T–S–T–T–T–S.';
+  feedback.className='feedback ok';
+  feedback.textContent='Yes — '+MAJOR[challengeKey][challengePosition-1]+'. Keep going!';
+ }
+});
+function renderChallengeProgress(){
+ const el=document.getElementById('challengeProgress');el.replaceChildren();
+ for(let i=0;i<8;i++){
+  const chip=document.createElement('span');
+  chip.className='note-chip '+(i>=challengePosition?'pending':(i===0||i===7?'tonic':'filled'));
+  chip.textContent=i<challengePosition?MAJOR[challengeKey][i]:'?';
+  chip.setAttribute('aria-label',i<challengePosition?'Note '+(i+1)+': '+MAJOR[challengeKey][i]:'Note '+(i+1)+': not yet found');
+  el.appendChild(chip);
+ }
+}
+function startChallenge(nextKey){
+ challengeKey=nextKey;challengePosition=0;
+ setChallenge();renderChallengeProgress();
+ document.getElementById('challengeTarget').textContent='Construct '+MAJOR[challengeKey][0]+' major';
+ document.getElementById('challengeInstruction').textContent='First, find '+MAJOR[challengeKey][0]+' (the tonic) on the keyboard.';
+ document.getElementById('challengeStep').textContent='Step 1 of 8: select '+MAJOR[challengeKey][0]+'.';
+ const fb=document.getElementById('challengeFeedback');fb.className='feedback';fb.textContent='Select the tonic to begin. Follow the seven steps to reach its upper octave.';
+}
+document.getElementById('newScaleChallenge').addEventListener('click',()=>{
+ const choices=challengeNames.filter(k=>k!==challengeKey);
+ startChallenge(choices[Math.floor(Math.random()*choices.length)]);
+});
+document.getElementById('resetScaleChallenge').addEventListener('click',()=>startChallenge(challengeKey));
+startChallenge('G');
+
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
