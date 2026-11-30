@@ -4,9 +4,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<meta content="SAJA Music creates freely accessible music education resources, interactive tools and learning materials for students, teachers and musicians." name="description"/>
-<meta content="SAJA Music" name="author"/>
-<title>SAJA Music </title>
+<meta content="Jamie Gabriel creates freely accessible music education resources, interactive tools and learning materials for students, teachers and musicians." name="description"/>
+<meta content="Jamie Gabriel" name="author"/>
+<title>Music Education | Jamie Gabriel</title>
 <link href="assets/favicon.ico" rel="icon" type="image/x-icon"/>
 <script crossorigin="anonymous" src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"></script>
 <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"/>
@@ -349,10 +349,55 @@ a:hover {
 }
 .beta-note a { font-weight: 700; }
 
+
+/* Music education navigation tiles */
+.learning-tiles {
+    width: calc(100% - 48px);
+    max-width: 1310px;
+    margin: -28px auto 42px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    box-sizing: border-box;
+}
+.learning-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 30px;
+    background: #fff;
+    border: 1px solid #e8e2dd;
+    border-radius: 8px;
+    color: #111;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+.learning-tile:hover, .learning-tile:focus-visible {
+    background: var(--panel);
+    border-color: var(--accent);
+    text-decoration: none;
+}
+.learning-tile .tile-icon { color: var(--accent); font-size: 1.5rem; margin-bottom: 14px; }
+.learning-tile h2 { font-family: 'Varela Round', sans-serif; font-size: 1.3rem; font-weight: 500; margin: 0 0 8px; }
+.learning-tile p { font-size: .95rem; color: #514b46; line-height: 1.6; margin: 0 0 18px; }
+.learning-tile .tile-arrow { color: var(--accent); margin-top: auto; font-size: 1.25rem; }
+@media (max-width: 700px) {
+    .learning-tiles { grid-template-columns: 1fr; width: calc(100% - 32px); margin: -16px auto 32px; gap: 14px; }
+    .learning-tile { padding: 22px 26px; }
+}
+
 </style>
 </head>
 <body id="page-top">
-<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="../index.html">Jamie Gabriel</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="../index.html">Jamie Gabriel</a>
+<div class="nav-links">
+    <a href="./music.html">Music</a>
+
+    <a href="./recordings.html">Recordings</a>
+        <a href="./teaching-resources/index.html">Learning Resources</a>
+    <a href="./contact.html">Contact</a>
+</div>
+</div></nav>
 <!-- =========================
      ABOUT
      ========================= -->
@@ -361,7 +406,7 @@ a:hover {
 <div class="about-image">
 <img alt="Black and white photograph looking along a piano keyboard" src="assets/img/saja-piano-grayscale.png"/>
 </div>
-<div class="about-text"><div class="hero-eyebrow">SAJA MUSIC</div><h1 style="font-family:'Varela Round',sans-serif;font-size:1.75rem;font-weight:500;line-height:1.35;margin:0 0 22px">Music education, open to everyone.</h1>
+<div class="about-text"><div class="hero-eyebrow">MUSIC EDUCATION</div><h1 style="font-family:'Varela Round',sans-serif;font-size:1.75rem;font-weight:500;line-height:1.35;margin:0 0 22px">Music education, open to everyone.</h1>
 <p>Welcome to the learning resources pages on my website, freely accessible music education resources that combine practical musicianship, creative exploration and interactive technology to make learning music engaging and enjoyable.</p>
 
 <p>This collection of resources includes interactive learning tools, exercises and teaching materials for students of all ages and skill levels, covering music theory, aural skills, rhythm, composition, improvisation, counterpoint, orchestration, music history, performance, instrumental technique and sound synthesis.</p>
@@ -372,6 +417,28 @@ a:hover {
 </div>
 </div>
 </section>
+
+<nav class="learning-tiles" aria-label="Music education resources">
+    <a class="learning-tile" href="./teaching.html">
+        <i class="fa-solid fa-compass tile-icon" aria-hidden="true"></i>
+        <h2>Discover</h2>
+        <p>Explore interactive tools, exercises and music resources.</p>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="learning-tile" href="./pathways.html">
+        <i class="fa-solid fa-book-open tile-icon" aria-hidden="true"></i>
+        <h2>Learn</h2>
+        <p>Follow structured learning pathways and develop your musicianship.</p>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="learning-tile" href="./about.html">
+        <i class="fa-solid fa-circle-info tile-icon" aria-hidden="true"></i>
+        <h2>About</h2>
+        <p>My approach to music education, lessons and workshops.</p>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+    </a>
+</nav>
+
 <!-- =========================
      LATEST
      ========================= -->
@@ -387,11 +454,11 @@ a:hover {
     <a href="./pathways.html">New Learning Pathway: Music Theory Fundamentals!</a>
     <p>
         I have just released a complete Music Theory Fundamentals learning pathway
-        in the Harmony &amp; Counterpoint section of our Learning Pathways!
+        in the Harmony &amp; Counterpoint section of the Learning Pathways!
         Designed to take students from the very beginning, the series starts
         with reading notes on the staff and progresses through scales,
         intervals, triads and seventh chords, with interactive exercises
-        and opportunities to test their understanding. We are working on the follow up to this now, where we'll explore
+        and opportunities to test their understanding. I'm working on the follow-up to this now, where I'll explore
         advanced harmony and voice leading, laying the groundwork for
         the fascinating world of counterpoint.
     </p>
@@ -406,7 +473,7 @@ a:hover {
         percussion instruments! Depending on where you place the kick,
         snare and hi-hat, you can create wildly different musical feels,
         from jazz and funk to hip-hop, rock and dance music.
-        Our new Groove and Beat Lab lets you explore some classic
+        The new Groove and Beat Lab lets you explore some classic
         rhythmic patterns, listen to how they work, change individual
         beats and experiment with creating your own grooves.
         There's even a printable beat grid so students can write down
@@ -436,7 +503,7 @@ a:hover {
     <span class="latest-date">7 November 2026</span>
     <a href="./listening-focus-november26.html">November Listening Focus: 1865–1870</a>
     <p>
-        What was happening in music between 1865 and 1870? Our November Listening
+        What was happening in music between 1865 and 1870? The November Listening
         Focus explores some extraordinary works from this period, from the
         early symphonies of Dvořák and Bruckner to Brahms, Mussorgsky and
         Tchaikovsky. Discover the historical context, the changing size of
@@ -453,7 +520,7 @@ a:hover {
     <span class="latest-date">6 November 2026</span>
     <a href="./sound-of-scales.html">Sound Of Scales Lab</a>
     <p>
-        What does a scale feel like? Our new Sound Of Scales Lab is an ambient listening environment where melodies wander through different scales and modes above a continuous C drone. Explore pitch collections from different musical traditions, experiment with melodic movement, mute individual notes, and listen to how intervals create different colours and atmospheres. Just press Play and listen!
+        What does a scale feel like? The new Sound Of Scales Lab is an ambient listening environment where melodies wander through different scales and modes above a continuous C drone. Explore pitch collections from different musical traditions, experiment with melodic movement, mute individual notes, and listen to how intervals create different colours and atmospheres. Just press Play and listen!
     </p>
 </div>
 
@@ -553,7 +620,7 @@ a:hover {
         For the coding musicians out there, it's probably inevitable that you'll
         eventually want to port your audio applications to mobile devices.
         It can get surprisingly tricky! If you're finding yourself getting
-        frustrated, check out our
+        frustrated, check out my
         <a href="./programming-audio-1.html">guide to programming audio for mobile browsers</a>.
     </p>
 </div>
@@ -588,7 +655,7 @@ a:hover {
 <!-- =========================
      FOOTER
      ========================= -->
-<footer class="footer" id="contact"><div>Questions, suggestions or feedback? <a href="./about.html">About SAJA Music</a></div></footer>
+<footer class="footer" id="contact"><div>Questions, suggestions or feedback? <a href="./about.html">About my music education resources</a></div></footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
 
