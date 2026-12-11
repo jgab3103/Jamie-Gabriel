@@ -1,12 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<meta name="description" content="" />
-<meta name="author" content="" />
-<title>Writing– Jamie Gabriel</title>
+<meta name="description" content="Writing on music, technology, philosophy and mathematics by Jamie Gabriel." />
+<meta name="author" content="Jamie Gabriel" />
+
+<title>Writing – Jamie Gabriel</title>
 
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
 
@@ -20,29 +22,34 @@
 <style>
 
 /* =========================
-   BASE (MATCH INDEX)
+   BASE
    ========================= */
 
 :root {
     --accent: #8B2E3C;
+    --paper: #FAFAFA;
+    --panel: #F4F1EB;
 }
 
 html {
     scroll-behavior: smooth;
-    background: #FAFAFA;
+    background: var(--paper);
 }
 
 body {
     margin: 0;
     font-family: 'Nunito', sans-serif;
-    background: #FAFAFA;
+    background: var(--paper);
     color: #111;
     line-height: 1.75;
     font-size: 16.5px;
     padding-top: 80px;
 }
 
-/* LINKS */
+/* =========================
+   LINKS
+   ========================= */
+
 a {
     color: var(--accent);
     text-decoration: none;
@@ -55,10 +62,13 @@ a:hover {
     border-bottom-color: rgba(139, 46, 60, 0.75);
 }
 
-/* NAV (UNCHANGED) */
+/* =========================
+   NAV
+   ========================= */
+
 #mainNav,
 #mainNav.navbar-shrink {
-    background: #FAFAFA !important;
+    background: var(--paper) !important;
     border-bottom: 1px solid rgba(0,0,0,0.05);
     min-height: 80px;
 }
@@ -66,6 +76,17 @@ a:hover {
 #mainNav a {
     color: #111 !important;
     text-decoration: none !important;
+    border: none !important;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    border-bottom: none;
 }
 
 /* =========================
@@ -74,33 +95,47 @@ a:hover {
 
 .page {
     max-width: 1000px;
-    margin: auto;
-    padding: 80px 24px 140px;
-}
-
-h1 {
-    font-family: 'Varela Round', sans-serif;
-    font-size: 2rem;
-    margin-bottom: 10px;
-}
-
-.back-link {
-    display: inline-block;
-    margin-bottom: 40px;
-    color: rgba(0,0,0,0.6);
-    font-size: 0.95rem;
+    margin: 0 auto;
+    padding: 40px 24px 120px;
 }
 
 /* =========================
-   ARTICLE LIST (clean grid)
+   INTRODUCTION
+   ========================= */
+
+.page-intro {
+    background: var(--panel);
+    padding: 40px 48px;
+    border-radius: 8px;
+    margin-bottom: 48px;
+}
+
+.page-intro h1 {
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin: 0 0 16px;
+}
+
+.page-intro p {
+    max-width: 75ch;
+    margin: 0;
+}
+
+/* =========================
+   ARTICLE LIST
    ========================= */
 
 .article-row {
     display: grid;
     grid-template-columns: 140px 1fr;
     gap: 30px;
-    padding: 18px 0;
+    padding: 24px 0;
     border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.article-row:first-child {
+    padding-top: 0;
 }
 
 .article-row:last-child {
@@ -108,9 +143,10 @@ h1 {
 }
 
 .article-date {
-    font-size: 0.9rem;
-    color: rgba(0,0,0,0.55);
-    line-height: 1.4;
+    font-size: 0.85rem;
+    color: rgba(0,0,0,0.5);
+    line-height: 1.5;
+    letter-spacing: 0.03em;
 }
 
 .article-title a {
@@ -126,12 +162,100 @@ h1 {
     max-width: 70ch;
 }
 
-/* responsive */
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+    background: var(--paper);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    padding: 80px 30px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 1.5rem;
+    }
+
+    .page-intro {
+        padding: 36px;
+    }
+
+    .article-row {
+        grid-template-columns: 110px 1fr;
+        gap: 24px;
+    }
+
+}
+
 @media (max-width: 800px) {
+
+    #mainNav .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #mainNav {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 0.85rem;
+    }
+
+    body {
+        padding-top: 110px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding-top: 135px;
+    }
+
+    .page {
+        padding: 24px 24px 80px;
+    }
+
+    .page-intro {
+        padding: 28px;
+        border-radius: 6px;
+        margin-bottom: 32px;
+        font-size: 16px;
+    }
+
     .article-row {
         grid-template-columns: 1fr;
         gap: 8px;
+        padding: 22px 0;
     }
+
+    .article-date br {
+        display: none;
+    }
+
+    .article-date br::after {
+        content: " ";
+    }
+
+    .footer {
+        padding: 60px 24px;
+    }
+
 }
 
 </style>
@@ -140,161 +264,159 @@ h1 {
 
 <body id="page-top">
 
-<!-- NAV (EXACT SAME SYSTEM) -->
+<!-- =========================
+     NAV
+     ========================= -->
+
 <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
     <div class="container px-4 px-lg-5">
-        <a class="navbar-brand" href="./index.html">Jamie Gabriel</a>
+
+        <a class="navbar-brand" href="./index.html">
+            Jamie Gabriel
+        </a>
+
+        <div class="nav-links">
+            <a href="music.html">Music</a>
+            <a href="recordings.html">Recordings</a>
+            <a href="articles.html" aria-current="page">Articles</a>
+            <a href="learning-resources-index.html">Learning Resources</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
     </div>
 </nav>
 
-<div class="page">
+<main class="page">
 
-    <h1>Writing</h1>
-    <a class="back-link" href="./index.html">← Back</a>
+    <!-- =========================
+         INTRODUCTION
+         ========================= -->
 
-    <!-- ITEM -->
+    <section class="page-intro">
+
+        <h1>Writing</h1>
+
+        <p>
+            From time to time I like to write about things like technology, philosophy,
+            mathematics, literature and related ideas.
+
+    </section>
+
+    <!-- =========================
+         ARTICLES
+         ========================= -->
+
+    <section class="articles">
 
         <div class="article-row">
-        <div class="article-date">1 Jul<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="./beatmatrix-app.html">
-                    Music Software: BeatMatrix
-                </a>
-            </div>
-            <div class="article-desc">
-                An iOS app to manage complex tempo situations in music practice.
-            </div>
-        </div>
-    </div>
-
-    <div class="article-row">
-        <div class="article-date">16 Mar<br>2026</div>
-        <div>
-            <div class="article-title">
-                <a href="./heidegger.html">
-                    Philosophy: Heidegger on Technology
-                </a>
-            </div>
-            <div class="article-desc">
-               An somewhat random essay on Heidegger's take on philosophy and technology.
+            <div class="article-date">16 Mar 2026</div>
+            <div>
+                <div class="article-title">
+                    <a href="./heidegger.html">
+                        Philosophy: Heidegger on Technology
+                    </a>
+                </div>
+                <div class="article-desc">
+                    An essay on Heidegger's take
+                    on philosophy and technology.
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="article-row">
-        <div class="article-date">12 Mar<br>2026</div>
-        <div>
-            <div class="article-title">
-                <a href="./assets/pdf-files/Ten_Keith_Jarrett_Solos.pdf">
-                    Music Transcription: 10 Keith Jarrett Solos
-                </a>
-            </div>
-            <div class="article-desc">
-                A growing archive of transcriptions collected over many years, now being organised into a structured set.
+
+
+        <div class="article-row">
+            <div class="article-date">24 Nov 2025</div>
+            <div>
+                <div class="article-title">
+                    <a href="./code_notebooks/SPE7.html">
+                        Math: Solving Higher Polynomial Equations using
+                        Catalan Structures – Part 7
+                    </a>
+                </div>
+                <div class="article-desc">
+                    Notes and Python code exploring low-computational-cost
+                    approaches to higher-order polynomial equations.
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="article-row">
-        <div class="article-date">24 Nov<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="./code_notebooks/SPE7.html">
-                    Math: Solving Higher Polynomial Equations using Catalan Structures – Part 7
-                </a>
-            </div>
-            <div class="article-desc">
-                Notes and Python code exploring low-computational-cost approaches to higher-order polynomial equations.
+
+        <div class="article-row">
+            <div class="article-date">27 Aug 2025</div>
+            <div>
+                <div class="article-title">
+                    <a href="./code_notebooks/SPE6.html">
+                        Math: Solving Higher Polynomial Equations using
+                        Catalan Structures – Part 6
+                    </a>
+                </div>
+                <div class="article-desc">
+                    Computational approaches to higher-order polynomial
+                    systems using structured combinatorics.
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="article-row">
-        <div class="article-date">22 Nov<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="https://github.com/jgab3103/Jamie-Gabriel/blob/main/docs/assets/pdf-files/Follow%20Me.pdf">
-                    Music Transcription: Follow Me (Pat Metheny)
-                </a>
-            </div>
-            <div class="article-desc">
-                From the Pat Metheny Group album <i>Imaginary Day</i> (1997).
+
+
+        <div class="article-row">
+            <div class="article-date">1 Jul 2025</div>
+            <div>
+                <div class="article-title">
+                    <a href="https://www.youtube.com/watch?v=P9xebSuW9ys">
+                        Music Software: Searching large scale music scores
+                    </a>
+                </div>
+                <div class="article-desc">
+                    A demonstration of symbolic music search systems
+                    developed during my PhD research.
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="article-row">
-        <div class="article-date">27 Aug<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="./code_notebooks/SPE6.html">
-                    Math: Solving Higher Polynomial Equations using Catalan Structures – Part 6
-                </a>
-            </div>
-            <div class="article-desc">
-                Computational approaches to higher-order polynomial systems using structured combinatorics.
+        <div class="article-row">
+            <div class="article-date">27 May 2025</div>
+            <div>
+                <div class="article-title">
+                    <a href="./john-mclaughlin-analysis.html">
+                        Music/Research: John McLaughlin –
+                        Compositional Evolution
+                    </a>
+                </div>
+                <div class="article-desc">
+                    Analytical study prepared for AJIRN 2025
+                    (University of Auckland).
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="article-row">
-        <div class="article-date">10 Jul<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="https://github.com/jgab3103/Jamie-Gabriel/blob/main/docs/assets/pdf-files/Waltz%20for%20Agnes.pdf">
-                    Music Transcription: Waltz for Agnes (Marek Dykta)
-                </a>
-            </div>
-            <div class="article-desc">
-                From <i>Cradle of Light</i> (John Abercrombie & Marek Dykta, 2007).
+        <div class="article-row">
+            <div class="article-date">15 Feb 2025</div>
+            <div>
+                <div class="article-title">
+                    <a href="./code_notebooks/SPE5.html">
+                        Math: Solving Higher Polynomial Equations – Part 5
+                    </a>
+                </div>
+                <div class="article-desc">
+                    Numerical exploration of higher-order polynomial
+                    structures.
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="article-row">
-        <div class="article-date">1 Jul<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="https://www.youtube.com/watch?v=P9xebSuW9ys">
-                    Music Software: Searching large scale music scores
-                </a>
-            </div>
-            <div class="article-desc">
-                A demonstration of symbolic music search systems developed during my PhD research.
-            </div>
-        </div>
-    </div>
+    </section>
 
-    <div class="article-row">
-        <div class="article-date">27 May<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="./john-mclaughlin-analysis.html">
-                    Music/Research: John McLaughlin – Compositional Evolution
-                </a>
-            </div>
-            <div class="article-desc">
-                Analytical study prepared for AJIRN 2025 (University of Auckland).
-            </div>
-        </div>
-    </div>
+</main>
 
-    <div class="article-row">
-        <div class="article-date">15 Feb<br>2025</div>
-        <div>
-            <div class="article-title">
-                <a href="./code_notebooks/SPE5.html">
-                    Math: Solving Higher Polynomial Equations – Part 5
-                </a>
-            </div>
-            <div class="article-desc">
-                Numerical exploration of higher-order polynomial structures.
-            </div>
-        </div>
-    </div>
+<!-- =========================
+     FOOTER
+     ========================= -->
 
-</div>
+<footer class="footer" id="contact">
+    <div>jamie@jamiegabriel.org</div>
+</footer>
 
 </body>
 </html>

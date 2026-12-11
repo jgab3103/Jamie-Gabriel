@@ -1,100 +1,217 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Heidegger Article</title>
 
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="" />
+<meta name="author" content="Jamie Gabriel" />
+<title>The Question Concerning Technology – Jamie Gabriel</title>
+
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+<link href="css/styles.css" rel="stylesheet" />
 
 <style>
+
+
+/* =========================
+   BASE
+   ========================= */
+
 :root {
-    --bg: #f8f4eb;
-    --panel: rgba(255,255,255,0.95);
-    --ink: #1f2937;
-    --muted: #6b7280;
-    --accent: #3b5bdb;
-    --border: rgba(0,0,0,0.08);
+    --accent: #8B2E3C;
+    --paper: #FAFAFA;
+    --panel: #F4F1EB;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--paper);
 }
 
 body {
-    font-family: "Source Serif 4", Georgia, serif;
     margin: 0;
-    padding: 3rem 1.5rem;
-    line-height: 1.7;
-    color: var(--ink);
-    background:
-       #FAFAFA;
+    font-family: 'Nunito', sans-serif;
+    background: var(--paper);
+    color: #111;
+    line-height: 1.75;
+    font-size: 16.5px;
+    padding-top: 80px;
 }
 
-.main {
-    max-width: 900px;
-    margin: 0 auto;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 2.5rem 2.5rem 3rem;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.08);
-}
+/* =========================
+   LINKS
+   ========================= */
 
-/* Headings */
-h1, h2, h3, h4 {
-    font-family: "Inter", system-ui, sans-serif;
-    color: var(--ink);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-}
-h1 { font-size: 2.3rem; letter-spacing: -0.02em; }
-h2 { font-size: 1.8rem; }
-h3 { font-size: 1.4rem; }
-h4 { font-size: 1.2rem; }
-
-/* Paragraphs */
-p { margin-bottom: 1.3rem; color: var(--ink); }
-
-/* Blockquotes */
-blockquote {
-    margin: 1.2rem 0;
-    padding: 1rem 1.2rem;
-    border-left: 4px solid var(--accent);
-    background: rgba(59,91,219,0.05);
-    color: var(--muted);
-    font-style: italic;
-    border-radius: 8px;
-}
-
-/* Lists */
-ul, ol { margin-left: 1.5rem; margin-bottom: 1.3rem; }
-li { margin-bottom: 0.6rem; }
-
-/* Back link */
-.back-link {
-    display: inline-block;
-    margin-bottom: 2rem;
-    font-size: 0.95rem;
-    color: var(--muted);
+a {
+    color: var(--accent);
     text-decoration: none;
+    border-bottom: 1px solid rgba(139, 46, 60, 0.35);
+    transition: all 0.2s ease;
 }
-.back-link:hover { color: var(--accent); }
 
-/* Responsive */
-@media (max-width: 700px) {
-    body { padding: 2rem 1rem; }
-    .main { padding: 2rem 1.5rem 2.5rem; }
+a:hover {
+    color: #111;
+    border-bottom-color: rgba(139, 46, 60, 0.75);
+}
+
+/* =========================
+   NAV
+   ========================= */
+
+#mainNav,
+#mainNav.navbar-shrink {
+    background: var(--paper) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    min-height: 80px;
+}
+
+#mainNav a {
+    color: #111 !important;
+    text-decoration: none !important;
+    border: none !important;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    border-bottom: none;
+}
+
+/* =========================
+   ARTICLE LAYOUT
+   ========================= */
+.main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 120px;
+    box-sizing: border-box;
+}
+.article-header {
+    background: var(--panel);
+    padding: 40px 48px;
+    border-radius: 8px;
+    margin-bottom: 48px;
+}
+.article-header h1 {
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 16px;
+}
+.back-link {
+    font-size: 0.95rem;
+    color: var(--accent);
+}
+.article-body {
+    max-width: 760px;
+    margin: 0 auto;
+    overflow-wrap: break-word;
+}
+.article-body h2, .article-body h3, .article-body h4 {
+    font-family: 'Varela Round', sans-serif;
+    font-weight: 500;
+    color: #111;
+    line-height: 1.4;
+    margin: 2.5rem 0 1rem;
+}
+.article-body h2 { font-size: 1.4rem; }
+.article-body h3 { font-size: 1.2rem; }
+.article-body h4 { font-size: 1.05rem; }
+.article-body h2:first-child { margin-top: 0; }
+.article-body p { margin: 0 0 1.3rem; }
+.article-body blockquote {
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--accent);
+    background: var(--panel);
+    border-radius: 0 6px 6px 0;
+    font-style: italic;
+    color: rgba(0,0,0,0.75);
+    font-size: 1rem;
+}
+.article-body ul, .article-body ol {
+    padding-left: 1.5rem;
+    margin: 0 0 1.3rem;
+}
+.article-body li { margin-bottom: 0.6rem; }
+.footer {
+    background: var(--paper);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    padding: 80px 30px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+@media (max-width: 900px) {
+    .nav-links { gap: 1.5rem; }
+    .article-header { padding: 36px; }
+}
+@media (max-width: 800px) {
+    #mainNav .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    #mainNav { padding-top: 12px; padding-bottom: 12px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; }
+    body { padding-top: 110px; }
+}
+@media (max-width: 600px) {
+    body { padding-top: 135px; }
+    .main { padding: 24px 24px 80px; }
+    .article-header { padding: 28px; margin-bottom: 32px; border-radius: 6px; }
+    .article-header h1 { font-size: 1.55rem; }
+    .article-body h2 { font-size: 1.25rem; }
+    .article-body blockquote { padding: 1rem; }
+    .footer { padding: 60px 24px; }
 }
 </style>
 </head>
-<body>
+<body id="page-top">
 
-<div class="main">
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+    <div class="container px-4 px-lg-5">
 
+
+    <a class="navbar-brand" href="./index.html">
+        Jamie Gabriel
+    </a>
+
+<div class="nav-links">
+    <a href="music.html">Music</a>
+
+    <a href="recordings.html">Recordings</a>
+      <a href="articles.html">Articles</a>
+
+        <a href="learning-resources-index.html">Learning Resources</a>
+    <a href="contact.html">Contact</a>
+</div>
+
+</div>
+
+
+</nav>
+
+<main class="main">
+    <header class="article-header">
 <h1>The Question Concerning Technology: Heidegger and the Modern Dasein</h1>
 <a class="back-link" href="./articles.html">← Back</a>
+    </header>
 
-<!-- DROP YOUR CONTENT HERE -->
+    <article class="article-body">
 <h2>1. Introduction</h2>
 
 <blockquote>What is dangerous is not technology. There is no demonry of technology, but rather there is the mystery of its essence. The essence of technology, as a destining of revealing, is the danger (Heidegger, 1977, p.28).</blockquote>
@@ -181,6 +298,15 @@ li { margin-bottom: 0.6rem; }
 <p>Heidegger, M. (1977). <em>The Question Concerning Technology</em>. In <em>The Question Concerning Technology and Other Essays</em> (W. Lovitt, Trans.). New York: Harper.</p>
 
 <p>Kundera, M. (2020). <em>Slowness</em>. Faber & Faber.</p>
-</div>
+    </article>
+</main>
+
+<footer class="footer" id="contact">
+
+
+<div>jamie@jamiegabriel.org</div>
+
+
+</footer>
 </body>
 </html>
