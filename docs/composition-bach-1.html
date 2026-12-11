@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="Composition Study: Bach Chorales – explore four-part writing through listening and interactive scores." />
+<meta name="author" content="SAJA Music" />
+<title>Composition Study: Bach Chorales – Part 1 | SAJA Music</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,500,600,700,800,900" rel="stylesheet" />
+<link href="css/styles.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.js"></script>
+<style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB;--soprano:#9a3446;--alto:#67559b;--tenor:#216d63;--bass:#345e91}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;font-family:'Nunito',sans-serif;background:var(--paper);color:#111;line-height:1.75;font-size:16.5px;padding-top:80px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(139,46,60,.35);transition:.2s}a:hover{color:#111;border-bottom-color:rgba(139,46,60,.75)}
+#mainNav,#mainNav.navbar-shrink{background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.05);min-height:80px}#mainNav a{color:#111!important;text-decoration:none!important;border:none!important}.nav-links{display:flex;gap:2.5rem;align-items:center}.nav-links a{border-bottom:none}
+.article{max-width:720px;margin:0 auto;padding:60px 24px 120px}.back-link{display:inline-block;margin-bottom:24px;font-size:.95rem}h1,h2,h3{font-family:'Varela Round',sans-serif;font-weight:500;line-height:1.35}h1{font-size:1.9rem;margin:0 0 10px}h2{font-size:1.35rem;margin:44px 0 14px}h3{font-size:1.05rem;margin:0 0 12px}.meta{color:rgba(0,0,0,.55);font-size:.9rem;margin-bottom:40px}p{max-width:65ch;margin-bottom:22px}.footer{background:var(--paper);border-top:1px solid rgba(0,0,0,.06);padding:80px 30px;text-align:center;font-size:.95rem;color:rgba(0,0,0,.7)}
+*{box-sizing:border-box}.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.panel{background:var(--panel);padding:22px 24px;border-radius:4px;margin:20px 0}.panel p:last-child{margin-bottom:0}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.btn-saja{font:700 .88rem Nunito,sans-serif;border:1px solid var(--accent);border-radius:4px;background:var(--accent);color:#fff;padding:10px 14px;cursor:pointer}.btn-saja.secondary{background:#fff;color:var(--accent)}.btn-saja:disabled{opacity:.45;cursor:not-allowed}.btn-saja:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c58c97;outline-offset:3px}select,textarea{font:inherit;color:#29252a;background:#fff;border:1px solid #d7ccc6;border-radius:4px;padding:8px 10px;max-width:100%}select#piece{width:100%}input[type=range],input[type=checkbox]{accent-color:var(--accent)}.small{font-size:.85rem;color:#655e60}.status{min-height:1.5em;font-size:.86rem;color:#655e60}.voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.voice-row{display:flex;align-items:center;gap:8px;background:#fff;padding:8px 10px;border-radius:4px}.voice-row label{flex:1;cursor:pointer;font-weight:700;font-size:.9rem}.voice-row button{padding:5px 9px;font-size:.75rem}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}.measure{border:1px solid #e0d9d4;background:white;border-radius:4px;min-width:0;overflow:hidden;cursor:pointer}.measure.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#fff7f7}.measure-label{padding:5px 9px;font-size:.73rem;color:#655e60}.notation svg{width:100%;height:auto;display:block}.range-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:.85rem}.range-row select{max-width:120px}.range-row input[type=range]{flex:1;min-width:90px}.full-slider{width:100%}.pitch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pitch-cell{background:white;text-align:center;padding:10px 4px;border-top:3px solid var(--c);border-radius:3px}.pitch-cell strong{display:block;font-size:1.2rem}.exercise{border-top:1px solid #e2d9d5;padding-top:20px;margin-top:28px}.feedback{font-size:.9rem;min-height:1.5em;margin:8px 0;color:var(--accent);font-weight:700}.exercise textarea{width:100%;min-height:90px;resize:vertical}.quiz-options{display:flex;flex-wrap:wrap;gap:8px}.checklist label{display:block;margin:7px 0}.checklist input{margin-right:8px}.wide{width:100%}.tag{display:inline-block;font-size:.74rem;font-weight:800;color:var(--accent);border:1px solid #dcc6ca;padding:3px 7px;border-radius:3px}.source{font-size:.8rem;color:#655e60}.score-error{padding:12px;color:var(--accent)}
+@media(max-width:700px){.nav-links{gap:1.4rem;font-size:.95rem}h1{font-size:1.55rem}.article{padding:40px 17px 80px}.panel{padding:16px}.score{grid-template-columns:1fr}.voice-grid{grid-template-columns:1fr 1fr}.voice-row{padding:6px;gap:3px}.voice-row label{font-size:.8rem}}
+@media print{#mainNav,.back-link,.controls,.panel,.footer,.exercise,.status{display:none!important}body{padding:0}.article{max-width:none;padding:0}.measure{break-inside:avoid}.score{grid-template-columns:repeat(2,1fr)}}
+
+.article{max-width:1440px}.article>p{max-width:85ch}.workspace{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start;margin:20px 0}.sidebar{margin:0;padding:18px}.sidebar .voice-grid{grid-template-columns:1fr}.sidebar select{width:100%;min-width:0}.sidebar .range-row select{max-width:none}.sidebar .controls{gap:6px}.score-main{min-width:0;background:#fff;border:1px solid #e0d9d4;border-radius:4px;padding:15px}.score-scroll{overflow-x:auto;overflow-y:hidden;border:1px solid #e0d9d4;outline-offset:3px;position:relative;scroll-behavior:auto}.score-scroll:focus-visible{outline:2px solid var(--accent)}.score{display:flex!important;gap:0;width:max-content;margin:0;position:relative;align-items:start}.measure{flex:none;border:0;border-radius:0;overflow:visible;position:relative;cursor:crosshair}.measure.active{box-shadow:none;background:#fff}.measure-label{height:28px}.notation svg{width:auto;height:auto;display:block}.cursor{position:absolute;top:28px;bottom:0;width:2px;background:var(--accent);pointer-events:none;z-index:3;box-shadow:0 0 0 2px #8b2e3c18}.staff-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pitch-grid{margin:10px 0}.pitch-cell{background:var(--panel)}.exercise{max-width:850px}.ideas{max-width:850px}.ideas li{margin:8px 0}.score-main h3{margin:0 0 4px}.sidebar .small{line-height:1.5}.sidebar label{font-size:.85rem}.score-main .small{margin:8px 0}.score-main .controls{margin:10px 0}.score-scroll .measure-label{white-space:nowrap}.sidebar #piece{font-size:.85rem}.score-main .pitch-cell strong{font-size:1.1rem}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.sidebar .voice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.score-main{padding:10px}.article{padding-left:14px;padding-right:14px}}
+.playback-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:var(--panel);padding:12px 14px;border-radius:4px;margin:12px 0 4px;font-size:.85rem}.playback-toolbar #play{min-width:88px}.tempo-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tempo-control input{width:110px}.playback-range{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.playback-range select{padding:5px 7px;font-size:.85rem;max-width:120px}.loop-control{white-space:nowrap}.playback-info{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:8px}.playback-info .small{margin:0}.playback-info .status{min-height:0}@media(max-width:600px){.playback-toolbar{gap:9px;padding:10px}.tempo-control input{width:95px}}
+
+/* Compact introduction and comfortable workspace margins. */
+@media screen{
+.article{max-width:1360px;padding:30px clamp(32px,5vw,72px) 100px}
+.article>.back-link{margin-bottom:12px}
+.article>h1{margin-bottom:4px}
+.article>.meta{margin-bottom:14px}
+.article>p{max-width:110ch;margin:0 0 10px;line-height:1.6}
+.article>h2{margin:22px 0 8px}
+.workspace{margin-top:14px}
+}
+@media screen and (max-width:850px){.article{padding:24px 24px 80px}}
+@media screen and (max-width:500px){.article{padding:20px 17px 70px}}
+/* Separate, black-and-white score for printing; the interactive score stays unchanged. */
+#printScoreSheet{display:none}
+@page{size:A4 portrait;margin:9mm}
+@media print{
+ html,body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important}
+ body.printing-chorale> :not(#printScoreSheet){display:none!important}
+ body.printing-chorale #printScoreSheet{display:block!important;font-family:Arial,sans-serif;width:100%;color:#000}
+ #printScoreSheet .print-heading{margin:0 0 12px;text-align:center;break-after:avoid;page-break-after:avoid}
+ #printScoreSheet h1{font-family:Arial,sans-serif;font-size:19pt;font-weight:600;margin:0 0 4px;line-height:1.2}
+ #printScoreSheet .print-meta{font-size:10pt;line-height:1.35}
+ #printScoreSheet .print-system{display:flex;align-items:flex-start;width:100%;margin:0 0 8px;break-inside:avoid;page-break-inside:avoid}
+ #printScoreSheet .measure{flex:none;min-width:0;border:0!important;box-shadow:none!important;background:white!important;overflow:visible;cursor:default}
+ #printScoreSheet .measure-label{height:20px;padding:0 3px;font:9pt/20px Arial,sans-serif;color:#333}
+ #printScoreSheet .notation svg{display:block;width:100%;height:auto;overflow:visible}
+ #printScoreSheet .print-credit{font-size:8pt;color:#444;margin-top:8px}
+}
+
+/* A small historical aside, without narrowing the score explorer. */
+.corpus-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:clamp(24px,4vw,56px);align-items:start;margin:22px 0 28px}
+.corpus-intro-copy h2{margin:0 0 12px}.corpus-intro-copy p{max-width:85ch;margin:0 0 14px;line-height:1.65}.corpus-intro-copy p:last-child{margin-bottom:0}
+.key-signature-note{margin:0;padding:18px 20px;background:var(--panel);border-left:3px solid var(--accent);border-radius:4px;font-size:.9rem;line-height:1.65}.key-signature-note h3{font-size:1rem;margin:0 0 10px}.key-signature-note p{margin:0 0 12px}.key-signature-note p:last-child{margin-bottom:0}
+@media(max-width:850px){.corpus-intro{grid-template-columns:1fr;gap:18px}}
+
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="container px-4 px-lg-5"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
+<main class="article">
+
+<div class="eyebrow">Composition Study: Bach Chorales · Part 1</div>
+<br/>
+<h1>The Bach Chorale Explorer</h1>
+<div class="meta">Listening, reading and investigating four-part writing</div>
+
+
+<h2>Why Study Bach Chorales?</h2>
+
+<p>
+    Writing a chorale is one of the most effective ways to develop an 
+    understanding of harmony, voice leading and composition. Writing for 
+    four voices imposes a particular set of creative limitations: each 
+    voice has a restricted range, the individual parts must be singable, 
+    and each must have its own melodic integrity while contributing to 
+    the overall harmony.
+</p>
+
+<p>
+    Johann Sebastian Bach left us more than 350 surviving four-part 
+    chorale harmonisations, many of which were written for Lutheran 
+    church services as part of his cantatas and Passions. Often working 
+    with existing hymn melodies, Bach demonstrated an extraordinary 
+    ability to create harmonic richness, melodic interest and emotional 
+    depth within a relatively simple musical framework.
+</p>
+
+<p>
+    Contemporary composers have an almost overwhelming number of creative 
+    possibilities available to them. When working in a digital audio 
+    workstation (DAW), with access to thousands of timbres, effects and 
+    virtually unlimited tracks, there is always a temptation to overcompose, and  
+    to create complexity by continually adding more material.
+</p>
+
+<p>
+    The study of chorales encourages you to do just the opposite. It is about what you can you achieve with a simple melody and just four voices and strict limitations.
+</p>
+
+<p>
+    Throughout this series on the chorales, you will be able to develop a range of practical 
+    compositional and analytical skills, including:
+</p>
+
+<ul>
+    <li>Reading music across all clefs.</li>
+    <li>Understanding vocal ranges and writing for individual voices.</li>
+    <li>Analysing harmony using Roman numeral notation.</li>
+    <li>Reading and interpreting figured bass.</li>
+    <li>Understanding harmonic progressions, inversions and cadences.</li>
+    <li>Developing effective techniques for voice leading.</li>
+    <li>Writing independent melodic lines and exploring counterpoint.</li>
+</ul>
+
+<p>
+    Rather than beginning with an extensive set of compositional rules, 
+    you will discover these principles through listening, analysing, 
+    reconstructing and experimenting with Bach's music direclty. All 350 chorales are made available to explore in order to see how Bach solved all kinds of composition challenges he came across in this medium
+</p>
+
+<p>
+    The aim is not simply to teach you how to compose like Bach, 
+    but to help refine your compositional skills that you can 
+    apply to your own music, regardless of genre, style or musical tradition.
+</p>
+
+
+<div class="corpus-intro">
+<div class="corpus-intro-copy">
+<h2>Start by Exploring the Corpus</h2>
+
+<p>
+    Before you begin composing, spend some time exploring Bach's chorales 
+    using the interactive explorer below. Select a chorale from the corpus 
+    and listen to how the four voices — soprano, alto, tenor and bass — 
+    work together while following the music on the grand staff.
+</p>
+
+<p>
+    The explorer allows you to isolate individual voices or listen to 
+    different combinations of voices. Listen to each part independently 
+    and notice how Bach creates interesting melodic lines, even in the 
+    inner voices. Pay attention to the direction of each melody, the 
+    use of steps and leaps, and how the voices move in relation to one another.
+</p>
+
+<p>
+    Begin to develop a sense of the musical form of each chorale. Notice 
+    the length of phrases, where the music comes to rest, how tension 
+    is created and resolved, and how the harmony supports the original 
+    hymn melody.
+</p>
+
+<p>
+    At this stage, you do not need to formally analyse the music or 
+    understand every harmonic decision Bach makes. The aim is simply 
+    to become familiar with the sound, texture and structure of 
+    four-part writing. Explore as many chorales as you like, and begin 
+    to notice the musical patterns that emerge across the corpus.
+</p>
+</div>
+<aside class="key-signature-note" aria-labelledby="key-signature-heading">
+    <div class="eyebrow">A historical note</div>
+    <h3 id="key-signature-heading">Key Signatures in Baroque Music</h3>
+    <p>As you explore the chorales, you may notice that some key signatures are not quite what you would expect from the major and minor scales you have learnt.</p>
+    <p>In Bach's time, older conventions associated with the church modes were still in use. A chorale in G minor, for example, might have just one flat instead of two. This is known as a Dorian key signature.</p>
+    <p>This does not necessarily mean that the whole piece is in the Dorian mode. Bach often combines these older conventions with major and minor tonal harmony. Listen to where the music comes to rest, as well as noticing the written key signature.</p>
+   
+</aside>
+</div>
+
+<h2>Chorale Explorer</h2>
+
+
+<div class="workspace"><aside class="panel sidebar" id="explorer">
+<label for="piece"><strong>Choose a chorale</strong></label><select id="piece"><option value="chor369">369 – Jesu, der du meine Seele</option><option value="chor370">370 – Kommt her zu mir, spricht Gottes Sohn</option><option value="chor371">371 – Christ lag in Todesbanden</option></select>
+
+
+<h3 style="margin-top:18px">Voices</h3><div class="voice-grid" id="voiceControls"></div><div class="controls"><button class="btn-saja secondary" id="all">All voices</button></div>
+<label for="layout"><strong>Score layout</strong></label><select id="layout"><option value="grand">Grand staff</option><option value="four">Four separate staves (SATB)</option></select>
+<div class="controls"><label><input type="checkbox" id="color" checked> Colour-code score</label></div>
+
+</aside>
+<section class="score-main"><h3 id="pieceTitle">Loading score…</h3><div class="small" id="pieceMeta"></div>
+<div class="playback-toolbar" aria-label="Score playback controls">
+<button class="btn-saja" id="play" disabled>▶ Play</button><button type="button" class="btn-saja secondary" id="printScore" disabled>Print / Save PDF</button>
+<div class="tempo-control"><label for="tempo">Tempo <output id="tempoOut">60 BPM</output></label><input type="range" id="tempo" min="45" max="150" value="60" step="5"></div>
+<div class="playback-range"><label for="start">From</label><select id="start"></select><label for="end">To</label><select id="end"></select></div>
+<button id="whole" class="btn-saja secondary">Whole score</button><label class="loop-control"><input type="checkbox" id="loop"> Loop</label>
+</div>
+<div class="playback-info"><div class="small">Playback follows written order without expanding repeats or adding fermata time.</div><div id="status" class="status" role="status" aria-live="polite"></div></div>
+<div class="score-scroll" id="scoreScroll" tabindex="0" aria-label="Scrollable score; left and right arrows move the cursor, space plays the chord"><div id="score" class="score"></div></div>
+<div class="controls"><button class="btn-saja secondary" id="prevMoment">← Previous</button><button class="btn-saja" id="hearChord" disabled>Play chord</button><button class="btn-saja secondary" id="nextMoment">Next →</button><label><input type="checkbox" id="stepSound" checked> Sound on step</label></div>
+<label for="moment"><strong id="momentLabel">Choose a moment</strong></label><input class="full-slider" type="range" min="0" max="0" step="1" value="0" id="moment"><div class="pitch-grid" id="pitches"></div>
+<p class="small">Click anywhere on the score to move the cursor. With the score focused, use ← / → to step through the sounding notes and Space to hear the chord. Chord playback respects the selected voices.</p></section></div>
+<p class="source">Musical data: Bach chorales, Humdrum editions by Craig Stuart Sapp. <a href="https://github.com/craigsapp/bach-370-chorales">Original corpus</a>. Colour and playback are learning aids.</p>
+
+
+
+
+<div class="exercise"><h2 style="margin-top:12px">Exercise: Can you identify which voice is being used?</h2><p>Listen to an unknown voice from a randomly selected chorale. Is it soprano, alto, tenor or bass? Listen for register and melodic movement. The exercise is independent of the score above.</p><div class="controls"><button class="btn-saja" id="newQuiz">▶ Play new question</button><button class="btn-saja secondary" id="replayQuiz" disabled>Hear again</button><button class="btn-saja secondary" id="quizStop">Stop</button></div><div class="quiz-options" id="quizAnswers"></div><div class="feedback" id="quizFeedback" aria-live="polite"></div><div class="small" id="quizCount">0 correct / 0 answered</div>
+
+<br/>
+<p>Typical vocal ranges in four-part choral writing are:</p>
+
+<ul>
+    <li><strong>Soprano:</strong> C4–A5</li>
+    <li><strong>Alto:</strong> G3–D5</li>
+    <li><strong>Tenor:</strong> C3–G4</li>
+    <li><strong>Bass:</strong> E2–C4</li>
+</ul>
+
+<p>
+    These are approximate ranges rather than fixed boundaries (C4 is middle C).
+    Notice how considerably the ranges overlap. This means that we cannot 
+    always identify a voice simply by the pitch of the notes it is singing.
+</p>
+
+<p>
+    In four-part writing, the soprano is generally the highest sounding voice 
+    and the bass the lowest. However, sometimes one voice moves above or below 
+    its neighbouring voice. This is known as <strong>voice crossing</strong>.
+    Although conventional harmony exercises often discourage voice crossing 
+    because it can obscure the independence of the melodic lines, Bach 
+    occasionally uses it.
+</p>
+
+<p>
+    For example, in <em>Christ lag in Todesbanden</em> (BWV 278), 
+    look at measure 3, beat 3, where the tenor sings E4 above 
+    the alto's B3. Half a beat later, the voices remain crossed, 
+    with the tenor singing F♯4 above the alto's D♯4. A similar 
+    crossing occurs in measure 11, beat 3, where the tenor 
+    again sings E4 above the alto's B3. </p>
+
+    <p>Use the explorer to isolate the alto and tenor 
+    voices, listen to their melodic movement and investigate 
+    how Bach handles these moments. Does voice crossing disrupt 
+    the musical texture, or does it allow each voice to follow 
+    a more natural melodic path?
+</p>
+</div>
+
+
+
+
+<div class="ideas">
+    <h2>Some preliminary composition exercises</h2>
+
+    <p>Choose two or three measures of a chorale. Use <a href = "./assets/pdf-files/manuscript-paper.pdf">manuscript paper</a> or a piano to explore alternative versions of Bach’s music and different ways of representing four-part harmony.</p>
+
+    <ul>
+        <li>Reduce all four voices from four individual staves onto a grand staff, as though arranging the chorale for piano.</li>
+        <li>Take a chorale presented on a grand staff and rewrite it on four separate staves, using the appropriate clefs for each voice.</li>
+        <li>Mute the bass and compose a new bass line beneath the soprano.</li>
+        <li>Keep the outer voices and invent a new alto or tenor line.</li>
+        <li>Keep the bass and compose an alternative soprano melody.</li>
+        <li>Try a version using mostly stepwise movement, then another with larger leaps. Listen to how the character changes.</li>
+    </ul>
+
+    <p>These are preliminary experiments in notation, arrangement and composition. There is no need to follow a formal set of harmony rules yet. Focus on listening, exploring the independence of each voice and discovering how different melodic lines work together.</p>
+</div>
+
+
+<h2>Next: Figured Bass</h2><p>In <a href="./composition-bach-2.html">Part 2</a>, we will moving into a deeper understanding of harmony, starting with preliminaries, the use of figured bass and then roman numerals to describe the harmony being used.</p>
+
+
+
+</main><footer class="footer"><div>SAJA MUSIC</div></footer>
+<section id="printScoreSheet" aria-label="Printable chorale"></section>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), names=['soprano','alto','tenor','bass'], cap=v=>v[0].toUpperCase()+v.slice(1), colors={soprano:'#9a3446',alto:'#67559b',tenor:'#216d63',bass:'#345e91'}, eps=1e-7;
+let piece=null, loadId=0, active=new Set(names), moments=[], ctx=null, bus=null, nodes=[], run=0, frame=0, playing=false, quiz=null, correct=0, answered=0;
+const text=(id,s)=>$(id).textContent=s;
+const label=m=>m.number===0?'Pickup':m.number===null?'Section pickup':`Measure ${m.number}`;
+function button(t,fn){const b=document.createElement('button');b.className='btn-saja secondary';b.type='button';b.textContent=t;b.addEventListener('click',fn);return b;}
+for(const v of names){const r=document.createElement('div');r.className='voice-row';const l=document.createElement('label'), c=document.createElement('input');c.type='checkbox';c.checked=true;c.id='voice-'+v;c.addEventListener('change',()=>{if(c.checked)active.add(v);else active.delete(v);const was=playing;stop();renderScore();if(was)play([...active],[moments[+$('moment').value],range()[1]]);});l.append(c,' ');const dot=document.createElement('span');dot.className='dot';dot.style.background=colors[v];l.append(dot,cap(v));r.append(l,button('Solo',()=>{setVoices([v]);}));$('voiceControls').append(r);$('quizAnswers').append(button(cap(v),()=>answerQuiz(v)));}
+function setVoices(v){const was=playing;stop();active=new Set(v);for(const n of names)$('voice-'+n).checked=active.has(n);renderScore();if(was)play([...active],[moments[+$('moment').value],range()[1]]);}
+function measureAt(t){return piece.measures.find(m=>t>=m.onset-eps&&t<m.onset+m.duration-eps)||piece.measures.at(-1);}
+function range(){const a=piece.measures[+$('start').value],b=piece.measures[+$('end').value];return [a.onset,b.onset+b.duration];}
+function rangeChanged(which){stop();if(+$('start').value>+$('end').value){if(which==='start')$('end').value=$('start').value;else $('start').value=$('end').value;}jumpToMeasure(+$('start').value);}
+function markMeasure(i){document.querySelectorAll('.measure').forEach(el=>el.classList.toggle('active',+el.dataset.index===i));}
+function setupRange(){for(const id of ['start','end']){$(id).replaceChildren();piece.measures.forEach((m,i)=>$(id).add(new Option(label(m),i)));} $('end').value=piece.measures.length-1;}
+let positions=[];const cache=new Map();
+const durations={0.25:'16',0.5:'8',0.75:'8',1:'q',1.5:'q',2:'h',3:'h',4:'w'};
+function renderScore(printRoot=null){if(!piece)return;const printing=!!printRoot,root=printRoot||$('score');root.replaceChildren();if(!printing)positions=[];const VF=window.Vex?.Flow;if(!VF){root.textContent='Notation library unavailable. Check your connection; playback and exercises still work.';return;}
+const sigMap={0:'C',1:'G',2:'D',3:'A',4:'E',5:'B',6:'F#',7:'C#','-1':'F','-2':'Bb','-3':'Eb','-4':'Ab','-5':'Db','-6':'Gb','-7':'Cb'};const key=sigMap[(piece.keySignature||[]).reduce((a,p)=>a+(p.includes('#')?1:-1),0)]||'C';
+let system=null;
+// A4 portrait: 192mm usable width at 96 CSS pixels/inch.
+// Compute systems before engraving and distribute spare width across measures.
+const printWidth=Math.floor(192*96/25.4), printPlan=new Map();
+if(printing){
+ const rows=[];let row=[],used=0;
+ for(const [i,m] of piece.measures.entries()){
+  const count=moments.filter(t=>t>=m.onset-eps&&t<m.onset+m.duration-eps).length;
+  const inner=Math.max(190,count*42+45),first=Math.max(250,count*42+110);
+  if(row.length&&used+inner>printWidth){rows.push(row);row=[];used=0;}
+  const w=row.length?inner:first;row.push({i,w});used+=w;
+ }
+ if(row.length)rows.push(row);
+ for(const r of rows){const total=r.reduce((sum,m)=>sum+m.w,0);let remaining=printWidth;
+  r.forEach((m,j)=>{const w=j===r.length-1?remaining:Math.round(m.w*printWidth/total);remaining-=w;printPlan.set(m.i,{start:j===0,w});});
+ }
+}
+for(const [i,m] of piece.measures.entries()){
+ const localMoments=moments.filter(t=>t>=m.onset-eps&&t<m.onset+m.duration-eps);
+ const plan=printPlan.get(i),systemStart=printing?plan.start:i===0;
+ const W=printing?plan.w:Math.max(250,localMoments.length*42+(systemStart?110:45));
+ if(printing&&systemStart){system=document.createElement('div');system.className='print-system';root.append(system);}
+ const card=document.createElement('div');card.className='measure';card.dataset.index=i;const title=document.createElement('div');title.className='measure-label';title.textContent=label(m);const host=document.createElement('div');host.className='notation';card.append(title,host);(printing?system:root).append(card);
+ try{
+ const four=$('layout').value==='four', groups=four?names.map(v=>[v]):[['soprano','alto'],['tenor','bass']], clefs=four?['treble','alto','tenor','bass']:['treble','bass'];
+ const H=four?492:260;card.style.width=printing?(100*W/printWidth)+'%':W+'px';const renderer=new VF.Renderer(host,VF.Renderer.Backends.SVG);renderer.resize(W,H);const c=renderer.getContext();const staves=groups.map((g,j)=>new VF.Stave(systemStart?12:0,10+j*120,W-(systemStart?12:0)));const staveFor=v=>staves[groups.findIndex(g=>g.includes(v))],clefFor=v=>clefs[groups.findIndex(g=>g.includes(v))];
+ for(let j=0;j<staves.length;j++){const st=staves[j];if(systemStart){st.addClef(clefs[j]).addKeySignature(key);if(i===0)st.addTimeSignature(piece.timeSignature);}if(m.endBarline?.includes(':|'))st.setEndBarType(VF.Barline.type.REPEAT_END);else if(i===piece.measures.length-1)st.setEndBarType(VF.Barline.type.END);st.setContext(c).draw();}
+ if(systemStart){if(!four)new VF.StaveConnector(staves[0],staves.at(-1)).setType(VF.StaveConnector.type.BRACE).setContext(c).draw();new VF.StaveConnector(staves[0],staves.at(-1)).setType(VF.StaveConnector.type.SINGLE_LEFT).setContext(c).draw();}
+ const noteGroups={}, voiceObjs={};for(const v of names){const isTop=v==='soprano'||v==='alto',stave=staveFor(v),clef=clefFor(v);const events=piece.voices[v].filter(n=>n.measureIndex===m.index);const entries=[];for(const n of events){const rest=n.type==='rest',match=/^([A-G])([#b]*)(-?\d+)$/.exec(n.pitch||''),pitch=rest?(isTop?'b/4':'d/3'):match?`${match[1].toLowerCase()}${match[2]}/${match[3]}`:null;if(!pitch)throw Error('Invalid pitch '+n.pitch);const dur=durations[n.duration];if(!dur)throw Error('Unsupported duration '+n.duration);const sn=new VF.StaveNote({clef,keys:[pitch],duration:dur+([.75,1.5,3].includes(n.duration)?'d':'')+(rest?'r':''),stem_direction:four?1:(v==='soprano'||v==='tenor'?1:-1),auto_stem:four});if([.75,1.5,3].includes(n.duration))VF.Dot.buildAndAttach([sn],{all:true});if(n.fermata)sn.addModifier(new VF.Articulation(v==='alto'||v==='bass'?'a@u':'a@a').setPosition(v==='alto'||v==='bass'?VF.Modifier.Position.BELOW:VF.Modifier.Position.ABOVE),0);const ink=printing?'#000':active.has(v)?($('color').checked?colors[v]:'#171717'):'#c6c6c6';sn.setStyle({fillStyle:ink,strokeStyle:ink});entries.push({n,sn,ink});}const [beats,unit]=piece.timeSignature.split('/').map(Number);const vo=new VF.Voice({num_beats:beats,beat_value:unit}).setStrict(false).addTickables(entries.map(e=>e.sn));vo.setStave(stave);voiceObjs[v]=vo;noteGroups[v]=entries;}
+ const beams=[];for(const v of names){const entries=noteGroups[v];let group=[];const drawBeam=()=>{if(group.length>1){try{const b=new VF.Beam(group.map(e=>e.sn),four);b.setStyle?.({fillStyle:group[0].ink,strokeStyle:group[0].ink});beams.push(b);}catch(e){console.warn(e);}}group=[];};for(const e of entries){if(e.n.beam?.L){if(!group.length)group=[e];else group.push(e);}else if(group.length)group.push(e);if(e.n.beam?.J)drawBeam();}drawBeam();}
+ for(const g of groups)VF.Accidental.applyAccidentals(g.map(v=>voiceObjs[v]),key);
+ const fmt=new VF.Formatter();for(const g of groups)fmt.joinVoices(g.map(v=>voiceObjs[v]));const x=Math.max(...staves.map(st=>st.getNoteStartX()));staves.forEach(st=>st.setNoteStartX(x));fmt.format(Object.values(voiceObjs),W-x-20);for(const v of names)voiceObjs[v].draw(c,staveFor(v));
+ if(!printing)for(const t of localMoments){const entries=Object.values(noteGroups).flat().filter(e=>Math.abs(e.n.onset-t)<eps);const xs=entries.map(e=>e.sn.getAbsoluteX()).filter(Number.isFinite);if(xs.length)positions.push({t,card,x:xs[0]});}
+ for(const b of beams)b.setContext(c).draw();
+ for(const v of names){const entries=noteGroups[v];for(let j=0;j<entries.length;j++){const e=entries[j];if(e.n.tie==='start'||e.n.tie==='continue'){const next=entries[j+1];if(next&&next.n.pitch===e.n.pitch){new VF.StaveTie({first_note:e.sn,last_note:next.sn,first_indices:[0],last_indices:[0]}).setContext(c).draw();}else if(!next){new VF.StaveTie({first_note:e.sn,last_note:null,first_indices:[0],last_indices:[0]}).setContext(c).draw();}}if(j===0&&(e.n.tie==='stop'||e.n.tie==='continue'))new VF.StaveTie({first_note:null,last_note:e.sn,first_indices:[0],last_indices:[0]}).setContext(c).draw();}}
+ const svg=host.querySelector('svg');if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);}
+ }catch(e){console.error(e);host.textContent='Notation could not be rendered: '+e.message;host.classList.add('score-error');}
+}if(printing)return;const cursor=document.createElement('div');cursor.className='cursor';cursor.id='scoreCursor';root.append(cursor);showMoment(false);}
+function stop(){run++;playing=false;cancelAnimationFrame(frame);for(const o of nodes){try{o.stop();}catch(e){}}nodes=[];if(bus){try{bus.disconnect();}catch(e){}bus=null;}text('play','▶ Play');}
+async function audio(){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio not supported');if(!ctx)ctx=new C();if(ctx.state==='suspended')await ctx.resume();return ctx;}
+function tone(midi,start,dur,amp,output){const g=ctx.createGain();g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(amp,start+.018);g.gain.setValueAtTime(amp*.7,start+Math.min(.09,dur*.5));g.gain.setValueAtTime(amp*.55,start+Math.max(.02,dur));g.gain.linearRampToValueAtTime(0,start+dur+.055);g.connect(output);for(const [ratio,level] of [[1,1],[2,.19],[3,.055]]){const o=ctx.createOscillator(),h=ctx.createGain();o.type='sine';o.frequency.value=440*2**((midi-69)/12)*ratio;h.gain.value=level;o.connect(h);h.connect(g);o.start(start);o.stop(start+dur+.07);nodes.push(o);}}
+function merged(v,data=piece){const out=[];for(const n of data.voices[v]){if(n.type==='rest'||!Number.isFinite(n.midi))continue;const prev=out.at(-1);if(prev&&['stop','continue'].includes(n.tie)&&prev.midi===n.midi&&Math.abs(prev.onset+prev.duration-n.onset)<eps){prev.duration+=n.duration;}else out.push({...n});}return out;}
+async function play(vs=[...active],bounds=null,secret=false,data=piece){if(!data)return;stop();if(!vs.length){text('status','Select at least one voice.');return;}const token=run;try{await audio();if(token!==run)return;const [a,b]=bounds||range(),beat=60/(secret?(data.tempo||100):+$('tempo').value),t0=ctx.currentTime+.07;bus=ctx.createGain();bus.gain.value=.8;bus.connect(ctx.destination);for(const v of vs)for(const n of merged(v,data)){const start=Math.max(a,n.onset),end=Math.min(b,n.onset+n.duration);if(end>start+eps)tone(n.midi,t0+(start-a)*beat,(end-start)*beat*.98,.15/Math.sqrt(vs.length),bus);}playing=!secret;if(!secret){text('play','■ Stop');text('status','Playing selected passage…');}function tick(){if(token!==run)return;const t=a+(ctx.currentTime-t0)/beat;if(t>=b){stop();if($('loop').checked&&!secret)play(vs,bounds);else if(!secret)text('status','Ready to listen again.');return;}if(!secret&&t>=a){const j=momentIndex(t);if(+$('moment').value!==j){$('moment').value=j;showMoment(true);}}frame=requestAnimationFrame(tick);}tick();}catch(e){text('status','Audio unavailable: '+e.message);}}
+function at(t,v){return piece.voices[v].find(n=>n.onset<=t+eps&&n.onset+n.duration>t+eps&&n.type!=='rest')||null;}
+function momentName(t){const m=measureAt(t);return `${label(m)} · Beat ${+(t-m.onset+1).toFixed(2)}`;}
+function showMoment(follow=true){if(!piece)return;const t=moments[+$('moment').value];text('momentLabel',momentName(t));const root=$('pitches');root.replaceChildren();for(const v of names){const cell=document.createElement('div');cell.className='pitch-cell';cell.style.setProperty('--c',colors[v]);const s=document.createElement('strong');s.textContent=at(t,v)?.pitch||'Rest';cell.append(cap(v),s);root.append(cell);}const p=positions.find(p=>Math.abs(p.t-t)<eps),cursor=$('scoreCursor');if(p&&cursor){const x=p.card.offsetLeft+p.x;cursor.style.left=x+'px';cursor.style.display='block';const sc=$('scoreScroll');if(follow&&(x<sc.scrollLeft+35||x>sc.scrollLeft+sc.clientWidth-65))sc.scrollLeft=Math.max(0,x-sc.clientWidth*.28);}else if(cursor)cursor.style.display='none'; }
+async function hearMoments(ts){if(!piece)return;stop();const token=run;try{await audio();if(token!==run)return;bus=ctx.createGain();bus.connect(ctx.destination);ts.forEach((t,i)=>[...active].forEach(v=>{const n=at(t,v);if(n)tone(n.midi,ctx.currentTime+.08+i*.95,.72,.075,bus);}));}catch(e){text('status',e.message);}}
+async function getData(id){if(cache.has(id))return cache.get(id);const r=await fetch('./music-data/bach/chorals/json/'+id+'.json');if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!d.measures?.length||!names.every(v=>Array.isArray(d.voices?.[v])))throw Error('Unexpected score format');cache.set(id,d);return d;}
+async function newQuiz(){stop();const token=run;$('newQuiz').disabled=true;$('replayQuiz').disabled=true;quiz=null;text('quizFeedback','Loading a mystery voice…');try{const ids=[...$('piece').options].map(o=>o.value),data=await getData(ids[Math.floor(Math.random()*ids.length)]);if(token!==run)return;const v=names[Math.floor(Math.random()*4)],ms=data.measures,i=Math.floor(Math.random()*ms.length),end=ms[Math.min(i+2,ms.length-1)];quiz={v,data,bounds:[ms[i].onset,end.onset+end.duration],done:false};$('replayQuiz').disabled=false;text('quizFeedback','Listen, then choose a voice.');play([v],quiz.bounds,true,data);}catch(e){text('quizFeedback','Could not load mystery voice: '+e.message);}finally{$('newQuiz').disabled=false;}}
+function answerQuiz(v){if(!quiz||quiz.done){text('quizFeedback','Choose New question first.');return;}quiz.done=true;answered++;if(v===quiz.v){correct++;text('quizFeedback','Correct! That is the '+cap(v)+'.');}else text('quizFeedback','That was the '+cap(quiz.v)+'. Listen again and compare its register.');$('quizFeedback').textContent+=' — '+quiz.data.title+' ('+quiz.data.bwv+').';text('quizCount',`${correct} correct / ${answered} answered`);}
+async function load(){const id=++loadId;stop();piece=null;$('printScore').disabled=true;$('play').disabled=true;$('hearChord').disabled=true;text('status','Loading chorale…');$('score').replaceChildren();try{const data=await getData($('piece').value);if(id!==loadId)return;piece=data;active=new Set(names);names.forEach(v=>$('voice-'+v).checked=true);text('pieceTitle',piece.title);text('pieceMeta',`${piece.bwv} · ${piece.key} · ${piece.timeSignature} · ${piece.measures.length} written measures`);$('tempo').value=60;text('tempoOut',$('tempo').value+' BPM');setupRange();moments=[...new Set(names.flatMap(v=>piece.voices[v].map(n=>n.onset)))].sort((a,b)=>a-b);$('moment').max=moments.length-1;$('moment').value=0;renderScore();$('scoreScroll').scrollLeft=0;showMoment();$('play').disabled=false;$('hearChord').disabled=false;$('printScore').disabled=false;text('status','Ready to listen.');}catch(e){if(id===loadId){text('pieceTitle','Score unavailable');text('pieceMeta','');text('status','Could not load JSON: '+e.message+'. Check the file path and serve this page through your website.');}}}
+function momentIndex(t){let j=0;while(j+1<moments.length&&moments[j+1]<=t+eps)j++;return j;}
+function jumpToMeasure(i){if(!piece)return;setMoment(momentIndex(piece.measures[i].onset),false);}
+function setMoment(j,sound=false){if(!piece)return;stop();$('moment').value=Math.max(0,Math.min(moments.length-1,j));showMoment();if(sound)hearMoments([moments[+$('moment').value]]);}
+$('piece').addEventListener('change',load);$('play').addEventListener('click',()=>{if(playing){stop();text('status','Stopped.');}else play();});$('all').addEventListener('click',()=>setVoices(names));$('color').addEventListener('change',renderScore);$('layout').addEventListener('change',()=>{renderScore();showMoment(true);});$('tempo').addEventListener('input',()=>text('tempoOut',$('tempo').value+' BPM'));$('tempo').addEventListener('change',()=>{if(playing){stop();text('status','Tempo changed. Press Play.');}});for(const id of ['start','end'])$(id).addEventListener('change',()=>rangeChanged(id));$('whole').addEventListener('click',()=>{if(piece){stop();$('start').value=0;$('end').value=piece.measures.length-1;jumpToMeasure(0);}});
+$('newQuiz').addEventListener('click',newQuiz);$('replayQuiz').addEventListener('click',()=>quiz&&play([quiz.v],quiz.bounds,true,quiz.data));$('quizStop').addEventListener('click',stop);
+$('moment').addEventListener('input',()=>setMoment(+$('moment').value,false));for(const [id,d] of [['prevMoment',-1],['nextMoment',1]])$(id).addEventListener('click',()=>setMoment(+$('moment').value+d,$('stepSound').checked));$('hearChord').addEventListener('click',()=>piece&&hearMoments([moments[+$('moment').value]]));
+$('scoreScroll').addEventListener('keydown',e=>{if(!piece)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setMoment(+$('moment').value+(e.key==='ArrowLeft'?-1:1),$('stepSound').checked);}else if(e.code==='Space'){e.preventDefault();hearMoments([moments[+$('moment').value]]);}});
+$('score').addEventListener('click',e=>{if(!positions.length)return;const card=e.target.closest('.measure');if(!card)return;const rect=card.getBoundingClientRect(),x=e.clientX-rect.left;const p=positions.filter(p=>p.card===card).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(p){setMoment(momentIndex(p.t),$('stepSound').checked);$('scoreScroll').focus({preventScroll:true});}});
+function printChorale(){
+ if(!piece)return;
+ if(!window.Vex?.Flow){text('status','Notation library unavailable. Cannot print the score.');return;}
+ const sheet=$('printScoreSheet'),heading=document.createElement('header'),title=document.createElement('h1'),meta=document.createElement('div'),body=document.createElement('div'),credit=document.createElement('div');
+ heading.className='print-heading';title.textContent=piece.title;meta.className='print-meta';meta.textContent='Johann Sebastian Bach · '+piece.bwv+' · '+piece.key+' · '+($('layout').value==='four'?'Four-part score (SATB)':'Grand staff');heading.append(title,meta);credit.className='print-credit';credit.textContent='SAJA MUSIC · Source: Bach chorales, Humdrum editions by Craig Stuart Sapp.';
+ sheet.replaceChildren(heading,body,credit);
+ // Render independently so printing never alters the cursor, playback range or voice selection.
+ renderScore(body);
+ if(body.querySelector('.score-error')||!body.querySelector('svg')){sheet.replaceChildren();text('status','Could not render the complete printable score.');return;}
+ document.body.classList.add('printing-chorale');
+ try{window.print();}finally{document.body.classList.remove('printing-chorale');sheet.replaceChildren();}
+}
+$('printScore').addEventListener('click',printChorale);
+window.addEventListener('pagehide',stop);load();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

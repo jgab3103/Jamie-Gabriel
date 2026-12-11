@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta content="Jamie Gabriel creates freely accessible music education resources, interactive tools and learning materials for students, teachers and musicians." name="description"/>
+<meta content="Jamie Gabriel" name="author"/>
+<title>Music Education | Jamie Gabriel</title>
+<link href="assets/favicon.ico" rel="icon" type="image/x-icon"/>
+<script crossorigin="anonymous" src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"></script>
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<style>
+
+/* =========================
+   BASE
+   ========================= */
+
+:root {
+    --accent: #8B2E3C;
+    --paper: #FAFAFA;
+    --panel: #F4F1EB;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: var(--paper);
+    color: #111;
+    line-height: 1.75;
+    font-size: 16.5px;
+    padding-top: 80px;
+}
+
+/* =========================
+   LINKS
+   ========================= */
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(139, 46, 60, 0.35);
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: #111;
+    border-bottom-color: rgba(139, 46, 60, 0.75);
+}
+
+/* =========================
+   NAV
+   ========================= */
+
+#mainNav,
+#mainNav.navbar-shrink {
+    background: var(--paper) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    min-height: 80px;
+}
+
+#mainNav a {
+    color: #111 !important;
+    text-decoration: none !important;
+    border: none !important;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    border-bottom: none;
+}
+
+/* =========================
+   ABOUT
+   ========================= */
+
+.about-section {
+    background: var(--paper);
+    padding: 40px 0 60px;
+}
+
+.about-grid {
+    max-width: 1310px;
+    margin: auto;
+    padding: 44px 48px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 56px;
+    align-items: center;
+
+    background: var(--panel);
+    border-radius: 8px;
+
+    box-sizing: border-box;
+}
+
+.about-image {
+    width: 100%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 385px;
+    object-fit: cover;
+    display: block;
+
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.92;
+}
+
+.about-text {
+    position: relative;
+}
+
+.about-text p {
+    max-width: 34rem;
+}
+
+.hero-eyebrow { font-size: 0.78rem; letter-spacing: 0.26em; margin-bottom: 18px; color: #555; }
+.about-text h1 { font-size: clamp(1.6rem, 2.5vw, 2.15rem) !important; }
+.about-text p { margin: 0 0 15px; max-width: none; line-height: 1.65; }
+/* =========================
+   LATEST
+   ========================= */
+
+.latest {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px 24px 120px;
+}
+
+.latest h2 {
+    margin: 0 0 36px;
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.latest-item {
+    max-width: 720px;
+    margin-bottom: 32px;
+}
+
+.latest-item:last-child {
+    margin-bottom: 0;
+}
+
+.latest-date {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.82rem;
+    color: rgba(0,0,0,0.5);
+    letter-spacing: 0.03em;
+}
+
+.latest-item a {
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.latest-item p {
+    margin: 5px 0 0;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+
+/* =========================
+   PROJECTS
+   ========================= */
+
+.projects {
+    max-width: 1000px;
+    margin: auto;
+    padding: 80px 24px 140px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+
+    opacity: 0.88;
+    filter: grayscale(100%) contrast(1.05);
+}
+
+.project:hover img {
+    filter: grayscale(100%);
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.project-text h3 {
+    margin: 0;
+    font-family: 'Varela Round', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.project:hover .project-text h3 {
+    color: var(--accent);
+}
+
+.project-text p {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+    background: var(--paper);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    padding: 80px 30px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: rgba(0,0,0,0.7);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px;
+    }
+
+    .about-image img {
+        height: auto;
+        max-width: 100%;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .project-image img {
+        height: 260px;
+    }
+
+    .nav-links {
+        gap: 1.5rem;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .about-section {
+        padding: 24px 0 40px;
+    }
+
+    .about-grid {
+        width: calc(100% - 32px);
+        padding: 28px;
+        gap: 30px;
+        border-radius: 6px;
+    }
+
+    .about-image img {
+        height: auto;
+        width: 100%;
+    }
+
+    .about-text {
+        font-size: 16px;
+    }
+
+    .latest {
+        padding: 20px 24px 80px;
+    }
+
+    .latest h2 {
+        margin-bottom: 30px;
+    }
+
+    .latest-item {
+        margin-bottom: 28px;
+    }
+
+    .nav-links {
+        gap: 1.1rem;
+    }
+
+    .footer {
+        padding: 60px 24px;
+    }
+
+}
+
+
+/* Shared SAJA Music navigation — matched to Resources page */
+#mainNav, #mainNav.navbar-shrink {position:fixed!important;top:0;left:0;right:0;width:100%;min-height:80px;padding:0!important;margin:0;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;z-index:1030;box-sizing:border-box}
+#mainNav .site-nav-inner {flex:1;width:100%;max-width:1320px;min-height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand {display:inline-block;margin:0!important;padding:0!important;font-family:'Nunito',sans-serif;font-size:1.18rem;letter-spacing:.19em;line-height:1.4;white-space:nowrap}
+#mainNav .nav-links {margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+#mainNav .nav-links a {font-family:'Nunito',sans-serif;font-size:inherit;line-height:1.4;white-space:nowrap}
+#mainNav a {color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .nav-links a:hover {color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){#mainNav,#mainNav.navbar-shrink{min-height:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px;font-size:.7rem}#mainNav .navbar-brand{font-size:.83rem}}
+
+
+/* Quiet beta notice beneath the homepage introduction */
+.beta-note {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,.10);
+    font-size: .85rem;
+    line-height: 1.6;
+    color: #6e6863;
+}
+.beta-note a { font-weight: 700; }
+
+
+/* Music education navigation tiles */
+.learning-tiles {
+    width: calc(100% - 48px);
+    max-width: 1310px;
+    margin: -28px auto 42px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    box-sizing: border-box;
+}
+.learning-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 30px;
+    background: #fff;
+    border: 1px solid #e8e2dd;
+    border-radius: 8px;
+    color: #111;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+.learning-tile:hover, .learning-tile:focus-visible {
+    background: var(--panel);
+    border-color: var(--accent);
+    text-decoration: none;
+}
+.learning-tile .tile-icon { color: var(--accent); font-size: 1.5rem; margin-bottom: 14px; }
+.learning-tile h2 { font-family: 'Varela Round', sans-serif; font-size: 1.3rem; font-weight: 500; margin: 0 0 8px; }
+.learning-tile p { font-size: .95rem; color: #514b46; line-height: 1.6; margin: 0 0 18px; }
+.learning-tile .tile-arrow { color: var(--accent); margin-top: auto; font-size: 1.25rem; }
+@media (max-width: 700px) {
+    .learning-tiles { grid-template-columns: 1fr; width: calc(100% - 32px); margin: -16px auto 32px; gap: 14px; }
+    .learning-tile { padding: 22px 26px; }
+}
+
+</style>
+</head>
+<body id="page-top">
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="../index.html">Jamie Gabriel</a>
+<div class="nav-links">
+    <a href="music.html">Music</a>
+
+    <a href="recordings.html">Recordings</a>
+        <a href="teaching-resources/index.html">Learning Resources</a>
+    <a href="contact.html">Contact</a>
+</div>
+</div></nav>
+<!-- =========================
+     ABOUT
+     ========================= -->
+<section class="about-section" id="about">
+<div class="about-grid">
+<div class="about-image">
+<img alt="Black and white photograph looking along a piano keyboard" src="assets/img/saja-piano-grayscale.png"/>
+</div>
+<div class="about-text"><div class="hero-eyebrow">MUSIC EDUCATION</div><h1 style="font-family:'Varela Round',sans-serif;font-size:1.75rem;font-weight:500;line-height:1.35;margin:0 0 22px">Music education, open to everyone.</h1>
+<p>Welcome to the learning resources pages on my website, freely accessible music education resources that combine practical musicianship, creative exploration and interactive technology to make learning music engaging and enjoyable.</p>
+
+<p>This collection of resources includes interactive learning tools, exercises and teaching materials for students of all ages and skill levels, covering music theory, aural skills, rhythm, composition, improvisation, counterpoint, orchestration, music history, performance, instrumental technique and sound synthesis.</p>
+
+<p>I believe that high quality educational resources should be accessible to everyone. Everything that I create I make freely available, with no advertising, paywalls or subscriptions required.</p>
+
+<p>Just the freedom to learn and explore music.</p>
+</div>
+</div>
+</section>
+
+<nav class="learning-tiles" aria-label="Music education resources">
+    <a class="learning-tile" href="./teaching.html">
+        <i class="fa-solid fa-compass tile-icon" aria-hidden="true"></i>
+        <h2>Discover</h2>
+        <p>Explore interactive tools, exercises and music resources.</p>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="learning-tile" href="./pathways.html">
+        <i class="fa-solid fa-book-open tile-icon" aria-hidden="true"></i>
+        <h2>Learn</h2>
+        <p>Follow structured learning pathways and develop your musicianship.</p>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="learning-tile" href="./about-open-learning.html">
+        <i class="fa-solid fa-circle-info tile-icon" aria-hidden="true"></i>
+        <h2>About</h2>
+        <p>My approach to music education, lessons and workshops.</p>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+    </a>
+</nav>
+
+<!-- =========================
+     LATEST
+     ========================= -->
+
+
+
+<section class="latest" id="latest">
+
+
+</section>
+<!-- =========================
+     FOOTER
+     ========================= -->
+<footer class="footer" id="contact"><div>Questions, suggestions or feedback? <a href="./about.html">About my music education resources</a></div></footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>

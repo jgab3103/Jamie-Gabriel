@@ -28,10 +28,26 @@ p{max-width:65ch;margin:0 0 22px}.lead{font-size:1.07rem}.intro{font-style:itali
 ul{padding-left:23px;margin:0 0 22px}li{margin-bottom:7px}.resources{background:var(--panel);padding:22px 24px;border-radius:4px;margin:42px 0}.resources h2{font-size:1rem;margin:0 0 12px}.resources p{font-size:.92rem;margin-bottom:10px}.footer{background:var(--paper);border-top:1px solid rgba(0,0,0,.06);padding:80px 30px;text-align:center;font-size:.95rem;color:rgba(0,0,0,.7)}
 @media(max-width:700px){.nav-links{gap:1rem;font-size:.82rem}h1{font-size:1.55rem}.article{padding-top:42px}.figure{padding:12px}.equation{font-size:.91rem}}
 @media(max-width:390px){.nav-links{gap:.65rem;font-size:.74rem}}
+
+/* SAJA Music responsive navigation */
+#mainNav,#mainNav.navbar-shrink{position:fixed!important;top:0;left:0;right:0;width:100%;min-height:80px;padding:0!important;margin:0;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;z-index:1030;box-sizing:border-box}
+#mainNav .site-nav-inner{flex:1;width:100%;max-width:1320px;min-height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand{display:inline-block;margin:0!important;padding:0!important;font-family:'Nunito',sans-serif;font-size:1.18rem;letter-spacing:.19em;line-height:1.4;white-space:nowrap}
+#mainNav .nav-links{margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end;flex-wrap:nowrap}
+#mainNav .nav-links a{font-family:'Nunito',sans-serif;line-height:1.4;white-space:nowrap}
+#mainNav a{color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .nav-links a:hover{color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){#mainNav,#mainNav.navbar-shrink{min-height:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px;font-size:.7rem}#mainNav .navbar-brand{font-size:.83rem}}
 </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="container px-4 px-lg-5"><a class="navbar-brand" href="./index.html">Jamie Gabriel</a><div class="nav-links"><a href="./music.html">Music</a><a href="./teaching.html">Teaching</a><a href="./recordings.html">Recordings</a><a href="./contact.html">Contact</a></div></div></nav>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
 <main class="article">
 <h1>Rational Trigonometry and Sound Synthesis</h1>
 <div class="meta">A mathematical and philosophical primer · Inspired by Norman Wildberger</div>
@@ -128,7 +144,7 @@ ul{padding-left:23px;margin:0 0 22px}li{margin-bottom:7px}.resources{background:
 <p>That question sits at the intersection of mathematics, computer science, philosophy and musical creativity. And it may offer a productive way of thinking differently about sound synthesis.</p>
 <div class="resources"><h2>Further reading</h2><p>Norman J. Wildberger, <em>Divine Proportions: Rational Trigonometry to Universal Geometry</em> (2005).</p><p><a href="https://www.youtube.com/results?search_query=Norman+Wildberger+WildTrig" target="_blank" rel="noopener">Wildberger's WildTrig lecture series</a>.</p><p>For a contrasting foundation in conventional DSP, see Julius O. Smith III's <a href="https://www.dsprelated.com/freebooks/mdft/" target="_blank" rel="noopener"><em>Mathematics of the Discrete Fourier Transform</em></a> and <a href="https://www.dsprelated.com/freebooks/filters/" target="_blank" rel="noopener"><em>Introduction to Digital Filters</em></a>.</p></div>
 </main>
-<footer class="footer"><div>jamie@jamiegabriel.org</div></footer>
+<footer class="footer"><div>SAJA MUSIC</div></footer>
 <script>
 (function(){
  const spreadSlider=document.getElementById('spread-slider');
@@ -137,5 +153,6 @@ ul{padding-left:23px;margin:0 0 22px}li{margin-bottom:7px}.resources{background:
  const svg=document.getElementById('additive-svg');const NS='http://www.w3.org/2000/svg';function path(points,color,width){let p=document.createElementNS(NS,'path');p.setAttribute('d',points);p.setAttribute('fill','none');p.setAttribute('stroke',color);p.setAttribute('stroke-width',width);svg.appendChild(p)}for(let k=1;k<=4;k++){let d='';for(let j=0;j<=190;j++){let xx=10+j*1.2,yy=25+(k-1)*55-13*Math.sin(j/190*2*Math.PI*k);d+=(j?' L':'M')+xx.toFixed(2)+' '+yy.toFixed(2)}path(d,['#8B2E3C','#527d78','#9a7945','#7777a5'][k-1],2)}path('M 255 115 L 290 115 M 282 108 L 290 115 L 282 122','#555',2);let d='';for(let j=0;j<=210;j++){let xx=310+j*1.25,t=j/210*2*Math.PI,yy=115;for(let k=1;k<=4;k++)yy-=([24,13,8,5][k-1])*Math.sin(k*t);d+=(j?' L':'M')+xx.toFixed(2)+' '+yy.toFixed(2)}path(d,'#8B2E3C',3);
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

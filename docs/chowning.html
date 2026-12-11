@@ -44,10 +44,26 @@ button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:4
 .small{font-size:.88rem;color:var(--muted)}.rule{border:0;border-top:1px solid #ddd;margin:46px 0}
 @media(max-width:700px){.nav-links{gap:1rem;font-size:.8rem}.navbar-brand{font-size:.95rem}.article{padding:38px 20px 80px}h1{font-size:1.6rem}.contents ol{columns:1}.controls{grid-template-columns:1fr}.figure{padding:12px}}
 @media(max-width:410px){.nav-links{gap:.55rem;font-size:.73rem}}
+
+/* Shared SAJA Music navigation */
+#mainNav,#mainNav.navbar-shrink{position:fixed!important;top:0;left:0;right:0;width:100%;min-height:80px;padding:0!important;margin:0;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;z-index:1030;box-sizing:border-box}
+#mainNav .site-nav-inner{flex:1;width:100%;max-width:1320px;min-height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand{display:inline-block;margin:0!important;padding:0!important;font-family:'Nunito',sans-serif;font-size:1.18rem;letter-spacing:.19em;line-height:1.4;white-space:nowrap}
+#mainNav .nav-links{margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+#mainNav .nav-links a{font-family:'Nunito',sans-serif;font-size:inherit;line-height:1.4;white-space:nowrap}
+#mainNav a{color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .nav-links a:hover{color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){#mainNav,#mainNav.navbar-shrink{min-height:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px;font-size:.7rem}#mainNav .navbar-brand{font-size:.83rem}}
 </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="container px-4 px-lg-5"><a class="navbar-brand" href="./index.html">Jamie Gabriel</a><div class="nav-links"><a href="./music.html">Music</a><a href="./teaching.html">Teaching</a><a href="./recordings.html">Recordings</a><a href="./contact.html">Contact</a></div></div></nav>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
 <main class="article">
 
 <h1>John Chowning and the Birth of FM Synthesis</h1>
@@ -108,7 +124,7 @@ button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:4
 <p>In this sense, Chowning's paper is as much about auditory perception as it is about oscillator mathematics. Timbre is not merely a static list of frequencies. It is something that unfolds through time.</p>
 <div class="note"><strong>The central lesson:</strong> FM is not simply a way to make metallic sounds. It is a way to organise the evolution of spectral energy with a small number of meaningful controls.</div></section>
 <section id="references"><h2>References and further reading</h2><p>Chowning, J. M. (1973). The synthesis of complex audio spectra by means of frequency modulation. <em>Journal of the Audio Engineering Society, 21</em>(7), 526–534.</p><p><a href="https://web.eecs.umich.edu/~fessler/course/100/misc/chowning-73-tso.pdf" target="_blank" rel="noopener">Read the paper (PDF) ↗</a> &nbsp; <a href="https://aes.org/publications/elibrary-page/?id=1954" target="_blank" rel="noopener">AES e-library ↗</a></p><p class="small">Article and interactive visualisations prepared as an educational study guide. Frequency-domain examples use the ideal sinusoidal FM model; actual synthesiser results depend on implementation, sampling rate, envelopes and operator configuration.</p></section>
-</main><footer class="footer"><div>jamie@jamiegabriel.org</div></footer>
+</main><footer class="footer"><div>SAJA MUSIC</div></footer>
 <script>
 (function(){'use strict';
 const $=id=>document.getElementById(id);
@@ -119,5 +135,7 @@ function wave(fc,fm,I){let s='',m='';for(let i=0;i<=720;i+=2){let t=i/720*0.018;
 ['carrier','modulator','index'].forEach(id=>$(id).addEventListener('input',spectrum));document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{const presets={simple:[440,110,.5],harmonic:[440,110,5],metal:[440,310,5]};let v=presets[button.dataset.preset];$('carrier').value=v[0];$('modulator').value=v[1];$('index').value=v[2];spectrum();}));spectrum();
 })();
 </script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

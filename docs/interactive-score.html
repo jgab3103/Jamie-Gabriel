@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orchestral Score Reading Lab | SAJA Music</title><link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"><link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800,900" rel="stylesheet"><link href="css/styles.css" rel="stylesheet"><style>
+:root{--accent:#8B2E3C;--paper:#fafafa;--panel:#f4f1eb;--ink:#211c19;--muted:#665d58}*{box-sizing:border-box}body{margin:0;padding-top:76px;background:var(--paper);color:var(--ink);font:15px/1.6 Nunito,sans-serif}nav{position:fixed;top:0;left:0;right:0;background:#fafafa;border-bottom:1px solid #e9e3de;height:76px;z-index:20}nav>div{max-width:1180px;margin:auto;height:100%;padding:0 25px;display:flex;justify-content:space-between;align-items:center}nav a{color:#211c19;text-decoration:none}.brand{font-size:1.08rem;letter-spacing:.18em;font-weight:800}main{max-width:1220px;margin:auto;padding:0 25px 75px}.hero{padding:55px 0 26px;border-bottom:1px solid #e9e3de}.eyebrow,.step{color:var(--accent);font-size:.76rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}h1,h2,h3{font-family:'Varela Round',sans-serif;font-weight:500;line-height:1.3}h1{font-size:clamp(2rem,4vw,3rem);margin:12px 0}.lead{max-width:860px;color:#514b46;font-size:1.05rem}.section{padding:29px 0;border-bottom:1px solid #e9e3de}.panel{border:1px solid #e5ddd7;background:#fff;border-radius:8px;padding:19px;margin:14px 0}.panel.tinted{background:var(--panel)}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:4px;min-width:145px}.field label{font-size:.81rem;font-weight:800}select,input,button{font:inherit}select,input[type=number],input[type=text]{border:1px solid #d9cdc5;border-radius:5px;padding:8px 9px;background:#fff;min-height:38px}button{background:white;border:1px solid #d8cbc4;border-radius:5px;padding:8px 13px;cursor:pointer;font-weight:800}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}.hint{font-size:.85rem;color:var(--muted)}.score-scroll{overflow:auto;max-height:72vh;background:#fff;border:1px solid #e6ded8;border-radius:6px}.score-scroll svg{display:block;min-width:940px}.score-scroll .note{cursor:pointer}.score-scroll .note:hover{stroke:var(--accent);stroke-width:2}.score-scroll .highlight{fill:var(--accent)!important;stroke:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.answer{padding:12px 15px;background:var(--panel);border-left:3px solid var(--accent);margin-top:12px}.answer[hidden]{display:none}.instrument-table{border-collapse:collapse;width:100%;font-size:.84rem}.instrument-table th,.instrument-table td{padding:8px;border-bottom:1px solid #e9e3de;text-align:left}.instrument-table th{background:var(--panel)}.instrument-table input[type=number]{width:74px}.instrument-table select{max-width:150px}.table-scroll{overflow-x:auto}.chip{display:inline-block;padding:3px 9px;background:var(--panel);color:var(--accent);font-size:.78rem;font-weight:800;border-radius:15px}.reduction{overflow:auto;border:1px solid #e6ded8;border-radius:5px;background:#fff}.reduction svg{display:block;min-width:560px;cursor:crosshair}.status{font-weight:800;color:var(--accent)}.kbd{font-family:monospace;background:#eee7e1;padding:2px 5px;border-radius:3px}.footer{color:var(--muted);font-size:.85rem;padding-top:30px}@media(max-width:750px){main{padding:0 15px}.grid{grid-template-columns:1fr}.hero{padding-top:30px}.panel{padding:12px}.instrument-table{min-width:750px}}
+
+/* Shared SAJA Music navigation: scoped styles prevent site CSS conflicts. */
+#mainNav {position:fixed!important;top:0;left:0;right:0;width:100%;height:80px;min-height:80px;padding:0!important;margin:0;background:#FAFAFA!important;border-bottom:1px solid #e9e5e1;z-index:1030;display:flex;align-items:center;box-sizing:border-box}
+#mainNav .site-nav-inner {width:100%;max-width:1320px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand {display:inline-block;margin:0!important;padding:0!important;font-family:Nunito,sans-serif;font-size:1.18rem;font-weight:800;letter-spacing:.19em;line-height:1.4;white-space:nowrap;color:#111!important;text-decoration:none!important}
+#mainNav .nav-links {margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+#mainNav .nav-links a {font-family:Nunito,sans-serif;font-size:.91rem;line-height:1.4;white-space:nowrap;color:#111!important;text-decoration:none!important}
+#mainNav .nav-links a:hover {color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){#mainNav{height:74px;min-height:74px}#mainNav .site-nav-inner{padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px}#mainNav .nav-links a{font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px}#mainNav .navbar-brand{font-size:.83rem}#mainNav .nav-links a{font-size:.7rem}}
+</style></head><body><nav id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav><main><header class="hero"><div class="eyebrow">Orchestration &amp; Instrumentation · Interactive practice</div><h1>Orchestral Score Reading Lab</h1><p class="lead">Practise identifying pitches, reading vertical harmonies and reducing orchestral textures onto a grand staff. Build an orchestra from historical presets or customise every staff, clef and section size.</p><p class="hint">Each generated measure contains four quarter notes in 4/4. Instrument families are grouped with orchestral brackets and connected barlines. The exercises use generated practice material, not quotations from historical scores. Instrument counts in the presets are illustrative starting points, not fixed historical rules.</p></header>
+<section class="section"><div class="step">01 · Set up the orchestra</div><h2>Choose your score layout</h2><div class="panel"><div class="controls"><div class="field"><label for="preset">Orchestral preset</label><select id="preset"><option value="classical">Classical · paired winds</option><option value="romantic">Romantic · expanded brass</option><option value="post">Post-Romantic · large orchestra</option><option value="chamber">Chamber strings</option></select></div><div class="field"><label for="bars">Measures on score</label><select id="bars"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div><div class="field"><label for="density">Texture</label><select id="density"><option value="sparse">Sparse</option><option value="medium" selected>Moderate</option><option value="dense">Dense</option></select></div><button class="primary" id="newScore">Generate new score</button></div><p class="hint">Edit clefs and player counts below. Transposing instruments show written notes on the score; answers and reductions can use concert pitch.</p><div class="table-scroll"><table class="instrument-table"><thead><tr><th>Staff / section</th><th>Clef</th><th>Players</th><th>Transposition</th><th></th></tr></thead><tbody id="instrumentRows"></tbody></table></div><div class="controls" style="margin-top:13px"><div class="field"><label for="addInstrument">Add staff</label><select id="addInstrument"></select></div><button id="addStaff">Add</button><span id="playerSummary" class="chip"></span></div></div></section>
+<section class="section"><div class="step">02 · Read the score</div><h2>Orchestral score</h2><p class="hint">Select a note directly on the score, or use <strong>Next question</strong> to choose one automatically. Burgundy notes are the current question. Scroll horizontally and vertically to explore the full score.</p><div class="score-scroll" id="scoreBox"><svg id="score" role="img" aria-label="Generated multi-staff orchestral score"></svg></div></section>
+<section class="section"><div class="step">03 · Test yourself</div><h2>Pitch and harmony quiz</h2><div class="panel"><div class="controls"><div class="field"><label for="mode">Question type</label><select id="mode"><option value="note">Name one note</option><option value="vertical">Name a vertical sonority</option><option value="reduce">Reduce onto grand staff</option></select></div><div class="field"><label for="pitchMode">Pitch convention</label><select id="pitchMode"><option value="written">Written pitch</option><option value="concert">Concert / sounding pitch</option></select></div><button class="primary" id="next">Next question</button><span id="scoreCount" class="chip">0 correct / 0 attempted</span></div><p id="question" style="font-weight:800;margin:15px 0 8px">Generate a score to begin.</p><div id="textAnswer"><div class="controls"><div class="field"><label for="answerInput">Your answer</label><input id="answerInput" type="text" placeholder="e.g. F#4 or C4 E4 G4" autocomplete="off" spellcheck="false"></div><button id="check" class="primary">Check answer</button><button id="show">Reveal answer</button></div><p class="hint" id="answerHint">Use pitch names with octaves. Sharps: #; flats: b. For chords, enter all notes separated by spaces.</p></div><div id="reductionAnswer" hidden><p class="hint">Click the grand staff to add pitches, using the selected accidental. Click a placed note to remove it. The reduction is checked as a pitch collection (not yet rhythm or voice leading).</p><div class="controls"><div class="field"><label for="accidental">Accidental</label><select id="accidental"><option value="0">Natural</option><option value="1">Sharp ♯</option><option value="-1">Flat ♭</option></select></div><button id="clearReduction">Clear notes</button><button class="primary" id="checkReduction">Check reduction</button><button id="revealReduction">Reveal answer</button></div><div class="reduction"><svg id="grand" viewBox="0 0 720 330" aria-label="Editable grand staff for orchestral reduction"></svg></div><p class="hint">Click near the vertical line at the centre of the grand staff. Ledger lines are supported. Notes outside the grand staff's practical input range can be identified in text mode.</p></div><div class="answer" id="feedback" hidden aria-live="polite"></div></div></section><footer class="footer">SAJA MUSIC<a href="./teaching.html">Teaching resources</a></footer></main>
+<script>
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);let orchestra=[],scoreNotes=[],selected=[],placed=[],attempts=0,correct=0,questionDone=false;
+const definitions=[['Flute','treble',0,2],['Oboe','treble',0,2],['Clarinet in B♭','treble',-2,2],['Bassoon','bass',0,2],['Horn in F','treble',-7,2],['Trumpet in B♭','treble',-2,2],['Trombone','bass',0,3],['Tuba','bass',0,1],['Timpani','bass',0,1],['Harp','treble',0,1],['Violin I','treble',0,12],['Violin II','treble',0,10],['Viola','alto',0,8],['Cello','bass',0,6],['Double bass','bass',-12,4],['Piccolo','treble',12,1],['English horn in F','treble',-7,1],['Bass clarinet in B♭','treble',-14,1],['Contrabassoon','bass',-12,1],['Bass trombone','bass',0,1],['Celesta','treble',12,1]];
+const byName=Object.fromEntries(definitions.map(d=>[d[0],d]));
+const presets={classical:[['Flute',2],['Oboe',2],['Clarinet in B♭',2],['Bassoon',2],['Horn in F',2],['Trumpet in B♭',2],['Timpani',1],['Violin I',10],['Violin II',8],['Viola',6],['Cello',5],['Double bass',3]],romantic:[['Flute',2],['Oboe',2],['Clarinet in B♭',2],['Bassoon',2],['Horn in F',4],['Trumpet in B♭',2],['Trombone',3],['Tuba',1],['Timpani',1],['Harp',1],['Violin I',14],['Violin II',12],['Viola',10],['Cello',8],['Double bass',6]],post:[['Piccolo',1],['Flute',3],['Oboe',3],['English horn in F',1],['Clarinet in B♭',3],['Bass clarinet in B♭',1],['Bassoon',3],['Contrabassoon',1],['Horn in F',6],['Trumpet in B♭',4],['Trombone',3],['Bass trombone',1],['Tuba',1],['Timpani',1],['Harp',2],['Celesta',1],['Violin I',16],['Violin II',14],['Viola',12],['Cello',10],['Double bass',8]],chamber:[['Violin I',5],['Violin II',4],['Viola',3],['Cello',3],['Double bass',2]]};
+const clefs=['treble','bass','alto','tenor'],offset={treble:30,bass:18,alto:24,tenor:22}; // MIDI note at bottom line: E4, G2, F3, D3 (defined below)
+const bottomMidi={treble:64,bass:43,alto:53,tenor:50};const letters=['C','D','E','F','G','A','B'],baseSemis=[0,2,4,5,7,9,11];
+function noteName(m){let n=((m%12)+12)%12,oct=Math.floor(m/12)-1;return ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][n]+oct}
+function pitchToMidi(s){let m=s.trim().match(/^([A-Ga-g])([#♯b♭]?)(-?\d+)$/);if(!m)return null;let i=letters.indexOf(m[1].toUpperCase());return (Number(m[3])+1)*12+baseSemis[i]+(m[2]==='#'||m[2]==='♯'?1:m[2]==='b'||m[2]==='♭'?-1:0)}
+function diatonic(m){let n=((m%12)+12)%12, spell=[0,0,1,2,2,3,3,4,5,5,6,6][n];return (Math.floor(m/12)-1)*7+spell}
+function midiAtDiatonic(d){let oct=Math.floor(d/7),letter=((d%7)+7)%7;return (oct+1)*12+baseSemis[letter]}
+function staffStep(m,clef){return diatonic(m)-diatonic(bottomMidi[clef])}
+function make(tag,attrs={},parent){let el=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(parent)parent.appendChild(el);return el}
+function txt(parent,x,y,value,size=12,extra={}){let e=make('text',{x,y,'font-size':size,'font-family':'Nunito, sans-serif',fill:'#211c19',...extra},parent);e.textContent=value;return e}
+function applyPreset(){orchestra=presets[$('preset').value].map(([name,count])=>{let d=byName[name];return{name,clef:d[1],transpose:d[2],count}});renderConfig();generate()}
+function renderConfig(){let tbody=$('instrumentRows');tbody.innerHTML='';orchestra.forEach((inst,i)=>{let tr=document.createElement('tr');let td=document.createElement('td');td.textContent=inst.name;tr.append(td);let c=document.createElement('td'),sel=document.createElement('select');clefs.forEach(x=>sel.add(new Option(x[0].toUpperCase()+x.slice(1),x)));sel.value=inst.clef;sel.onchange=()=>{inst.clef=sel.value;generate()};c.append(sel);tr.append(c);let p=document.createElement('td'),num=document.createElement('input');num.type='number';num.min=1;num.max=100;num.value=inst.count;num.onchange=()=>{inst.count=Math.max(1,Math.min(100,Number(num.value)||1));updatePlayers()};p.append(num);tr.append(p);let t=document.createElement('td');t.textContent=inst.transpose===0?'Concert pitch':`${inst.transpose>0?'+':''}${inst.transpose} semitones`;tr.append(t);let r=document.createElement('td'),btn=document.createElement('button');btn.textContent='Remove';btn.onclick=()=>{orchestra.splice(i,1);renderConfig();generate()};r.append(btn);tr.append(r);tbody.append(tr)});updatePlayers()}
+function updatePlayers(){$('playerSummary').textContent=`${orchestra.reduce((n,i)=>n+i.count,0)} players · ${orchestra.length} staves`}
+function getWrittenNotes(inst){let root=bottomMidi[inst.clef];let steps=[0,1,2,3,4,5,6,7,8];return steps.map(s=>midiAtDiatonic(diatonic(root)+s)).filter(m=>m>=35&&m<=94)}
+// Orchestral families determine conventional system brackets; staff order remains editable.
+function instrumentFamily(name){
+ if(/Violin|Viola|Cello|Double bass/.test(name))return 'Strings';
+ if(/Harp|Celesta/.test(name))return 'Keyboards & harp';
+ if(/Timpani/.test(name))return 'Percussion';
+ if(/Horn|Trumpet|Trombone|Tuba/.test(name))return 'Brass';
+ return 'Woodwinds';
+}
+function drawOrchestralGroups(svg,left,barW,bars){
+ if(!orchestra.length)return;
+ const groups=[];
+ orchestra.forEach((inst,i)=>{
+  const family=instrumentFamily(inst.name),last=groups[groups.length-1];
+  if(last&&last.family===family)last.end=i;
+  else groups.push({family,start:i,end:i});
+ });
+ // Barline segments connect members of each family, with small gaps between families.
+ groups.forEach(g=>{
+  const y1=55+g.start*94,y2=55+g.end*94+40;
+  for(let b=0;b<=bars;b++){
+   const x=left+b*barW;
+   make('line',{x1:x,y1,x2:x,y2,stroke:'#514943','stroke-width':b===0?1.7:1.1},svg);
+  }
+  if(g.end>g.start){
+   // Square bracket with pronounced terminals, immediately left of the staves.
+   const x=left-9;
+   make('path',{d:`M ${x+6} ${y1} H ${x} V ${y2} H ${x+6}`,fill:'none',stroke:'#332b27','stroke-width':2.5,'stroke-linejoin':'miter'},svg);
+  }
+ });
+ // A brace groups adjacent staves of the SAME instrument (e.g. two harp staves).
+ for(let i=0;i<orchestra.length-1;i++){
+  if(orchestra[i].name!==orchestra[i+1].name)continue;
+  const y1=55+i*94,y2=55+(i+1)*94+40,mid=(y1+y2)/2,x=left-21;
+  make('path',{d:`M ${x+11} ${y1} C ${x-7} ${y1} ${x-9} ${mid-25} ${x+1} ${mid-9} C ${x+8} ${mid-2} ${x+8} ${mid-2} ${x+1} ${mid} C ${x+8} ${mid+2} ${x+8} ${mid+2} ${x+1} ${mid+9} C ${x-9} ${mid+25} ${x-7} ${y2} ${x+11} ${y2}`,fill:'none',stroke:'#332b27','stroke-width':2.1},svg);
+ }
+}
+function generate(){
+ scoreNotes=[];selected=[];placed=[];questionDone=false;
+ const svg=$('score');svg.replaceChildren();
+ const bars=Number($('bars').value),width=1080,height=Math.max(220,orchestra.length*94+85);
+ svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('width',width);svg.setAttribute('height',height);
+ txt(svg,200,27,'Practice score · generated exercise',15,{'font-weight':800});
+ txt(svg,900,27,`${bars} measures · 4/4`,12);
+ const left=225,right=1045,barW=(right-left)/bars;
+ orchestra.forEach((inst,idx)=>{
+  const top=55+idx*94;
+  txt(svg,12,top+24,inst.name,12,{'font-weight':700});
+  txt(svg,12,top+40,`${inst.count} ${inst.count===1?'player':'players'}`,10,{fill:'#756b65'});
+  for(let l=0;l<5;l++)make('line',{x1:left,y1:top+l*10,x2:right,y2:top+l*10,stroke:'#5b524d','stroke-width':1},svg);
+  // Music-specific glyphs, sized to the five-line staff. C clefs are aligned to the selected middle line.
+  const symbol=inst.clef==='treble'?'𝄞':inst.clef==='bass'?'𝄢':'𝄡';
+  const fontSize=inst.clef==='treble'?58:inst.clef==='bass'?45:47;
+  const baseline=inst.clef==='treble'?top+42:inst.clef==='bass'?top+29:inst.clef==='alto'?top+35:top+25;
+  txt(svg,left+10,baseline,symbol,fontSize,{'font-family':'Noto Music, FreeSerif, serif'});
+  const choices=getWrittenNotes(inst);
+  for(let b=0;b<bars;b++){
+   for(let beat=0;beat<4;beat++){
+    const pitch=choices[Math.floor(Math.random()*choices.length)];
+    const x=left+b*barW+72+beat*(barW-91)/4;
+    const y=top+40-staffStep(pitch,inst.clef)*5;
+    const obj={pitch,inst,idx,b,beat,x,y};scoreNotes.push(obj);drawNote(svg,obj,top);
+   }
+  }
+ });
+ // Conventional orchestral brackets and family-connected barlines.
+ drawOrchestralGroups(svg,left,barW,bars);
+ if(!scoreNotes.length){$('question').textContent='Add at least one staff to generate questions.';return}
+ nextQuestion();
+}
+function drawNote(svg,obj,top){let {x,y}=obj;for(let yy=top-10;yy>=y;yy-=10)if(y<=top-10)make('line',{x1:x-13,y1:yy,x2:x+13,y2:yy,stroke:'#555'},svg);for(let yy=top+50;yy<=y;yy+=10)if(y>=top+50)make('line',{x1:x-13,y1:yy,x2:x+13,y2:yy,stroke:'#555'},svg);let g=make('g',{'class':'note',tabindex:'0',role:'button','aria-label':`Select note in ${obj.inst.name}`},svg);let e=make('ellipse',{cx:x,cy:y,rx:7.5,ry:5.2,transform:`rotate(-20 ${x} ${y})`,fill:'#211c19'},g);obj.el=e;make('line',{x1:x+7,y1:y,x2:x+7,y2:y-27,stroke:'#211c19','stroke-width':1.5},g);let natural=midiAtDiatonic(diatonic(obj.pitch));if(natural!==obj.pitch)txt(g,x-20,y+4,obj.pitch>natural?'♯':'♭',16,{'font-family':'serif'});g.addEventListener('click',()=>selectNotes([obj]));g.addEventListener('keydown',ev=>{if(ev.key==='Enter')selectNotes([obj])})}
+function selectNotes(notes){selected=notes;document.querySelectorAll('#score .highlight').forEach(el=>el.classList.remove('highlight'));selected.forEach(n=>n.el.classList.add('highlight'));placed=[];questionDone=false;$('feedback').hidden=true;$('answerInput').value='';drawGrand();let mode=$('mode').value;let where=selected.length===1?`${selected[0].inst.name}, measure ${selected[0].b+1}, beat ${selected[0].beat+1}`:`measure ${selected[0].b+1}, beat ${selected[0].beat+1}`;$('question').textContent=mode==='note'?`Name the highlighted pitch (${where}).`:mode==='vertical'?`Name every highlighted pitch sounding at this point (${where}).`:`Reduce the highlighted sonority onto the grand staff (${where}).`; $('textAnswer').hidden=mode==='reduce';$('reductionAnswer').hidden=mode!=='reduce';$('answerHint').textContent=mode==='vertical'?'Enter all pitches with octaves, separated by spaces. Order does not matter.':'Enter a pitch and octave, e.g. F#4.'}
+function nextQuestion(){let mode=$('mode').value;if(!scoreNotes.length)return;let n=scoreNotes[Math.floor(Math.random()*scoreNotes.length)];if(mode==='note')selectNotes([n]);else{let group=scoreNotes.filter(o=>o.b===n.b&&o.beat===n.beat);if(group.length<2){let groups={};scoreNotes.forEach(o=>{let k=`${o.b}-${o.beat}`;(groups[k]??=[]).push(o)});let possibilities=Object.values(groups).filter(g=>g.length>=2);group=possibilities.length?possibilities[Math.floor(Math.random()*possibilities.length)]:[n]}selectNotes(group)}}
+function expected(){return selected.map(n=>n.pitch+($('pitchMode').value==='concert'?n.inst.transpose:0)).sort((a,b)=>a-b)}
+function normalised(arr){return arr.slice().sort((a,b)=>a-b).join(',')}
+function record(ok){if(questionDone)return;attempts++;if(ok)correct++;questionDone=true;$('scoreCount').textContent=`${correct} correct / ${attempts} attempted`}
+function showFeedback(message){$('feedback').hidden=false;$('feedback').innerHTML=message}
+function checkText(){let values=$('answerInput').value.trim().split(/[\s,;]+/).filter(Boolean).map(pitchToMidi);if(!values.length||values.includes(null)){showFeedback('Enter valid pitches, such as <strong>C4 F♯4 A4</strong>.');return}let want=expected(),ok=normalised(values)===normalised(want);record(ok);showFeedback(ok?'<strong>Correct.</strong> All pitches match.':`<strong>Not quite.</strong> You entered ${values.map(noteName).join(', ')}. Try another question or reveal the answer.`)}
+function reveal(){showFeedback(`<strong>Answer:</strong> ${expected().map(noteName).join(', ')} (${ $('pitchMode').value==='concert'?'sounding':'written'} pitch).`)}
+const grandTop=60,grandBass=190,grandX=100,grandEnd=665;
+function drawGrand(){let svg=$('grand');svg.replaceChildren();for(let [top,clef] of [[grandTop,'treble'],[grandBass,'bass']]){for(let l=0;l<5;l++)make('line',{x1:grandX,y1:top+l*12,x2:grandEnd,y2:top+l*12,stroke:'#6d635d'},svg);txt(svg,112,top+42,clef==='treble'?'𝄞':'𝄢',clef==='treble'?53:42,{'font-family':'Noto Music, FreeSerif, serif'});}make('line',{x1:grandX,y1:grandTop,x2:grandX,y2:grandBass+48,stroke:'#6d635d'},svg);txt(svg,22,37,'Grand staff · click to place notes',13,{'font-weight':700});txt(svg,22,310,`Entered: ${placed.map(noteName).join(', ')||'none'}`,12);placed.forEach((m,i)=>{let clef=m>=60?'treble':'bass',top=clef==='treble'?grandTop:grandBass,step=staffStep(m,clef),y=top+48-step*6,x=275+(i%9)*38;for(let yy=top-12;yy>=y;yy-=12)if(y<=top-12)make('line',{x1:x-12,y1:yy,x2:x+12,y2:yy,stroke:'#777'},svg);for(let yy=top+60;yy<=y;yy+=12)if(y>=top+60)make('line',{x1:x-12,y1:yy,x2:x+12,y2:yy,stroke:'#777'},svg);let e=make('ellipse',{cx:x,cy:y,rx:8,ry:5.5,fill:'var(--accent)',transform:`rotate(-20 ${x} ${y})`,role:'button',tabindex:0},svg);e.addEventListener('click',ev=>{ev.stopPropagation();placed.splice(i,1);drawGrand()});let nat=midiAtDiatonic(diatonic(m));if(nat!==m)txt(svg,x-18,y+4,m>nat?'♯':'♭',17,{'font-family':'Noto Music, FreeSerif, serif'});});}
+$('grand').addEventListener('click',e=>{let svg=$('grand'),r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*720/r.width,y=(e.clientY-r.top)*330/r.height;let clef=y<165?'treble':'bass',top=clef==='treble'?grandTop:grandBass,step=Math.round((top+48-y)/6);let d=diatonic(bottomMidi[clef])+step,m=midiAtDiatonic(d)+Number($('accidental').value);if(m<21||m>108)return;placed.push(m);drawGrand()});
+$('checkReduction').onclick=()=>{let want=expected(),ok=normalised(placed)===normalised(want);record(ok);showFeedback(ok?'<strong>Correct reduction.</strong> Your pitch collection matches.':`<strong>Not yet.</strong> Your reduction contains ${placed.map(noteName).join(', ')||'no notes'}. Compare the registers and try again.`)};
+$('revealReduction').onclick=()=>{placed=expected();drawGrand();reveal()};$('clearReduction').onclick=()=>{placed=[];drawGrand()};$('check').onclick=checkText;$('show').onclick=reveal;$('answerInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkText()});$('next').onclick=nextQuestion;$('newScore').onclick=generate;$('mode').onchange=nextQuestion;$('pitchMode').onchange=()=>{if(selected.length)selectNotes(selected)};$('preset').onchange=applyPreset;
+const add=$('addInstrument');definitions.forEach(d=>add.add(new Option(d[0],d[0])));$('addStaff').onclick=()=>{let d=byName[add.value];orchestra.push({name:d[0],clef:d[1],transpose:d[2],count:d[3]});renderConfig();generate()};applyPreset();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body></html>

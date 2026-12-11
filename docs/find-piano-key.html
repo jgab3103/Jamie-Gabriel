@@ -155,6 +155,37 @@ h1{
     color:rgba(0,0,0,.55);
 }
 
+/* Select which note names appear in the quiz */
+.note-selection{
+    margin:0 auto 28px;
+    text-align:center;
+}
+.note-selection-title{
+    display:block;
+    margin-bottom:12px;
+    font-size:.92rem;
+    font-weight:700;
+}
+.note-options{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px 18px;
+}
+.note-options label{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-weight:700;
+    cursor:pointer;
+}
+.note-options input{
+    width:17px;
+    height:17px;
+    accent-color:var(--accent);
+    cursor:pointer;
+}
+
 /* Question */
 
 .question{
@@ -352,6 +383,28 @@ h1{
         padding:0;
     }
 }
+
+/* SAJA Music shared navigation */
+#mainNav,#mainNav.navbar-shrink{position:fixed!important;top:0;left:0;right:0;width:100%;min-height:80px;padding:0!important;margin:0;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;z-index:1030;box-sizing:border-box}
+#mainNav .site-nav-inner{flex:1;width:100%;max-width:1320px;min-height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand{display:inline-block;margin:0!important;padding:0!important;font-family:'Nunito',sans-serif;font-size:1.18rem;letter-spacing:.19em;line-height:1.4;white-space:nowrap}
+#mainNav .nav-links{margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+#mainNav .nav-links a{font-family:'Nunito',sans-serif;font-size:inherit;line-height:1.4;white-space:nowrap}
+#mainNav a,#mainNav a:link,#mainNav a:visited{color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .nav-links a:hover{color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){body{padding-top:74px}#mainNav,#mainNav.navbar-shrink{min-height:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px;font-size:.7rem}#mainNav .navbar-brand{font-size:.83rem}}
+
+
+/* Printable companion worksheet */
+.worksheet-download{display:inline-block;margin:0 0 28px;padding:11px 18px;background:var(--accent);color:#fff!important;border:1px solid var(--accent)!important;border-radius:4px;font-weight:700;text-decoration:none!important;line-height:1.4}
+.worksheet-download:hover{background:#6f2330;color:#fff!important}
+@media print{.worksheet-download{display:none!important}}
 </style>
 </head>
 
@@ -360,19 +413,13 @@ h1{
 <!-- Navigation -->
 
 <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-    <div class="container px-4 px-lg-5">
-
-        <a class="navbar-brand" href="./index.html">
-            Jamie Gabriel
-        </a>
-
+    <div class="site-nav-inner">
+        <a class="navbar-brand" href="./index.html">SAJA MUSIC</a>
         <div class="nav-links">
-            <a href="./music.html">Music</a>
-            <a href="./teaching.html">Teaching</a>
-            <a href="./recordings.html">Recordings</a>
-            <a href="./contact.html">Contact</a>
+            <a href="./teaching.html">Discover</a>
+            <a href="./pathways.html">Learn</a>
+            <a href="./about.html">About</a>
         </div>
-
     </div>
 </nav>
 
@@ -399,6 +446,8 @@ h1{
         </p>
     </div>
 
+    <a class="worksheet-download" href="./assets/pdf-files/find-that-key-worksheet.pdf" download>Download printable worksheet (PDF)</a>
+
     <section class="quiz" aria-label="Piano note quiz">
 
         <!-- Score -->
@@ -420,6 +469,20 @@ h1{
                 <span>Streak</span>
             </div>
 
+        </div>
+
+        <!-- Choose the notes to practise -->
+        <div class="note-selection" aria-label="Notes included in the test">
+            <span class="note-selection-title">Include these notes in the test</span>
+            <div class="note-options" id="note-options">
+                <label><input type="checkbox" value="C" checked /> C</label>
+                <label><input type="checkbox" value="D" checked /> D</label>
+                <label><input type="checkbox" value="E" checked /> E</label>
+                <label><input type="checkbox" value="F" checked /> F</label>
+                <label><input type="checkbox" value="G" checked /> G</label>
+                <label><input type="checkbox" value="A" checked /> A</label>
+                <label><input type="checkbox" value="B" checked /> B</label>
+            </div>
         </div>
 
         <!-- Question -->
@@ -495,11 +558,9 @@ h1{
 
 <footer class="footer">
 
-    <div>jamie@jamiegabriel.org</div>
+    <div>SAJA MUSIC</div>
 
-    <div class="resource-credit">
-        Developed by Sally and Jamie at SAJA Music · SM_3
-    </div>
+
 
 </footer>
 
@@ -526,6 +587,8 @@ h1{
     let previous = -1;
 
     const names = ['C','D','E','F','G','A','B'];
+    const noteOptions = [...document.querySelectorAll('#note-options input')];
+    const includedNotes = () => new Set(noteOptions.filter(box => box.checked).map(box => box.value));
 
     function el(tag, attrs) {
         const n = document.createElementNS(ns, tag);
@@ -581,11 +644,14 @@ h1{
 
         // Select a random white key
 
-        let idx;
-
-        do {
-            idx = 2 + Math.floor(Math.random()*(count-4));
-        } while (idx === previous);
+        const included = includedNotes();
+        const candidates = [];
+        for (let i = 2; i < count - 2; i++) {
+            if (included.has(names[i % 7])) candidates.push(i);
+        }
+        const alternatives = candidates.filter(i => i !== previous);
+        const pool = alternatives.length ? alternatives : candidates;
+        const idx = pool[Math.floor(Math.random() * pool.length)];
 
         previous = idx;
         target = names[idx%7];
@@ -680,6 +746,18 @@ h1{
 
     });
 
+    noteOptions.forEach(box => box.addEventListener('change', () => {
+        // Keep at least one note available for the test.
+        if (!noteOptions.some(option => option.checked)) {
+            box.checked = true;
+            return;
+        }
+        if (timer !== null) clearTimeout(timer);
+        timer = null;
+        previous = -1;
+        next();
+    }));
+
     document.getElementById('reset').addEventListener('click', () => {
 
         if (timer !== null) {
@@ -702,6 +780,6 @@ h1{
 
 })();
 </script>
-
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

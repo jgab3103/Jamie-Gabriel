@@ -30,10 +30,26 @@ a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(139,46,6
 .audio-card audio{display:block;width:100%;height:45px;margin:0;accent-color:var(--accent)}
 .audio-card-hint{font-size:.73rem;color:#786f71;margin:9px 0 0;text-align:center}
 @media(max-width:420px){.audio-card{padding:13px 12px}.audio-card audio{width:100%}}
+
+/* Shared SAJA Music navigation */
+#mainNav,#mainNav.navbar-shrink{position:fixed!important;top:0;left:0;right:0;width:100%;min-height:80px;padding:0!important;margin:0;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;z-index:1030;box-sizing:border-box}
+#mainNav .site-nav-inner{flex:1;width:100%;max-width:1320px;min-height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+#mainNav .navbar-brand{display:inline-block;margin:0!important;padding:0!important;font-family:'Nunito',sans-serif;font-size:1.18rem;letter-spacing:.19em;line-height:1.4;white-space:nowrap}
+#mainNav .nav-links{margin-left:auto;display:flex;gap:2.5rem;align-items:center;justify-content:flex-end}
+#mainNav .nav-links a{font-family:'Nunito',sans-serif;font-size:inherit;line-height:1.4;white-space:nowrap}
+#mainNav a{color:#111!important;text-decoration:none!important;border:0!important}
+#mainNav .nav-links a:hover{color:var(--accent)!important}
+@media(min-width:576px){#mainNav .site-nav-inner{max-width:540px}}
+@media(min-width:768px){#mainNav .site-nav-inner{max-width:720px}}
+@media(min-width:992px){#mainNav .site-nav-inner{max-width:960px}}
+@media(min-width:1200px){#mainNav .site-nav-inner{max-width:1140px}}
+@media(min-width:1400px){#mainNav .site-nav-inner{max-width:1320px}}
+@media(max-width:600px){#mainNav,#mainNav.navbar-shrink{min-height:74px}#mainNav .site-nav-inner{min-height:74px;padding:0 16px}#mainNav .navbar-brand{font-size:.94rem;letter-spacing:.12em}#mainNav .nav-links{gap:12px;font-size:.76rem}}
+@media(max-width:370px){#mainNav .site-nav-inner{padding:0 10px}#mainNav .nav-links{gap:8px;font-size:.7rem}#mainNav .navbar-brand{font-size:.83rem}}
 </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="container px-4 px-lg-5"><a class="navbar-brand" href="./index.html">Jamie Gabriel</a><div class="nav-links"><a href="./music.html">Music</a><a href="./teaching.html">Teaching</a><a href="./recordings.html">Recordings</a><a href="./contact.html">Contact</a></div></div></nav>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav"><div class="site-nav-inner"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
 <main class="article">
 <a class="back-link" href="./teaching.html">← Teaching resources</a>
 <h1>What Interval Do You Hear?</h1>
@@ -47,7 +63,7 @@ a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(139,46,6
 <div class="quiz"><div class="eyebrow" id="questionLabel">Question 1</div><h2>What interval do you hear?</h2><div class="notes-graphic" aria-hidden="true"><div class="note-circle" id="noteA">♪</div><span>→</span><div class="note-circle" id="noteB">?</div></div><div class="audio-card"><div class="audio-card-top"><div class="audio-card-icon" aria-hidden="true">♫</div><div><div class="audio-card-title">Listen to the interval</div><div class="audio-card-subtitle">Press play to hear the two notes</div></div></div><audio id="intervalAudio" controls preload="auto" aria-label="Play the current interval" style="display:block;width:100%;max-width:360px;margin:12px auto;"></audio></div><div id="answers" class="answer-grid"></div><div id="feedback" class="feedback" role="status" aria-live="polite">Use the audio player to listen, then choose your answer.</div><div class="bottom-row"><div class="score" id="score">0 correct · 0 attempted</div><button class="btn primary" id="next" type="button" disabled>Next interval →</button></div></div>
 </section>
 <p class="helper" style="margin-top:20px">Listening tip: sing the first note, then the second. Try to recognise the distance between them rather than relying on absolute pitch. The sound is generated in your browser using a soft electric-piano-style synthesizer.</p>
-</main><footer class="footer"><div>jamie@jamiegabriel.org</div></footer>
+</main><footer class="footer"><div>SAJA MUSIC</div></footer>
 <script>
 (()=>{
 'use strict';
@@ -110,4 +126,7 @@ function answer(n){if(answered||!question)return;answered=true;attempts++;if(n==
  $('selectAll').addEventListener('click',()=>setChecks(intervals.map(i=>i[1])));$('selectBasic').addEventListener('click',()=>setChecks(basic));$('selectNone').addEventListener('click',()=>setChecks([]));$('direction').addEventListener('change',newQuestion);$('speed').addEventListener('change',prepareAudio);player.addEventListener('error',()=>{$('feedback').textContent='Audio failed to load. Try Next interval.';});$('next').addEventListener('click',newQuestion);renderChecks();newQuestion();
 })();
 </script>
-</body></html>
+</body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+
+</html>

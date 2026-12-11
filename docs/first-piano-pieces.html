@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="Eight gentle beginner piano pieces — Times of Day | SAJA Music" />
+<meta name="author" content="SAJA Music" />
+<title>Times of Day — First Piano Pieces | SAJA Music</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,500,600,700,800,900" rel="stylesheet" />
+<link href="css/styles.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
+<style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;padding-top:80px;font-family:'Nunito',sans-serif;background:var(--paper);color:#111;line-height:1.75;font-size:16.5px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(139,46,60,.35);transition:.2s}
+a:hover{color:#111;border-bottom-color:rgba(139,46,60,.75)}
+#mainNav,#mainNav.navbar-shrink{position:fixed;top:0;left:0;right:0;z-index:1030;background:var(--paper)!important;border-bottom:1px solid rgba(0,0,0,.05);min-height:80px;display:flex;align-items:center}
+#mainNav .container{width:100%;max-width:1140px;margin:auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+#mainNav a{color:#111!important;text-decoration:none!important;border:none!important}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.article{max-width:1100px;margin:0 auto;padding:60px 24px 120px}
+.article-header{max-width:720px}
+.back-link{display:inline-block;margin-bottom:24px;font-size:.95rem}
+h1,h2{font-family:'Varela Round',sans-serif;font-weight:500;line-height:1.35}
+h1{font-size:1.9rem;margin:0 0 10px}
+h2{font-size:1.2rem}
+.meta{color:rgba(0,0,0,.55);font-size:.9rem;margin-bottom:30px}
+p{max-width:65ch;margin:0 0 22px}
+.intro{max-width:65ch;line-height:1.75}
+.piece{background:#fff;border:1px solid #e3ded7;border-radius:5px;padding:22px 24px;margin:26px 0}
+.piece-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.piece-heading h2{margin:6px 0 10px}
+.piece p{max-width:65ch}
+.score{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.score svg{display:block;min-width:1010px}
+.controls{display:flex;gap:16px;flex-wrap:wrap;background:var(--panel);padding:18px 22px;border-radius:4px;align-items:center;margin:25px 0}
+.controls label{cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent)}
+button{font:700 .92rem 'Nunito',sans-serif;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:#fff;padding:9px 15px;cursor:pointer}
+button:hover{background:#722633}
+button:focus-visible,input:focus-visible{outline:3px solid #bb838c;outline-offset:2px}
+small{color:#666}.error{color:#a00}
+.footer{background:var(--paper);border-top:1px solid rgba(0,0,0,.06);padding:80px 30px;text-align:center;font-size:.95rem;color:rgba(0,0,0,.7)}
+@media(max-width:700px){.nav-links{gap:1.1rem;font-size:.81rem}#mainNav .container{padding:0 14px}#mainNav .navbar-brand{font-size:.94rem}.article{padding:36px 18px 80px}h1{font-size:1.55rem}.piece{padding:16px 14px}.piece-heading{align-items:flex-start}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff;padding:0!important}#mainNav,.footer,.controls,.print-piece,.intro,.article-header,.article>p:last-child{display:none!important}.piece{break-inside:avoid;border:0;padding:0;margin:0 0 12mm}.article{max-width:none;padding:0}.score{overflow:visible}.score svg{max-width:100%;min-width:0;height:auto}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+  <div class="container px-4 px-lg-5">
+    <a class="navbar-brand" href="./index.html">SAJA MUSIC</a>
+    <div class="nav-links">
+      <a href="./teaching.html">Discover</a>
+      <a href="./pathways.html">Learn</a>
+      <a href="./about.html">About</a>
+    </div>
+  </div>
+</nav>
+<main class="article">
+<div class="article-header">
+  <a class="back-link" href="./pathways.html">← Learning Pathways</a>
+  <h1>Times of Day — First Piano Pieces</h1>
+  <div class="meta">Piano Foundations · Beginner · Eight pieces</div>
+</div>
+<p class="intro">Eight gentle pieces inspired by different times of day, for beginning pianists. Both hands remain in C position: right hand C4–G4, left hand C3–G3. The first two pieces use only low C semibreves in the left hand; later pieces introduce other bass notes. The left hand plays one semibreve per bar. The right hand plays four crotchets in each bar, finishing each piece with a C semibreve. The final three pieces introduce more stepwise melodic movement. Play gently, and listen to the sound of each note.</p>
+<div class="controls"><label><input id="names" type="checkbox" checked> Show note names inside noteheads</label></div>
+<div id="pieces"></div>
+<p><small>Original beginner compositions for SAJA Music. Requires an internet connection to load VexFlow.</small></p>
+</main>
+<footer class="footer"><div>SAJA MUSIC</div></footer>
+<script>
+const compositions=[
+ {title:'1. Morning Light',description:'A quiet echo: repeat each little idea before moving on.',rh:[['c','c','d','d'],['c','c','d','d'],['e','e','d','d'],['c','c','c','c'],['e','e','f','f'],['e','e','f','f'],['e','e','d','d'],['c']],lh:['c','c','c','c','c','c','c','c']},
+ {title:'2. Midday Stillness',description:'A gentle melody over a steady low C, with familiar patterns to build confidence.',rh:[['e','e','e','e'],['e','e','e','e'],['d','d','d','d'],['d','d','d','d'],['e','e','d','d'],['e','e','d','d'],['c','c','c','c'],['c']],lh:['c','c','c','c','c','c','c','c']},
+ {title:'3. Afternoon Hush',description:'The bass begins to move while the melody stays gentle and repetitive.',rh:[['e','e','d','d'],['e','e','d','d'],['f','f','e','e'],['f','f','e','e'],['d','d','c','c'],['d','d','c','c'],['c','c','d','d'],['c']],lh:['c','c','g','g','g','g','c','c']},
+ {title:'4. Dusk',description:'The day grows quiet, with soft repeated notes and gentle steps.',rh:[['e','e','e','e'],['e','e','e','e'],['d','d','c','c'],['d','d','c','c'],['e','e','f','f'],['e','e','f','f'],['d','d','c','c'],['c']],lh:['c','c','g','g','g','g','g','c']},
+ {title:'5. Late at Night',description:'A peaceful night-time lullaby with a returning melody.',rh:[['g','g','e','e'],['g','g','e','e'],['f','f','d','d'],['e','e','e','e'],['e','e','d','d'],['e','e','d','d'],['d','d','c','c'],['c']],lh:['c','c','g','c','g','g','g','c']},
+ {title:'6. First Light',description:'A new day begins: the melody rises and falls gently by step.',rh:[['c','d','e','f'],['e','d','c','d'],['e','f','g','f'],['e','d','c','c'],['d','e','f','g'],['f','e','d','c'],['d','e','d','c'],['c']],lh:['c','c','g','c','g','g','g','c']},
+ {title:'7. Afternoon Breeze',description:'Follow the little waves of notes, moving mostly one step at a time.',rh:[['e','f','g','f'],['e','d','c','d'],['e','d','e','f'],['g','f','e','d'],['c','d','e','f'],['g','f','e','d'],['e','d','c','d'],['c']],lh:['c','g','g','g','c','g','g','c']},
+ {title:'8. Moonrise',description:'A soft, flowing night melody with gentle rising and falling phrases.',rh:[['g','f','e','d'],['c','d','e','f'],['g','f','e','f'],['e','d','c','c'],['c','d','e','f'],['g','f','e','d'],['e','d','c','d'],['c']],lh:['c','g','g','c','g','g','g','c']}
+];
+function render(){
+ const host=document.getElementById('pieces');host.innerHTML='';
+ if(!(window.VexFlow||window.Vex?.Flow)){host.innerHTML='<p class="error">VexFlow did not initialise. Check the browser console for the script-loading error.</p>';return;}
+ const VF=window.VexFlow||window.Vex?.Flow,show=document.getElementById('names').checked;
+ compositions.forEach((piece,index)=>{
+  const section=document.createElement('section');section.className='piece';
+  section.innerHTML=`<div class="piece-heading"><h2>${piece.title}</h2><button class="print-piece" type="button">Print / Save PDF</button></div><p>${piece.description}</p><div class="score"></div>`;
+  section.querySelector('button').addEventListener('click',()=>printPiece(index));host.appendChild(section);
+  const el=section.querySelector('.score');
+  try{
+   const width=1010,height=piece.rh.length>8?705:485,renderer=new VF.Renderer(el,VF.Renderer.Backends.SVG);renderer.resize(width,height);
+   const ctx=renderer.getContext(),staveWidth=240,startX=20,gap=0;let labelTargets=[];
+   for(let i=0;i<piece.rh.length;i++){
+    const row=Math.floor(i/4),col=i%4,x=startX+col*(staveWidth+gap),top=38+row*218;
+    const upper=new VF.Stave(x,top,staveWidth),lower=new VF.Stave(x,top+94,staveWidth);
+    if(col===3){upper.setEndBarType(i===piece.rh.length-1?VF.Barline.type.END:VF.Barline.type.SINGLE);lower.setEndBarType(i===piece.rh.length-1?VF.Barline.type.END:VF.Barline.type.SINGLE);}
+    if(col>0){upper.setBegBarType(VF.Barline.type.NONE);lower.setBegBarType(VF.Barline.type.NONE);}
+    if(col===0){upper.addClef('treble').addTimeSignature('4/4');lower.addClef('bass').addTimeSignature('4/4');}
+    upper.setContext(ctx).draw();lower.setContext(ctx).draw();
+    new VF.StaveConnector(upper,lower).setType(i===piece.rh.length-1?VF.StaveConnector.type.BOLD_DOUBLE_RIGHT:VF.StaveConnector.type.SINGLE_RIGHT).setContext(ctx).draw();
+    if(col===0){new VF.StaveConnector(upper,lower).setType(VF.StaveConnector.type.BRACE).setContext(ctx).draw();new VF.StaveConnector(upper,lower).setType(VF.StaveConnector.type.SINGLE_LEFT).setContext(ctx).draw();}
+    const rn=piece.rh[i].map(p=>p==='rest'?new VF.StaveNote({clef:'treble',keys:['b/4'],duration:'wr'}):new VF.StaveNote({clef:'treble',keys:[p+'/4'],duration:piece.rh[i].length===1?'w':'q'}));
+    const ln=[piece.lh[i]==='rest'?new VF.StaveNote({clef:'bass',keys:['d/3'],duration:'wr'}):new VF.StaveNote({clef:'bass',keys:[piece.lh[i]+'/3'],duration:'w'})];
+    const rv=new VF.Voice({num_beats:4,beat_value:4}).addTickables(rn),lv=new VF.Voice({num_beats:4,beat_value:4}).addTickables(ln);
+    new VF.Formatter().joinVoices([rv]).format([rv],staveWidth-(col===0?95:30));
+    new VF.Formatter().joinVoices([lv]).format([lv],staveWidth-(col===0?95:30));
+    rv.draw(ctx,upper);lv.draw(ctx,lower);
+    for(const [notes,bass] of [[rn,false],[ln,true]])for(const n of notes){if(n.isRest())continue;const key=n.getKeys()[0];labelTargets.push({note:n,letter:key[0].toUpperCase(),whole:n.getDuration()==='w',fingerY:bass?lower.getYForLine(4)+26:upper.getYForLine(0)-23,finger:String((bass?{c:5,d:4,e:3,f:2,g:1}:{c:1,d:2,e:3,f:4,g:5})[key[0]]),bass});}
+   }
+   const svg=el.querySelector('svg'),ns='http://www.w3.org/2000/svg';
+   for(const t of labelTargets){const ys=t.note.getYs();if(!ys||!ys.length)continue;const x=t.note.getAbsoluteX()+5,y=ys[0];
+    if(show){const circle=document.createElementNS(ns,'ellipse');circle.setAttribute('cx',x);circle.setAttribute('cy',y);circle.setAttribute('rx',t.whole?'9.5':'8.2');circle.setAttribute('ry','6.5');circle.setAttribute('fill',t.whole?'white':'#111');circle.setAttribute('stroke','#111');circle.setAttribute('stroke-width','1.1');svg.appendChild(circle);
+     const txt=document.createElementNS(ns,'text');txt.setAttribute('x',x);txt.setAttribute('y',y+3.1);txt.setAttribute('font-family','Arial,sans-serif');txt.setAttribute('font-size','10');txt.setAttribute('font-weight','bold');txt.setAttribute('text-anchor','middle');txt.setAttribute('fill',t.whole?'#111':'white');txt.textContent=t.letter;svg.appendChild(txt);}
+    const finger=document.createElementNS(ns,'text');finger.setAttribute('x',x);finger.setAttribute('y',t.fingerY);finger.setAttribute('font-family','Arial,sans-serif');finger.setAttribute('font-size','12');finger.setAttribute('text-anchor','middle');finger.setAttribute('fill','#333');finger.textContent=t.finger;svg.appendChild(finger);
+   }
+  }catch(e){const p=document.createElement('p');p.className='error';p.textContent='Rendering error: '+e.message;el.appendChild(p);console.error(e);}
+ });
+}
+function printPiece(index){
+ const piece=compositions[index],svg=document.querySelectorAll('.piece .score svg')[index];
+ if(!svg){alert('The score has not rendered yet.');return;}
+ const popup=window.open('','_blank');if(!popup){alert('Please allow pop-ups to print this piece.');return;}
+ const cleanSvg=svg.cloneNode(true);cleanSvg.setAttribute('xmlns','http://www.w3.org/2000/svg');cleanSvg.setAttribute('width','1010');const scoreHeight=piece.rh.length>8?705:485;cleanSvg.setAttribute('height',String(scoreHeight));cleanSvg.setAttribute('viewBox',`0 0 1010 ${scoreHeight}`);
+ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ popup.document.open();popup.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(piece.title)} — SAJA Music</title><style>
+ @page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:white;color:#211c15;font-family:Arial,sans-serif}
+ .page{width:100%;max-width:273mm;margin:0 auto}.brand{font-size:10pt;letter-spacing:1.8px;color:#8B2E3C;font-weight:bold;margin:0 0 10mm}
+ h1{font-size:20pt;font-weight:600;margin:0 0 3mm}.description{font-size:10pt;color:#555;margin:0 0 5mm}
+ .notation{width:100%;margin:0 auto}.notation svg{display:block;width:100%;height:auto;max-height:135mm}
+ footer{border-top:1px solid #ddd;margin-top:6mm;padding-top:3mm;font-size:8pt;color:#777;display:flex;justify-content:space-between}
+ .print-action{position:fixed;right:16px;top:16px;background:#8B2E3C;color:white;border:0;border-radius:6px;padding:10px 15px;font-size:14px;cursor:pointer}
+ @media print{.print-action{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+ </style></head><body><button class="print-action" onclick="window.print()">Print / Save PDF</button><article class="page"><div class="brand">SAJA MUSIC · FIRST PIANO PIECES</div><h1>${esc(piece.title)}</h1><p class="description">${esc(piece.description)}</p><div class="notation">${cleanSvg.outerHTML}</div><footer><span>Times of Day — First Piano Pieces</span><span>SAJA Music · saja-music.com</span></footer></article></body></html>`);popup.document.close();
+ popup.focus();
+}
+document.getElementById('names').addEventListener('change',render);
+window.addEventListener('load',render);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body></html>

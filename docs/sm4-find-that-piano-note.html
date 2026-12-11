@@ -60,7 +60,7 @@ p{max-width:65ch;margin-bottom:22px}
 <div class="controls"><button type="button" class="action primary" id="next" hidden>Next note →</button><button type="button" class="action" id="reset">Reset score</button></div>
 <div class="options"><label for="range">Notes:</label><select id="range"><option value="easy">Beginner — notes on the staves</option><option value="middle">Include middle C and nearby notes</option><option value="all">Wider range — more ledger lines</option></select><label for="speed">Next question:</label><select id="speed"><option value="1300">Automatically</option><option value="0">When I click Next</option></select></div>
 </section>
-</main><footer class="footer"><div>jamie@jamiegabriel.org</div></footer>
+</main><footer class="footer"><div>SAJA MUSIC</div></footer>
 <script>
 const NS='http://www.w3.org/2000/svg',svg=document.getElementById('staff'),names=['C','D','E','F','G','A','B'];
 let current=null,locked=false,score=0,total=0,streak=0,timer=null,last=null;
@@ -103,4 +103,5 @@ document.getElementById('range').onchange=newQuestion;
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;const k=e.key.toUpperCase();if(k.length===1&&'ABCDEFG'.includes(k))choose(k);if(e.key==='Enter'&&locked)newQuestion();});
 newQuestion();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Rhythm Fundamentals Part 7: reading beams and tuplets with endless VexFlow exercises – SAJA Music"><title>Rhythm Fundamentals — Part 7 | SAJA Music</title><link rel="icon" href="assets/favicon.ico"><link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet"><link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,500,600,700,800,900" rel="stylesheet"><link href="css/styles.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js" onerror="window.vexflowLoadFailed=true"></script>
+<style>
+:root{--accent:#8B2E3C;--paper:#FAFAFA;--panel:#F4F1EB;--ink:#1c1918}*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;padding-top:80px;background:var(--paper);color:var(--ink);font:16px/1.7 Nunito,sans-serif}a{color:var(--accent)}#mainNav{position:fixed;top:0;left:0;right:0;z-index:1030;min-height:80px;background:var(--paper);border-bottom:1px solid #e9e5e1;display:flex;align-items:center}#mainNav .container{width:100%;max-width:1140px;margin:auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}#mainNav a{color:#111;text-decoration:none}.navbar-brand{font-weight:800;letter-spacing:.18em}.nav-links{display:flex;gap:2rem}.article{max-width:920px;margin:auto;padding:55px 24px 100px}.eyebrow{font-size:.76rem;letter-spacing:.14em;color:var(--accent);font-weight:800;text-transform:uppercase}.article h1{font:500 clamp(2rem,4vw,2.8rem)/1.25 'Varela Round',sans-serif;margin:12px 0 22px}.article h2{font:500 1.45rem 'Varela Round',sans-serif;margin:38px 0 12px}.lead{font-size:1.12rem;color:#4d4843}.panel{background:#fff;border:1px solid #e9e2dd;border-radius:9px;padding:24px;margin:22px 0}.muted{color:#6c635d}.example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.example{background:var(--panel);padding:15px;border-radius:7px}.example strong{color:var(--accent)}.example p{margin:4px 0 0}.mini-score{width:100%;overflow:hidden;min-height:125px}.mini-score svg{max-width:100%;height:auto;display:block}.example{min-width:0}.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.controls label{font-weight:700}.check-grid{display:flex;flex-wrap:wrap;gap:8px}.check-grid label{border:1px solid #ded6d0;border-radius:6px;padding:7px 11px;cursor:pointer;background:white}.check-grid input{accent-color:var(--accent)}button,select,input{font:inherit}button{border:1px solid #cbbdb6;background:#fff;padding:9px 16px;border-radius:6px;cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}input[type=range]{accent-color:var(--accent)}.score-wrap{overflow-x:auto;background:#fff;border:1px solid #e6dfd9;border-radius:8px;padding:8px 6px;margin-top:18px}.score-canvas{min-width:820px;min-height:375px}.score-wrap svg{display:block}.hint{background:var(--panel);padding:15px 18px;border-left:4px solid var(--accent);border-radius:4px}.beat-indicators{display:flex;gap:11px;margin:12px 0;justify-content:center}.beat-indicators span{height:13px;width:13px;border-radius:50%;background:#ded4ce}.beat-indicators span.on{background:var(--accent)}.status{text-align:center;color:#615850;font-size:.9rem}.footer{border-top:1px solid #e9e5e1;text-align:center;padding:40px 15px;color:#736a64}@media(max-width:700px){.nav-links{gap:12px}.nav-links a{font-size:.73rem}.navbar-brand{font-size:.85rem}.article{padding:38px 18px 70px}.example-grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style></head><body><nav id="mainNav"><div class="container"><a class="navbar-brand" href="./index.html">SAJA MUSIC</a><div class="nav-links"><a href="./teaching.html">Discover</a><a href="./pathways.html">Learn</a><a href="./about.html">About</a></div></div></nav>
+<main class="article"><div class="eyebrow">Rhythm Fundamentals · Part 7</div><h1>Reading Rhythm Notation</h1><p class="lead">We have been feeling the beat, dividing it into different numbers of notes, and speaking rhythms using <strong>ta</strong>. Now let's see how musicians write those rhythms down.</p>
+<h2>How notes fit inside one beat</h2><p>In 4/4, one quarter note lasts one beat. We can divide that beat into two eighth notes (joined by <strong>one beam</strong>) or four sixteenth notes (joined by <strong>two beams</strong>). For other divisions, a small number tells us how many notes share the beat.</p><div class="example-grid" id="notationExamples" aria-label="Notated examples of subdivisions"></div><p class="muted">Each example fills exactly <strong>one quarter-note beat</strong>. The notes sit on a treble staff, so you can see their stems, beams and tuplet numbers clearly.</p>
+<h2>Endless exercise — read, feel and say</h2><div class="hint"><strong>Keep a steady four-beat pulse with your foot.</strong> Say <strong>“ta”</strong> whenever a note begins. Follow the notation as it plays. The beat stays steady even when the notes within it become faster or slower.</div>
+<section class="panel" aria-label="Endless rhythm notation exercise"><div class="controls"><label for="tempo">Tempo: <output id="tempoOut">60</output> BPM</label><input type="range" id="tempo" min="40" max="120" value="60"></div><p style="margin-bottom:7px"><strong>Notes in each beat</strong> <span class="muted">(choose at least one)</span></p><div class="check-grid" id="choices"></div><div class="controls" style="margin-top:18px"><button class="primary" id="play">▶ Play</button><button id="stop" disabled>■ Stop</button><button id="new">↻ New rhythms</button></div><div class="beat-indicators" id="beatDots" aria-label="Four beats"><span></span><span></span><span></span><span></span></div><div class="status" id="status" role="status">Two bars of 4/4, one per line. As one row plays, the other refreshes with a new rhythm.</div><div class="score-wrap"><div id="score" class="score-canvas" aria-label="Two bars of rhythm notation"></div></div><p class="muted" style="font-size:.86rem;margin-bottom:0">Each bar has four quarter-note beats. The exercise uses one staff, with pitches kept between C4 and A5. Sound is a simple click so you can concentrate on rhythm.</p></section><p><a href="./pathways.html">← Back to Learning Pathways</a></p></main><footer class="footer">SAJA MUSIC </footer>
+<script>
+(()=>{'use strict';
+const VF=(window.VexFlow?.Renderer ? window.VexFlow : null) || (window.Vex?.Flow?.Renderer ? window.Vex.Flow : null) || (window.Vex?.Renderer ? window.Vex : null);
+if(!VF){document.getElementById('status').textContent='VexFlow could not load. Check your internet connection and the browser console (Network tab) for the VexFlow script.';return;}
+const {Renderer,Stave,StaveNote,Voice,Formatter,Beam,Tuplet}=VF;
+const choices=document.getElementById('choices'),score=document.getElementById('score'),status=document.getElementById('status'),tempo=document.getElementById('tempo'),tempoOut=document.getElementById('tempoOut'),play=document.getElementById('play'),stop=document.getElementById('stop'),fresh=document.getElementById('new'),dots=[...document.querySelectorAll('#beatDots span')];
+const names=['','Quarter note','Eighth notes','Triplet','Sixteenth notes','Quintuplet','Sextuplet','Septuplet'];
+const syllables=['','ta','ta–ta','ta–ta–ta','ta–ta–ta–ta','five even tas','six even tas','seven even tas'];
+for(let n=1;n<=7;n++){let l=document.createElement('label');let c=document.createElement('input');c.type='checkbox';c.value=n;c.checked=n<=3;c.addEventListener('change',()=>{if(!selected().length)c.checked=true;resetPatterns();});l.append(c,document.createTextNode(' '+n+(n>=3&&n!==4?' · '+names[n].toLowerCase():'')));choices.append(l);}
+const selected=()=>[...choices.querySelectorAll('input:checked')].map(x=>+x.value);
+let patterns=[],rendered=[],audio=null,running=false,timer=null,nextTime=0,barIndex=0,beatIndex=0,subIndex=0,epoch=0,scheduledUI=[];
+const makeBar=()=>Array.from({length:4},()=>{let a=selected();return a[Math.floor(Math.random()*a.length)];});
+function makeNotes(n,offset=0){const duration=n===1?'q':n<=3?'8':'16';const pitches=['c/5','d/5','e/5','g/5','f/5','a/5','e/5'];return Array.from({length:n},(_,i)=>new StaveNote({keys:[pitches[(offset+i)%pitches.length]],duration,clef:'treble'}));}
+function buildVoice(bar){let notes=[],beams=[],tuplets=[],groups=[];bar.forEach((n,beat)=>{let group=makeNotes(n,beat*2);notes.push(...group);groups.push(group);if(n>1)beams.push(new Beam(group));if(n===3||n>=5)tuplets.push(new Tuplet(group,{num_notes:n,notes_occupied:n===3?2:4,bracketed:false,ratioed:false}));});// Tuplets must be constructed BEFORE Voice.addTickables so their tick multipliers are applied.
+let voice=new Voice({num_beats:4,beat_value:4});voice.addTickables(notes);return {voice,notes,beams,tuplets,groups};}
+function drawOneBeat(container,n){container.replaceChildren();let renderer=new Renderer(container,Renderer.Backends.SVG);renderer.resize(350,140);let ctx=renderer.getContext();let stave=new Stave(12,34,330);stave.addClef('treble');stave.setContext(ctx).draw();let group=makeNotes(n);let tuplet=(n===3||n>=5)?new Tuplet(group,{num_notes:n,notes_occupied:n===3?2:4,bracketed:false,ratioed:false}):null;let beam=n>1?new Beam(group):null;let voice=new Voice({num_beats:1,beat_value:4});voice.addTickables(group);new Formatter().joinVoices([voice]).format([voice],240);voice.draw(ctx,stave);if(beam)beam.setContext(ctx).draw();if(tuplet)tuplet.setContext(ctx).draw();}
+function examples(){let holder=document.getElementById('notationExamples');for(let n=1;n<=7;n++){let box=document.createElement('div');box.className='example';let title=document.createElement('strong');title.textContent=n+' note'+(n===1?'':'s')+' in a beat — '+names[n];let notationDiv=document.createElement('div');notationDiv.className='mini-score';let caption=document.createElement('p');caption.textContent=n===1?'One quarter note.':n===2?'One beam joins two eighth notes.':n===4?'Two beams join four sixteenth notes.':'The small '+n+' shows a tuplet.';box.append(title,notationDiv,caption);holder.append(box);drawOneBeat(notationDiv,n);}}
+function drawRow(b){
+ const row=document.getElementById('scoreRow'+b);row.replaceChildren();
+ const renderer=new Renderer(row,Renderer.Backends.SVG);renderer.resize(820,190);
+ const ctx=renderer.getContext(),stave=new Stave(22,35,770);
+ stave.addClef('treble').addTimeSignature('4/4').setContext(ctx).draw();
+ const data=buildVoice(patterns[b]);
+ new Formatter().joinVoices([data.voice]).format([data.voice],635);
+ data.voice.draw(ctx,stave);
+ data.beams.forEach(beam=>beam.setContext(ctx).draw());
+ data.tuplets.forEach(tuplet=>tuplet.setContext(ctx).draw());
+ rendered[b]=data;
+ const svg=row.querySelector('svg');
+ if(svg){const ns='http://www.w3.org/2000/svg',cursor=document.createElementNS(ns,'line');
+ cursor.id='readingCursor'+b;cursor.setAttribute('y1','35');cursor.setAttribute('y2','135');
+ cursor.setAttribute('stroke','#8B2E3C');cursor.setAttribute('stroke-width','2');
+ cursor.setAttribute('opacity','0');cursor.setAttribute('pointer-events','none');svg.append(cursor);}
+}
+function draw(){score.replaceChildren();rendered=[];for(let b=0;b<2;b++){
+ const row=document.createElement('div');row.id='scoreRow'+b;row.style.minWidth='820px';score.append(row);drawRow(b);
+}}
+function resetPatterns(){if(running)halt();patterns=[makeBar(),makeBar()];draw();}
+function highlight(b,beat,sub){let note=rendered[b]?.groups[beat]?.[sub];
+ document.querySelectorAll('[id^="readingCursor"]').forEach(c=>c.setAttribute('opacity','0'));
+ let cursor=document.getElementById('readingCursor'+b);
+ if(note&&cursor){let x=note.getAbsoluteX();cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);cursor.setAttribute('opacity','.7');}
+ dots.forEach((d,i)=>d.classList.toggle('on',i===beat));}
+function clearHighlight(){document.querySelectorAll('[id^="readingCursor"]').forEach(c=>c.setAttribute('opacity','0'));dots.forEach(d=>d.classList.remove('on'));}
+function clickAt(t,strong){let osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(strong?880:620,t);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(strong?.16:.09,t+.004);gain.gain.exponentialRampToValueAtTime(.0001,t+.06);osc.connect(gain).connect(audio.destination);osc.start(t);osc.stop(t+.065);}
+function halt(){running=false;epoch++;clearInterval(timer);timer=null;scheduledUI.forEach(clearTimeout);scheduledUI=[];play.disabled=false;stop.disabled=true;clearHighlight();status.textContent='Stopped. Press Play to begin again.';}
+function scheduleUI(fn,t){let token=epoch;let id=setTimeout(()=>{if(running&&token===epoch)fn();},Math.max(0,(t-audio.currentTime)*1000));scheduledUI.push(id);if(scheduledUI.length>300)scheduledUI.splice(0,150);}
+// Each row is refreshed only after its final note, while the opposite row plays.
+// Audio scheduling uses a separate copy of each bar to avoid changing scheduled notes.
+let playbackBars=[];
+function advance(){let n=playbackBars[barIndex][beatIndex];subIndex++;
+ if(subIndex>=n){subIndex=0;beatIndex++;
+  if(beatIndex===4){beatIndex=0;
+   const finished=barIndex;
+   barIndex=1-barIndex;
+   const freshBar=makeBar();
+   // The completed row can change as soon as the other row begins.
+   // Keep the new audio pattern separate until playback returns to this row.
+   const when=nextTime;
+   scheduleUI(()=>{patterns[finished]=freshBar;drawRow(finished);},when);
+   playbackBars[finished]=freshBar;
+  }
+ }
+}
+function tick(){if(!running||!audio)return;let seconds=60/+tempo.value;
+ while(nextTime<audio.currentTime+.065){let n=playbackBars[barIndex][beatIndex],t=nextTime,b=barIndex,beat=beatIndex,sub=subIndex;
+ clickAt(t,sub===0);
+ scheduleUI(()=>{highlight(b,beat,sub);status.textContent='Bar '+(b+1)+' · beat '+(beat+1)+' of 4 · '+n+' note'+(n===1?'':'s')+' per beat';},t);
+ nextTime+=seconds/n;advance();}}
+async function start(){if(running)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();}catch(e){status.textContent='Audio could not start on this device.';return;}resetPatterns();playbackBars=patterns.map(bar=>bar.slice());running=true;play.disabled=true;stop.disabled=false;epoch++;nextTime=audio.currentTime+.12;barIndex=beatIndex=subIndex=0;timer=setInterval(tick,20);tick();}
+play.addEventListener('click',start);stop.addEventListener('click',halt);fresh.addEventListener('click',resetPatterns);tempo.addEventListener('input',()=>{tempoOut.value=tempo.value;});document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)halt();});try{examples();resetPatterns();}catch(err){console.error('VexFlow notation error:',err);status.textContent='Notation error: '+err.message;}
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "512542db92cb42eeaa2cff3cd517f10f"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
